@@ -170,9 +170,27 @@
   }
 
   // ---------------------------------------------------------------- 단어 카드
-  function closeSheet() { if (sheet) { sheet.remove(); sheet = null; } }
+  // 단어 카드가 열린 동안에는 뒤 페이지가 스크롤되지 않게 고정한다. 휴대폰에서 스크롤하면 주소창이 줄었다 늘며
+  // 화면 아래에 붙은 카드가 함께 움직이기 때문이다. 카드 안의 긴 설명은 카드 안에서만 스크롤된다.
+  let lockY = null, backdrop = null;
+  function lockScroll() {
+    if (lockY !== null) return;
+    lockY = window.scrollY;
+    Object.assign(document.body.style, { position: 'fixed', top: -lockY + 'px', left: '0', right: '0', width: '100%' });
+  }
+  function unlockScroll() {
+    if (lockY === null) return;
+    const y = lockY; lockY = null;
+    Object.assign(document.body.style, { position: '', top: '', left: '', right: '', width: '' });
+    window.scrollTo(0, y);
+  }
+  function closeSheet() {
+    if (sheet) { sheet.remove(); sheet = null; }
+    if (backdrop) { backdrop.remove(); backdrop = null; }
+    unlockScroll();
+  }
   function showWord(w) {
-    closeSheet();
+    if (sheet) { sheet.remove(); sheet = null; }
     sheet = el('div', 'sheet'); sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', '단어 풀이');
     const top = el('div', 'sh-top');
     const j = html('div', 'sh-j', w.d); j.lang = 'ja';
@@ -183,10 +201,16 @@
     if (w.b) { const p = el('p', 'sh-b'); p.append('기본형 '); const s = el('span', '', w.b); s.lang = 'ja'; p.append(s); sheet.append(p); }
     if (w.w) { sheet.append(el('h3', '', '왜 이 문자?'), html('p', '', w.w)); }
     else if (w.auto) { sheet.append(el('h3', '', '기본 규칙'), el('p', '', w.auto)); }
-    document.body.append(sheet); x.focus();
+    if (!backdrop) {
+      backdrop = el('div', 'sheet-bg'); backdrop.setAttribute('aria-hidden', 'true');
+      backdrop.addEventListener('click', closeSheet);
+      backdrop.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+      document.body.append(backdrop);
+    }
+    lockScroll();
+    document.body.append(sheet); x.focus({ preventScroll: true });
   }
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
-  document.addEventListener('click', e => { if (sheet && !sheet.contains(e.target) && !e.target.closest('.tk,.wbtn')) closeSheet(); });
 
   // ---------------------------------------------------------------- 잠금과 연결
   document.addEventListener('vault-unlock', () => {
