@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'"><title>Showcase</title>
+<style>
+*{box-sizing:border-box}:root{color-scheme:light dark;--bg:#f4f5f3;--paper:#fff;--ink:#212421;--muted:#626960;--line:#dce0da;--accent:#285d46;--bad:#b33737}@media(prefers-color-scheme:dark){:root{--bg:#171b18;--paper:#222823;--ink:#eef0eb;--muted:#afb7ad;--line:#414942;--accent:#8dcba9;--bad:#f09690}}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}main{max-width:960px;margin:auto;padding:24px 16px 60px}section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;margin:16px 0}.auth{max-width:420px;margin:10vh auto}.eyebrow{color:var(--muted);font-size:11px;letter-spacing:.15em;font-weight:700}h1{font-size:clamp(30px,6vw,44px);line-height:1.12;letter-spacing:-.05em;margin:10px 0}h2{font-size:18px;margin:0 0 14px}p{color:var(--muted);margin:8px 0}label{display:block;margin:14px 0 5px;font-weight:600}input,button,.button{font:inherit;border:1px solid var(--line);border-radius:9px;padding:12px;color:var(--ink);background:var(--paper)}input{width:100%}button,.button{cursor:pointer;font-weight:600}button:disabled{opacity:.5;cursor:default}.primary{display:block;width:100%;margin-top:14px;background:var(--accent);color:var(--bg);border:0;text-align:center;text-decoration:none}.button{display:inline-block;margin:8px 0;color:var(--accent)}header,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}.metric{border-top:1px solid var(--line);padding-top:8px}.metric small{display:block;color:var(--muted)}.metric strong{font-size:clamp(19px,4vw,30px)}.track{height:9px;background:var(--line);border-radius:8px;overflow:hidden}.track div{height:100%;background:var(--accent);width:0}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.month{grid-column:1/-1;margin:16px 0 6px}.weekday{text-align:center;color:var(--muted);font-size:11px}.day{min-height:66px;border:1px solid var(--line);border-radius:8px;padding:6px;display:flex;flex-direction:column;justify-content:space-between}.day.empty{border-color:transparent;color:var(--muted)}.day.success{border-color:var(--accent)}.day.fail{border-color:var(--bad)}.day small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}ul{padding:0;list-style:none}li{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:10px 0}a{color:var(--accent)}[hidden]{display:none!important}@media(max-width:560px){section{padding:16px}.metrics{grid-template-columns:repeat(2,1fr)}.day{padding:4px;min-height:58px}.day small{font-size:10px}}
+.review-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 12px}
+.review-heading time{color:var(--muted);font-size:13px}
+.review-progress{padding:14px 16px;margin:0 0 16px;border-radius:10px;background:var(--bg)}
+.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.review-card{padding:14px 16px;border:1px solid var(--line);border-radius:10px}
+.review-card h3,.review-progress h3{font-size:15px;margin:0 0 6px}
+.review-text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.story-column{min-width:0}
+.story-column h3{font-size:15px;margin:0 0 8px}
+.story-column ul{margin:0}
+.story-column li{display:block;padding:12px 0}
+.story-column strong{display:block;margin:0 0 4px;overflow-wrap:anywhere}
+.story-column p{color:var(--muted)}
+@media(max-width:560px){.review-grid{grid-template-columns:minmax(0,1fr)}}
+</style><script src="./vault.js" defer></script></head>
+<body><main>
+<section id="login" class="auth"><span class="eyebrow">SHOWCASE / PRIVATE</span><h1>Private workspace</h1><p>비밀번호를 입력하여 암호화된 기록을 잠금 해제하세요.</p><form id="loginForm"><label for="password">비밀번호</label><input id="password" type="password" autocomplete="current-password" required><button id="unlock" class="primary" disabled>잠금 해제</button></form><p id="loginStatus" role="status">키 설정 확인 중…</p><p><small>비밀번호는 서버로 전송하지 않습니다.</small></p></section>
+<section id="setup" class="auth" hidden><span class="eyebrow">SHOWCASE / FIRST SETUP</span><h1>암호화 설정</h1><p>최초 설정은 저장소 소유자만 진행하세요. 키는 이 브라우저에서 생성됩니다.</p><form id="setupForm"><label for="newPassword">새 비밀번호</label><input id="newPassword" type="password" autocomplete="new-password" minlength="20" required><label for="confirmPassword">비밀번호 확인</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="20" required><button id="generate" class="primary">암호화 키 생성</button></form><p><small>20자 이상의 무작위 비밀번호 또는 충분히 긴 무작위 암구호를 권장합니다. 분실하면 복구할 수 없습니다.</small></p><p id="setupStatus" role="status"></p><a id="downloadKey" class="button" download="vault-key.json" hidden>키 파일 다운로드</a><p><a href="https://github.com/eesuyong/showcase/upload/main" rel="noreferrer">GitHub에 키 파일 등록</a></p><p><small>키 파일에는 공개키와 암호화된 개인키만 포함됩니다. 비밀번호는 업로드하지 마세요. 키 파일 원본도 별도로 백업하세요.</small></p></section>
+<div id="workspace" hidden><header><span class="eyebrow">SHOWCASE / PRIVATE</span><div><button id="refresh" type="button">새로고침</button> <button id="lock" type="button">잠금</button></div></header><section><h1>집필 기록</h1><p id="dataStatus" role="status"></p><div class="metrics"><div class="metric"><small>누적 글자 수</small><strong id="total">—</strong></div><div class="metric"><small>성공</small><strong id="wins">—</strong></div><div class="metric"><small>실패</small><strong id="fails">—</strong></div><div class="metric"><small>대기</small><strong id="pending">—</strong></div></div><div class="track" role="progressbar" aria-label="목표 달성률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div><p id="goal"></p><p id="updated"></p></section>
+<div id="detail" hidden>
+<section aria-labelledby="reviewTitle">
+  <div class="review-heading"><h2 id="reviewTitle">AI 편집 노트</h2><time id="reviewDate" hidden></time></div>
+  <p id="reviewEmpty" hidden>아직 등록된 편집 코멘트가 없습니다.</p>
+  <div id="reviewBody" hidden>
+    <div class="review-progress"><h3>현재까지 집필한 내용</h3><p id="reviewProgress" class="review-text"></p></div>
+    <div class="review-grid">
+      <div class="review-card"><h3>장점</h3><p id="reviewStrengths" class="review-text"></p></div>
+      <div class="review-card"><h3>단점과 보완점</h3><p id="reviewWeaknesses" class="review-text"></p></div>
+      <div class="review-card"><h3>지금 수정할 부분</h3><p id="reviewReviseNow" class="review-text"></p></div>
+      <div class="review-card"><h3>후일 퇴고할 부분</h3><p id="reviewReviseLater" class="review-text"></p></div>
+    </div>
+  </div>
+</section>
+<section><h2>집필 캘린더</h2><div id="calendar" class="calendar"></div><p><small>✅ 성공 · ❌ 실패 · ⏳ 대기</small></p></section><section><h2>최근 결과</h2><ul id="recent"></ul></section>
+<section id="story" aria-labelledby="storyTitle" hidden>
+  <h2 id="storyTitle">작품 설정</h2>
+  <div class="review-grid">
+    <div id="storyCharactersGroup" class="story-column" hidden>
+      <h3>캐릭터</h3>
+      <ul id="storyCharacters"></ul>
+    </div>
+    <div id="storyLocationsGroup" class="story-column" hidden>
+      <h3>장소</h3>
+      <ul id="storyLocations"></ul>
+    </div>
+  </div>
+</section>
+</div></div></main></body></html>
