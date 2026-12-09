@@ -46,7 +46,7 @@ async function setup(){
  }catch(e){$('setupStatus').textContent='키 생성 실패. 다시 시도하세요.'}finally{password=confirmation='';$('generate').disabled=false}
 }
 function lock(message='잠금 상태입니다.'){
- generation++;privateKey=null;clearTimeout(lockTimer);$('password').value='';$('workspace').hidden=true;$('login').hidden=false;$('loginStatus').textContent=message;$('unlock').disabled=!keyInfo;
+ generation++;privateKey=null;document.dispatchEvent(new Event('vault-lock'));clearTimeout(lockTimer);$('password').value='';$('workspace').hidden=true;$('login').hidden=false;$('loginStatus').textContent=message;$('unlock').disabled=!keyInfo;
 }
 function renew(){clearTimeout(lockTimer);if(privateKey)lockTimer=setTimeout(()=>lock('보안을 위해 자동 잠금되었습니다.'),10*60*1000)}
 async function unlock(){
@@ -61,7 +61,7 @@ async function unlock(){
   const probe=new Uint8Array(await subtle.decrypt({name:'RSA-OAEP'},key,await subtle.encrypt({name:'RSA-OAEP'},pub,challenge)));
   if(probe.some((x,i)=>x!==challenge[i]))throw Error('key mismatch');
   if(run!==generation)return;
-  privateKey=key;$('login').hidden=true;$('workspace').hidden=false;renew();
+  privateKey=key;$('login').hidden=true;$('workspace').hidden=false;renew();document.dispatchEvent(new Event('vault-unlock'));
  }catch(e){if(run===generation)lock('비밀번호가 틀렸거나 키 파일이 손상되었습니다.')}
  finally{password='';if(run===generation)$('unlock').disabled=false}
 }
@@ -91,6 +91,21 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)setPassword
 window.addEventListener('pagehide',()=>setPasswordVisibility(false));
 $('loginForm').addEventListener('submit',e=>{e.preventDefault();setPasswordVisibility(false);unlock()});
 $('lock').addEventListener('click',()=>lock());
-document.addEventListener('pointerdown',renew,{passive:true});document.addEventListener('keydown',renew);
+document.addEventListener('pointerdown',renew,{passive:true});document.addEventListener('wheel',renew,{passive:true});document.addEventListener('keydown',renew);
 window.addEventListener('pagehide',()=>{lock();if(downloadUrl)URL.revokeObjectURL(downloadUrl)});
+// 잠금 해제 동안 공부 자료(일본어 노래 등)의 암호문을 여는 함수. 잠겨 있으면 실패한다.
+// 상자 형식: {version:1,kid,algorithm:'RSA-OAEP-3072-SHA256+AES-256-GCM',wrappedKey,iv,ciphertext}, AAD는 'showcase/<type>/v1:<kid>'
+const openTypes=new Set(['songs']);
+window.vaultOpen=async(box,type)=>{
+ const key=privateKey,k=keyInfo;
+ if(!key||!k||!openTypes.has(type))throw Error('locked');
+ if(!box||box.version!==1||box.kid!==k.kid||box.algorithm!=='RSA-OAEP-3072-SHA256+AES-256-GCM')throw Error('payload key mismatch');
+ const wrapped=un64(box.wrappedKey),iv=un64(box.iv),cipher=un64(box.ciphertext);
+ if(wrapped.length!==384||iv.length!==12||cipher.length<17)throw Error('payload format');
+ const raw=new Uint8Array(await subtle.decrypt({name:'RSA-OAEP'},key,wrapped));
+ if(raw.length!==32){raw.fill(0);throw Error('invalid AES key')}
+ const aes=await subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);raw.fill(0);
+ const plain=new Uint8Array(await subtle.decrypt({name:'AES-GCM',iv,additionalData:aad(type,k.kid,1),tagLength:128},aes,cipher));
+ try{return JSON.parse(new TextDecoder().decode(plain))}finally{plain.fill(0)}
+};
 init();
