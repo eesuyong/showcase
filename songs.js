@@ -88,7 +88,7 @@
       else renderSong(s);
     } catch (e) {
       if (my !== run) return;
-      view.textContent = ''; view.append(link('crumb', '← 공부 목록', '#'), el('p', 'sv-status', '노래 데이터를 열지 못했어요. 새로고침한 뒤 다시 잠금 해제해 보세요.'));
+      view.textContent = ''; view.append(link('crumb', '← 공부 목록', '#'), el('p', 'sv-status', '노래 데이터를 열지 못했어요. 새로고침한 뒤 다시 잠금 해제해 보세요.'), el('p', 'hint', '오류 내용: ' + (e && e.message || e)));
     }
   }
   const toSong = s => { const a = link('crumb', '← ', '#songs/' + s.id); const t = el('span', '', s.title); t.lang = 'ja'; a.append(t); return a; };
