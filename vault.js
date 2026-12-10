@@ -95,7 +95,7 @@ document.addEventListener('pointerdown',renew,{passive:true});document.addEventL
 window.addEventListener('pagehide',()=>{lock();if(downloadUrl)URL.revokeObjectURL(downloadUrl)});
 // 잠금 해제 동안 공부 자료(일본어 노래 등)의 암호문을 여는 함수. 잠겨 있으면 실패한다.
 // 상자 형식: {version:1,kid,algorithm:'RSA-OAEP-3072-SHA256+AES-256-GCM',wrappedKey,iv,ciphertext}, AAD는 'showcase/<type>/v1:<kid>'
-const openTypes=new Set(['songs']);
+const openTypes=new Set(['songs','cloud']);  // cloud: 이 기기에 저장한 클라우드 접근 토큰(cloud.js)
 window.vaultOpen=async(box,type)=>{
  const key=privateKey,k=keyInfo;
  if(!key||!k||!openTypes.has(type))throw Error('locked');
