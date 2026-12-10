@@ -1,0 +1,23 @@
+{
+ "name": "심리학개론",
+ "short_name": "심리학",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#7d2537",
+ "lang": "ko",
+ "icons": [
+  {
+   "src": "./icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "./icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
