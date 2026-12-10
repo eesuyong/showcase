@@ -1,0 +1,23 @@
+{
+ "name": "기초 일본어 60강",
+ "short_name": "기초 일본어",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#1f6b63",
+ "lang": "ko",
+ "icons": [
+  {
+   "src": "./icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "./icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
