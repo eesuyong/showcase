@@ -4,7 +4,7 @@ description: 교재(대학 교재·입문서·수험서) 차례를 받아 장별
 ---
 
 > 이 문서는 study-book skill을 한 파일로 합친 것이다. 본문은 skill의 SKILL.md, 부록 A~D는 references/ 문서다.
-> 빌드 도구(`starter/`)와 장 비교 도구(`scripts/compare.py`)는 코드라서 여기 넣지 않았다. 그 둘까지 든 skill 묶음은 `study-book.skill`(zip)이다.
+> 빌드 도구(`starter/`)와 장 비교 도구(`scripts/compare.py`)는 코드라서 여기 넣지 않았다. 그 둘까지 든 skill 폴더는 이 저장소의 [`study-book/`](study-book/)이다. 통째로 `~/.claude/skills/study-book/`에 복사하면 skill로 쓸 수 있다.
 
 # 교재 정리 노트(공부 페이지 + 책 PDF) 만들기
 

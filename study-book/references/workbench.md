@@ -1,0 +1,44 @@
+# workbench·showcase 저장소에 올리기
+
+`~/github/workbench`(비공개 원본·빌드)와 `~/github/showcase`(공개, GitHub Pages)를 나란히 쓰는 경우의 마무리 절차다. 이 두 폴더가 없으면 이 문서는 건너뛰고 SKILL.md의 '저장소가 없을 때'를 따른다.
+
+먼저 `workbench/README.md`와 `release.py` 맨 위 설명을 읽는다. 이 문서와 다르면 저장소 쪽이 맞다(이 문서는 2026-12-14 기준).
+
+**공개 범위**: 공부 페이지와 PDF는 누구나 열 수 있게 공개한다. 그래서 교재 문장을 옮기지 않는 규칙이 특히 중요하다. 비밀번호 잠금은 노래 가사에만 쓴다.
+
+## 새 과목 추가
+`<src>`는 workbench 안 폴더 이름, `<out>`은 showcase 안 폴더 이름, `<name>`은 release.py의 과목 이름이다. 셋을 같게 해도 된다.
+
+1. **폴더**: skill의 `starter/`를 `workbench/<src>/`로 복사하고, 견본 장(`chapters/ch01.json`, `ch02.json`)을 지운다. book.json·toc.json을 이 교재로 채운다.
+2. **publish.sh** (`workbench/<src>/publish.sh`):
+   ```zsh
+   #!/bin/zsh
+   # 빌드한 study.html과 책 PDF를 showcase의 <out>/ 폴더로 복사한다(커밋·푸시는 따로).
+   set -e
+   here=${0:A:h}
+   out=$here/../../showcase/<out>
+   mkdir -p $out
+   cp $here/study.html $out/index.html
+   cp $here/<slug>.pdf $out/<공개 PDF 이름>.pdf
+   ```
+3. **.gitignore**(workbench): `<src>/study.html`, `<src>/book.html`, `<src>/*.pdf` — 다시 만들 수 있는 결과물이다.
+4. **release.py**:
+   - `SUBJECTS`에 `"<name>": dict(src="<src>", out="<out>", title="<제목>", short="<짧은 이름>", glyph="<한 글자>", color="#<색>", pdf="<공개 PDF 이름>.pdf", count=<장 수>)`
+   - `def build_<name>(): build_chapters("<name>", "<slug>.pdf")` 와, `main()`의 과목 → 함수 표에 한 줄
+   - `check()`에 다른 과목처럼 목차 개수 점검 한 블록(`class="chrow"` 개수 == 장 수)
+   - `push()`의 showcase 경로 목록에 `"<out>"`
+5. **공부 목록 타일**(showcase `index.html`): 심리학 타일(`id="tilePsy"`)을 본떠 `<section class="tile" id="tile<Name>" data-total="<장 수>">`를 넣는다. 0장(서막)이 있으면 `data-min="0"`. 아이콘 색 CSS 규칙도 하나 더한다.
+   `home.js`의 `TILES`에 `['tile<Name>', '<slug>-done']` — 공부 페이지가 진도를 `<slug>-done` 키에 저장한다.
+6. **README.md**(workbench) 표에 한 줄.
+
+## 반영
+```
+cd ~/github/workbench
+python3 -I release.py <name>                      # 만들기(페이지 → PDF → 오프라인 파일 → 타일 크기) + 점검
+python3 -I release.py <name> --push -m "메시지"     # 사용자가 원할 때만: 두 저장소 커밋·푸시
+```
+- 시작 전에 두 저장소에서 `git fetch`(다른 PC나 다른 도구의 커밋이 있을 수 있다). release.py --push도 먼저 fetch한다.
+- 원고가 그대로면 PDF를 다시 만들지 않는다(`.release-state.json`). 강제로 하려면 `--force`.
+- "넘치는 쪽"이 나오면 PDF가 멈춘다. 그 쪽의 긴 요점·표를 나누거나 줄인다.
+- 확인용 로컬 서버: `cd ~/github/showcase && python3 -m http.server 8000 --bind 127.0.0.1` → `http://localhost:8000/<out>/`. 파일을 바로 열면(`file://`) 공부 목록의 잠금 화면이 키를 읽지 못한다.
+- 푸시는 공개 사이트에 바로 나간다. 사용자가 푸시하라고 할 때만 한다.
