@@ -1,0 +1,153 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PROJECT : BECOMING — 자기관리</title><style>:root{--acc:#4a3f7a;--ink:#1f1d26;--muted:#686475;--line:#e1dee8;--paper:#fff;--bg:#f5f4f8;--tint:#efecf6;--zebra:#faf9fc;color-scheme:light dark}@media(prefers-color-scheme:dark){:root{--acc:#b6a9ec;--ink:#ecebf1;--muted:#a9a5b7;--line:#3b3846;--paper:#211f28;--bg:#16151b;--tint:#2a2734;--zebra:#24222c}th,.code,ol.nums li::before{color:#16151b!important}}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}main{max-width:760px;margin:auto;padding:0 16px 60px}.hero{padding:44px 4px 18px}.hero .kick{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--muted)}.hero h1{font-size:clamp(30px,7vw,46px);line-height:1.1;letter-spacing:-.02em;margin:8px 0 6px;color:var(--acc)}.hero .sub{font-size:17px;color:var(--muted);margin:0 0 18px}.hero p{margin:.5em 0}.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.bar::-webkit-scrollbar{display:none}.bar a{flex:none;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;white-space:nowrap}.bar a b{color:var(--acc)}.bar a.on{background:var(--acc);border-color:var(--acc);color:var(--paper)}.bar a.on b{color:inherit}.sec{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px 24px;margin:14px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}.pdf{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:var(--acc);color:var(--paper);text-decoration:none;font-weight:700}.pdf small{font-weight:400;opacity:.8}.pdf.alt{background:none;color:var(--acc);border:1px solid var(--acc)}@media(max-width:560px){.sec{padding:20px 16px}body{font-size:15.5px}td:first-child,table.codes td:nth-child(2){white-space:normal}}
+b{font-weight:800}i{font-style:normal;color:var(--muted)}
+h3{font-size:1.18em;margin:1.7em 0 .6em;padding-left:.6em;border-left:4px solid var(--acc);line-height:1.35}
+h4{font-size:1.02em;margin:1.2em 0 .4em}
+p{margin:.65em 0}
+p.lead{font-size:1.08em;color:var(--acc);margin:1em 0}
+p.lead b{font-weight:800}
+ul,ol{margin:.6em 0;padding-left:1.3em}li{margin:.3em 0}
+ol.nums{list-style:none;padding:0;counter-reset:n}
+ol.nums li{counter-increment:n;position:relative;padding:.55em .8em .55em 2.6em;margin:.45em 0;background:var(--tint);border-radius:8px}
+ol.nums li::before{content:counter(n);position:absolute;left:.8em;top:.5em;width:1.35em;height:1.35em;border-radius:50%;background:var(--acc);color:#fff;
+  font-weight:800;font-size:.85em;display:grid;place-items:center;margin-top:.15em}
+blockquote{margin:1em 0;padding:.8em 1em;border-left:4px solid var(--acc);background:var(--tint);border-radius:0 8px 8px 0;color:var(--ink)}
+pre.tree{font-family:"SF Mono",Menlo,Consolas,"Apple SD Gothic Neo",monospace;font-size:.86em;line-height:1.55;background:var(--tint);padding:1em 1.1em;border-radius:8px;overflow-x:auto;white-space:pre;margin:1em 0}
+.tw{overflow-x:auto;margin:.9em 0}
+table{border-collapse:collapse;width:100%;font-size:.93em}
+th{background:var(--acc);color:#fff;font-weight:700;text-align:left;padding:.45em .6em}
+td{padding:.45em .6em;border-bottom:1px solid var(--line);vertical-align:top}
+th.r,td.r{text-align:right;white-space:nowrap}
+td:first-child{font-weight:700;white-space:nowrap}
+table.codes td:first-child{color:var(--acc);font-family:"SF Mono",Menlo,Consolas,"Apple SD Gothic Neo",monospace;font-size:.92em}
+table.codes td:nth-child(2){font-weight:700;white-space:nowrap}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+.card{border:1px solid var(--line);border-radius:10px;padding:.7em .9em;margin:.7em 0;background:var(--paper)}
+.card-h{display:flex;align-items:center;gap:.6em}
+.card-h h4{margin:0}
+.code{flex:none;font-family:"SF Mono",Menlo,Consolas,"Apple SD Gothic Neo",monospace;font-size:.82em;font-weight:700;color:#fff;background:var(--acc);border-radius:5px;padding:.1em .45em}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:.25em .8em;margin:.55em 0 0}
+.card dt{font-weight:700;color:var(--muted);font-size:.92em;white-space:nowrap}
+.card dd{margin:0}
+.orn{text-align:center;color:var(--acc);margin:1.6em 0;letter-spacing:1em}
+.sh{display:flex;align-items:flex-end;gap:.7em;margin:0 0 1em}
+.sh .no{font-size:2.6em;line-height:.9;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}
+.sh .en{display:block;font-size:.78em;font-weight:800;letter-spacing:.12em;color:var(--muted)}
+.sh h2{margin:0;font-size:1.45em;line-height:1.25}
+</style><!--pwa--><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="theme-color" content="#4a3f7a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="자기관리"><!--/pwa--></head><body><main><header class="hero"><div class="kick">자기관리</div><h1>PROJECT : BECOMING</h1><p class="sub">자기 자신을 만들어가는 프로젝트</p><p>이 프로젝트는 단순한 자기계발이나 작가가 되기 위한 훈련이 아니다.</p>
+<p><b>자신이 가진 기질을 긍정하면서, 원하는 능력을 훈련하고, 상황에 따라 자신의 정신을 자유자재로 운용할 수 있는 인간이 되는 프로젝트</b>다.</p>
+<p>장진과 페이커는 갖추고 싶은 두 가지 인간형이고, 니체와 불교는 자신과 타인을 대하는 철학적 기반이다.</p><div class="actions"><a class="pdf" href="./project-becoming.pdf" download="PROJECT BECOMING.pdf">PDF 받기 <small>1.1MB</small></a><a class="pdf alt" href="./writer/">습작 — 작가 훈련 앱</a></div></header><nav class="bar" aria-label="차례"><a href="#s01"><b>01</b> 프로젝트의 전체 구조</a><a href="#s02"><b>02</b> 삶의 철학</a><a href="#s03"><b>03</b> 작가</a><a href="#s04"><b>04</b> 승부사</a><a href="#s05"><b>05</b> 자기 운용 능력</a><a href="#s06"><b>06</b> 생활과 인지적 기반</a><a href="#s07"><b>07</b> 데일리 훈련 루틴</a><a href="#s08"><b>08</b> 성장 및 평가 체계</a><a href="#s09"><b>09</b> 프로젝트 운영 원칙</a><a href="#s10"><b>10</b> 내가 되고 싶은 인간</a></nav><section class="sec" id="s01"><header class="sh"><span class="no">01</span><div><h2>프로젝트의 전체 구조</h2></div></header><pre class="tree">PROJECT : BECOMING
+│
+├─ PHILOSOPHY — 삶의 철학
+│  ├─ NIETZSCHE : 자신을 대하는 태도
+│  └─ BUDDHISM : 타인을 대하는 태도
+│
+├─ SELF-MASTERY — 자기 운용 능력
+│  └─ 메타인지 · 모드 전환 · 감정 조절 · 주의력 통제
+│
+├─ WRITER — 장진
+│  └─ 창조 · 유희 · 자유로움 · 소탈함 · 인간미
+│
+├─ COMPETITOR — 페이커
+│  └─ 관찰 · 판단 · 평정심 · 겸손 · 빅게임 헌터
+│
+└─ FOUNDATION — 모든 역량을 뒷받침하는 기반
+   └─ 지식 · 체력 · 수면 · 생활 습관 · 디지털 자극 관리</pre>
+<div class="tw"><table><thead><tr><th class="">영역</th><th class="">핵심 가치</th><th class="">지향점</th></tr></thead><tbody><tr><td class="">PHILOSOPHY · NIETZSCHE</td><td class="">자기긍정, 자기극복, 가치 창조, 운명애</td><td class="">나의 가능성에 타협하지 않는다.</td></tr><tr><td class="">PHILOSOPHY · BUDDHISM</td><td class="">자비, 존중, 무집착, 비판단적 이해</td><td class="">타인에게 나의 삶을 강요하지 않는다.</td></tr><tr><td class="">SELF-MASTERY</td><td class="">메타인지, 모드 전환, 감정 조절, 주의력 통제</td><td class="">내가 어떤 상태에 있을 것인지 스스로 선택한다.</td></tr><tr><td class="">WRITER · 장진</td><td class="">상상력, 생산력, 감수성, 표현력, 유머, 역발상</td><td class="">자유롭고 소탈하며 인간미 있는 창조자</td></tr><tr><td class="">COMPETITOR · 페이커</td><td class="">관찰력, 기억력, 추론력, 집중력, 판단력, 결단력</td><td class="">평정심과 겸손함을 갖춘 빅게임 헌터</td></tr><tr><td class="">FOUNDATION</td><td class="">지식, 체력, 수면, 생활 습관, 디지털 자극 관리</td><td class="">모든 역량을 뒷받침하는 기반</td></tr></tbody></table></div></section><section class="sec" id="s02"><header class="sh"><span class="no">02</span><div><span class="en">PHILOSOPHY</span><h2>삶의 철학</h2></div></header><h3>자신에게는 니체</h3>
+<p class="lead"><b>나는 나 자신의 가능성에 타협하지 않는다.</b></p>
+<div class="tw"><table><thead><tr><th class="">추구하는 가치</th><th class="">행동 원칙</th></tr></thead><tbody><tr><td class="">자기긍정</td><td class="">자신의 잠재력과 기질을 믿는다.</td></tr><tr><td class="">자기극복</td><td class="">현재의 자신을 완성된 존재로 여기지 않는다.</td></tr><tr><td class="">가치 창조</td><td class="">타인이 정해 놓은 성공과 행복의 기준에 종속되지 않는다.</td></tr><tr><td class="">운명애</td><td class="">실패와 좌절도 자신의 삶을 구성하는 재료로 받아들인다.</td></tr><tr><td class="">자유정신</td><td class="">관습과 사회적 기대에 자신의 가능성을 가두지 않는다.</td></tr><tr><td class="">용기</td><td class="">자신의 실제 능력이 시험받는 상황을 회피하지 않는다.</td></tr><tr><td class="">정직함</td><td class="">자신의 나약함과 자기기만을 직시한다.</td></tr><tr><td class="">삶의 긍정</td><td class="">훈련을 자기처벌이 아닌 더 풍부한 삶을 위한 행위로 여긴다.</td></tr></tbody></table></div>
+<p>타인이 충분하다고 말하더라도 그것을 자신의 한계로 받아들이지 않는다. 안정과 평화를 얻기 위해 자신이 진정으로 원하는 것을 포기하지 않는다.</p>
+<p>자신이 대단한 사람이 될 수 있다는 믿음을 가지되, 그 믿음을 실전에서 검증하는 것을 두려워하지 않는다.</p>
+<h3>타인에게는 불교</h3>
+<p class="lead"><b>내가 선택한 삶의 방식을 타인에게 요구하지 않는다.</b></p>
+<div class="tw"><table><thead><tr><th class="">추구하는 가치</th><th class="">행동 원칙</th></tr></thead><tbody><tr><td class="">자비</td><td class="">타인의 고통과 불완전함을 이해한다.</td></tr><tr><td class="">존중</td><td class="">자신과 다른 삶의 방식과 행복관을 인정한다.</td></tr><tr><td class="">무집착</td><td class="">타인의 평가와 인정에 자신의 가치를 의존하지 않는다.</td></tr><tr><td class="">평정</td><td class="">타인의 행동에 필요 이상으로 감정적 에너지를 소비하지 않는다.</td></tr><tr><td class="">비판단</td><td class="">충분히 알지 못하는 타인의 삶을 함부로 단정하지 않는다.</td></tr><tr><td class="">관용</td><td class="">인간의 실수와 모순을 받아들일 수 있다.</td></tr><tr><td class="">베풂</td><td class="">자신의 능력과 여유를 과시하지 않고 나눌 수 있다.</td></tr></tbody></table></div>
+<p>누군가 정신적 평화를 추구한다면 그 선택을 존중한다. 그 사람이 나와 같은 열망을 품거나 같은 고통을 감수할 필요는 없다.</p>
+<p>자신의 탁월함을 추구하는 것과 타인을 존중하는 것은 양립할 수 있다.</p>
+<p>이것은 니체와 불교의 사상 전체를 통합하려는 것이 아니라, 두 철학에서 자신에게 필요한 가치를 선택적으로 가져오는 개인적인 철학이다.</p></section><section class="sec" id="s03"><header class="sh"><span class="no">03</span><div><span class="en">WRITER</span><h2>작가</h2></div></header><h3>ROLE MODEL : 장진</h3>
+<p class="lead"><b>자유롭게 상상하고, 인간을 이해하며, 끊임없이 창조하는 사람.</b></p>
+<p>작가로서 추구하는 것은 단순히 뛰어난 문장이나 기발한 트릭을 만드는 능력이 아니다. 트릭스터적 기질과 인간미가 자신의 문체와 작품, 일상에서 자연스럽게 흘러나오는 사람이 되는 것이다.</p>
+<h3>갖추고 싶은 능력</h3>
+<div class="tw"><table><thead><tr><th class="">역량</th><th class="">목표</th></tr></thead><tbody><tr><td class="">생산력</td><td class="">영감과 컨디션에 의존하지 않고 글을 생산한다.</td></tr><tr><td class="">전개력</td><td class="">한 문장에서 다음 문장을 끌어낸다.</td></tr><tr><td class="">표현력</td><td class="">평범한 상황도 자신의 언어로 표현한다.</td></tr><tr><td class="">상상력</td><td class="">존재하지 않는 세계와 인물을 창조한다.</td></tr><tr><td class="">연상력</td><td class="">무관한 정보들을 연결해 새로운 이야기를 만든다.</td></tr><tr><td class="">역발상</td><td class="">당연하게 여겨지는 전제를 뒤집는다.</td></tr><tr><td class="">순발력</td><td class="">준비되지 않은 상황에서도 창의성을 발휘한다.</td></tr><tr><td class="">감수성</td><td class="">인간의 미묘하고 복잡한 감정을 포착한다.</td></tr><tr><td class="">공감력</td><td class="">자신과 다른 사람의 행동과 내면을 이해한다.</td></tr><tr><td class="">유머 감각</td><td class="">진지한 상황에서도 유희를 발견한다.</td></tr><tr><td class="">서사 설계력</td><td class="">흩어진 사건과 정보를 하나의 이야기로 조직한다.</td></tr></tbody></table></div>
+<h3>갖추고 싶은 인간적 태도</h3>
+<p>소탈함, 인간미, 자유로움, 호기심, 유희 정신, 진정성.</p>
+<p>지적이지만 현학적이지 않고, 냉소적이지만 냉혹하지 않으며, 진지하지만 스스로를 지나치게 심각하게 여기지 않는 사람.</p>
+<p>자신이 뛰어난 작가라는 사실을 증명하려 애쓰기보다 실제로 좋은 이야기를 만들어내는 사람.</p>
+<h3>핵심 훈련 과목</h3>
+<div class="card"><div class="card-h"><span class="code">W01</span><h4>제로베이스 집필</h4></div><dl><dt>훈련 역량</dt><dd>생산력 · 전개력 · 창작 지구력</dd><dt>방법</dt><dd>AI에게 주제, 톤, 시점, 양식, 제약 조건을 받아 백지에서 집필한다. 첫 문장과 줄거리는 제공받지 않는다.</dd><dt>목표</dt><dd>500~1,000자 / 20분</dd></dl></div>
+<div class="card"><div class="card-h"><span class="code">W02</span><h4>문체 변환</h4></div><dl><dt>훈련 역량</dt><dd>표현력 · 문장력 · 글쓰기의 저점 향상</dd><dt>방법</dt><dd>AI가 작성한 평범한 장면을 자신의 문체와 호흡으로 재구성한다. 내용만 유지한 채 문장을 새로 작성한다.</dd><dt>목표</dt><dd>200~500자 / 10분</dd></dl></div>
+<div class="card"><div class="card-h"><span class="code">W03</span><h4>하이 콘셉트 로그라인</h4></div><dl><dt>훈련 역량</dt><dd>발상력 · 연상력 · 트릭스터적 사고</dd><dt>방법</dt><dd>서로 무관한 단어 3개를 받아 하나의 매력적인 이야기로 연결한다. 동일한 단어로 다른 가능성도 탐색한다.</dd><dt>목표</dt><dd>로그라인 3개 / 5분</dd></dl></div>
+<div class="card"><div class="card-h"><span class="code">W04</span><h4>대사 및 인물 훈련</h4></div><dl><dt>훈련 역량</dt><dd>인간 이해 · 유머 · 인물 표현력</dd><dt>방법</dt><dd>설명 없이 대화만으로 인물의 성격, 관계, 갈등을 드러낸다.</dd><dt>빈도</dt><dd>요일별 순환 훈련</dd></dl></div>
+<div class="card"><div class="card-h"><span class="code">W05</span><h4>관점 및 톤 전환</h4></div><dl><dt>훈련 역량</dt><dd>인지적 유연성 · 감수성</dd><dt>방법</dt><dd>동일한 사건을 비극과 희극으로 각각 표현하거나, 서로 다른 인물의 시점으로 작성한다.</dd><dt>빈도</dt><dd>요일별 순환 훈련</dd></dl></div>
+<div class="card"><div class="card-h"><span class="code">W06</span><h4>아이디어 채집</h4></div><dl><dt>훈련 역량</dt><dd>호기심 · 일상의 창작 자원화</dd><dt>방법</dt><dd>흥미로운 대사, 사람, 행동, 모순, 문장, 설정을 발견하는 즉시 기록한다. 가치를 판단하는 것은 나중으로 미룬다.</dd><dt>빈도</dt><dd>일상 상시 훈련</dd></dl></div>
+<div class="card"><div class="card-h"><span class="code">W07</span><h4>능동적 독서</h4></div><dl><dt>훈련 역량</dt><dd>문학적 감각 · 서사 설계력</dd><dt>방법</dt><dd>작품을 읽으면서 작가의 문체, 정보 배치, 복선, 대사, 인물 설계를 분석한다.</dd><dt>목표</dt><dd>매일 15분 이상 권장</dd></dl></div>
+<h3>작가 훈련의 최종 목표</h3>
+<p>좋은 글을 쓸 수 있을 때만 글을 쓰는 것이 아니라, 언제든 일정 수준 이상의 글을 생산할 수 있는 상태.</p>
+<p>생각이 있어야 글을 쓰는 것이 아니라, 글을 쓰면서 생각을 발견할 수 있는 상태.</p>
+<p class="lead"><b>창의력을 특별히 발휘하지 않아도 읽을 만한 글이 나오고, 창의력을 발휘했을 때는 자신만의 색깔이 드러나는 작가.</b></p></section><section class="sec" id="s04"><header class="sh"><span class="no">04</span><div><span class="en">COMPETITOR</span><h2>승부사</h2></div></header><h3>ROLE MODEL : 페이커</h3>
+<p class="lead"><b>세계를 정확히 인식하고, 어떤 상황에서도 최선의 수를 선택하며, 결정적인 순간에 자신의 능력을 발휘하는 사람.</b></p>
+<p>탐정의 역량은 이 영역에 포함한다. 관찰력, 기억력, 추론력은 세계를 정확하게 이해하기 위한 수단이고, 승부사의 판단력과 결단력은 그 이해를 실제 행동으로 전환하는 능력이다.</p>
+<h3>갖추고 싶은 능력</h3>
+<div class="tw"><table><thead><tr><th class="">역량</th><th class="">목표</th></tr></thead><tbody><tr><td class="">순간 집중력</td><td class="">필요한 순간에 의도적으로 주의력을 집중한다.</td></tr><tr><td class="">지속 집중력</td><td class="">외부 자극에 흔들리지 않고 사고를 지속한다.</td></tr><tr><td class="">관찰력</td><td class="">남들이 지나치는 정보와 변화를 포착한다.</td></tr><tr><td class="">기억력</td><td class="">정보를 정확하게 저장하고 필요한 순간에 인출한다.</td></tr><tr><td class="">상황 인식력</td><td class="">개별 정보와 전체적인 맥락을 동시에 파악한다.</td></tr><tr><td class="">논리적 추론력</td><td class="">증거를 바탕으로 타당한 결론을 도출한다.</td></tr><tr><td class="">가설 검증력</td><td class="">자신이 믿고 싶은 결론조차 의심한다.</td></tr><tr><td class="">확률적 사고</td><td class="">불확실한 상황에서 가능성과 위험을 비교한다.</td></tr><tr><td class="">전략적 사고</td><td class="">현재 선택이 미래에 미치는 영향을 고려한다.</td></tr><tr><td class="">판단력</td><td class="">제한된 정보에서도 합리적인 선택을 한다.</td></tr><tr><td class="">결단력</td><td class="">판단을 마쳤다면 망설이지 않고 행동한다.</td></tr><tr><td class="">적응력</td><td class="">새로운 정보에 따라 자신의 판단을 수정한다.</td></tr><tr><td class="">복기 능력</td><td class="">결과와 판단의 품질을 구분하고 개선한다.</td></tr><tr><td class="">압박 대응력</td><td class="">중압감 속에서도 사고의 품질을 유지한다.</td></tr><tr><td class="">결정적 수행력</td><td class="">중요한 순간에 축적된 능력을 꺼내 사용한다.</td></tr></tbody></table></div>
+<h3>갖추고 싶은 인간적 태도</h3>
+<p>평정심, 겸손함, 객관성, 승부 근성, 대담함, 회복력.</p>
+<p>평소에는 자신의 능력을 과시하지 않지만, 자신의 능력이 시험받는 순간에는 두려움 때문에 물러서지 않는다.</p>
+<p>이미 발생한 실수에 매몰되지 않고, 승리 확률이 낮더라도 그것을 조금이라도 높일 수 있는 선택에 집중한다.</p>
+<h3>BIG GAME HUNTER — 결정적인 순간에 강한 인간</h3>
+<div class="tw"><table><thead><tr><th class="">평소</th><th class="">승부의 순간</th></tr></thead><tbody><tr><td class="">실력을 쌓는다.</td><td class="">실력을 발휘한다.</td></tr><tr><td class="">위험을 계산한다.</td><td class="">계산된 위험을 감수한다.</td></tr><tr><td class="">자신을 의심한다.</td><td class="">결정한 수를 실행한다.</td></tr><tr><td class="">실패를 복기한다.</td><td class="">실패 직후 다음 수에 집중한다.</td></tr><tr><td class="">겸손하게 배운다.</td><td class="">대담하게 승부한다.</td></tr><tr><td class="">기회를 탐색한다.</td><td class="">결정적인 기회를 놓치지 않는다.</td></tr></tbody></table></div>
+<p class="lead"><b>자신의 능력이 시험받는 상황을 회피하지 않는다.</b></p>
+<h3>핵심 훈련 과목</h3>
+<div class="tw"><table class="codes"><thead><tr><th class="">코드</th><th class="">훈련</th><th class="">방법</th></tr></thead><tbody><tr><td class="">C01</td><td class="">순간 관찰</td><td class="">공간이나 사물을 짧게 관찰한 뒤 보지 않고 복기한다.</td></tr><tr><td class="">C02</td><td class="">기억력</td><td class="">능동적 회상, 간격 반복, 지연 회상을 훈련한다.</td></tr><tr><td class="">C03</td><td class="">집중력</td><td class="">필요한 순간 의도적으로 집중하고 이를 유지한다.</td></tr><tr><td class="">C04</td><td class="">논리적 추론</td><td class="">논리 퍼즐, 추리 문제, 가설 검증 문제를 해결한다.</td></tr><tr><td class="">C05</td><td class="">확률적 판단</td><td class="">사건의 가능성을 추정하고 결과와 비교한다.</td></tr><tr><td class="">C06</td><td class="">가설 반증</td><td class="">자신의 결론을 뒤집을 수 있는 증거를 찾는다.</td></tr><tr><td class="">C07</td><td class="">전략 게임</td><td class="">바둑, 체스 등으로 수읽기와 판단을 훈련한다.</td></tr><tr><td class="">C08</td><td class="">시간 압박</td><td class="">제한 시간 안에 정보를 분석하고 결정한다.</td></tr><tr><td class="">C09</td><td class="">열세 극복</td><td class="">불리한 상황에서도 남은 최선의 선택을 찾는다.</td></tr><tr><td class="">C10</td><td class="">실수 복기</td><td class="">실수의 원인과 당시 선택할 수 있었던 대안을 분석한다.</td></tr><tr><td class="">C11</td><td class="">감정 회복</td><td class="">실패하거나 화가 난 직후 다음 과제에 집중한다.</td></tr><tr><td class="">C12</td><td class="">실전 노출</td><td class="">작품 공개, 대회, 발표 등 실제 평가받는 경험을 쌓는다.</td></tr></tbody></table></div>
+<h3>승부사의 사고 프로토콜</h3>
+<p>실제로 감정이 흔들리거나 중요한 판단이 필요한 순간에는 다음 다섯 가지 질문을 사용한다.</p>
+<p class="lead"><b>지금 내가 둘 수 있는 최선의 수는?</b></p>
+<ol class="nums"><li>나는 지금 어떤 감정을 느끼고 있는가?</li><li>내가 진정으로 원하는 결과는 무엇인가?</li><li>확인된 사실과 나의 해석은 무엇인가?</li><li>지금 내가 통제할 수 있는 것은 무엇인가?</li><li>현재 상황에서 가장 합리적인 행동은 무엇인가?</li></ol>
+<p>중요한 것은 감정을 느끼지 않는 것이 아니라, 감정이 자신의 선택권을 가져가지 못하게 하는 것이다.</p>
+<p>또한 모든 일상과 인간관계를 승부로 해석하지 않는다. 무엇을 이겨야 하는 상황인지, 애초에 승부할 필요가 없는 상황인지 구분하는 것도 판단력이다.</p></section><section class="sec" id="s05"><header class="sh"><span class="no">05</span><div><span class="en">SELF-MASTERY</span><h2>자기 운용 능력</h2></div></header><p>이 영역은 별도의 인격이나 사고 모드가 아니다. <b>작가와 승부사라는 두 가지 역량을 자유롭게 꺼내 사용하기 위한 통제 능력</b>이다.</p>
+<div class="tw"><table><thead><tr><th class="">WRITER MODE</th><th class="">COMPETITOR MODE</th></tr></thead><tbody><tr><td class="">가능성을 확장한다.</td><td class="">가능성을 검증하고 선택한다.</td></tr><tr><td class="">감정 · 상상 · 연상 · 유희 · 창조</td><td class="">관찰 · 논리 · 확률 · 판단 · 행동</td></tr></tbody></table></div>
+<p><b>의지에 의한 모드 전환:</b> 두 가지 기질 모두 나 자신이며, 어느 쪽을 사용할지는 내가 선택한다.</p>
+<div class="tw"><table><thead><tr><th class="">역량</th><th class="">목표</th></tr></thead><tbody><tr><td class="">메타인지</td><td class="">현재 자신의 사고와 감정 상태를 인식한다.</td></tr><tr><td class="">자기객관화</td><td class="">자신의 판단과 행동을 한 걸음 떨어져 바라본다.</td></tr><tr><td class="">모드 전환</td><td class="">감성적 사고와 전략적 사고를 의도적으로 전환한다.</td></tr><tr><td class="">주의력 통제</td><td class="">무엇에 집중할지 스스로 결정한다.</td></tr><tr><td class="">충동 조절</td><td class="">욕구와 행동 사이에 선택의 여지를 만든다.</td></tr><tr><td class="">실행력</td><td class="">가능성의 탐색을 멈추고 실제 행동으로 옮긴다.</td></tr><tr><td class="">지속력</td><td class="">의욕이 없는 날에도 자신이 선택한 행동을 수행한다.</td></tr><tr><td class="">감정 조절</td><td class="">감정을 억압하지 않고 상황에 맞게 다룬다.</td></tr></tbody></table></div>
+<h3>핵심 훈련 과목</h3>
+<div class="tw"><table class="codes"><thead><tr><th class="">코드</th><th class="">훈련</th><th class="">방법</th></tr></thead><tbody><tr><td class="">S01</td><td class="">집중 명상</td><td class="">호흡에 집중하고 주의가 흐트러질 때마다 돌아온다.</td></tr><tr><td class="">S02</td><td class="">단일 작업</td><td class="">일정 시간 하나의 작업만 수행한다.</td></tr><tr><td class="">S03</td><td class="">무자극 시간</td><td class="">음악, 영상, 스마트폰 없이 걷거나 대기한다.</td></tr><tr><td class="">S04</td><td class="">충동 유예</td><td class="">즉각적인 욕구가 생겨도 잠시 행동을 유예한다.</td></tr><tr><td class="">S05</td><td class="">감정 인식</td><td class="">자신의 감정을 구체적인 언어로 정의한다.</td></tr><tr><td class="">S06</td><td class="">모드 전환</td><td class="">하나의 상황을 창작자와 승부사의 관점으로 각각 해석한다.</td></tr><tr><td class="">S07</td><td class="">불완전함 견디기</td><td class="">완벽하지 않은 결과물도 끝까지 작성하고 공개한다.</td></tr><tr><td class="">S08</td><td class="">자기 성찰</td><td class="">하루의 행동과 판단을 복기하고 개선점을 기록한다.</td></tr></tbody></table></div></section><section class="sec" id="s06"><header class="sh"><span class="no">06</span><div><span class="en">FOUNDATION</span><h2>생활과 인지적 기반</h2></div></header><p>훈련을 아무리 열심히 하더라도 일상에서 자신의 주의력을 끊임없이 소모한다면 충분한 역량을 발휘하기 어렵다.</p>
+<p>생활 자체가 훈련을 뒷받침하는 환경이 되어야 한다.</p>
+<h3>디지털 자극 관리</h3>
+<p>도파민 자체를 없애거나 초기화하는 것이 아니라, 즉각적인 자극에 자동으로 반응하는 습관을 줄이는 것이 목적이다.</p>
+<div class="tw"><table><thead><tr><th class="">항목</th><th class="">행동 원칙</th></tr></thead><tbody><tr><td class="">쇼츠·릴스</td><td class="">무의식적으로 소비하는 숏폼 콘텐츠 중단</td></tr><tr><td class="">유튜브</td><td class="">목적이 있는 영상은 선택적으로 시청</td></tr><tr><td class="">스마트폰</td><td class="">이동하거나 대기할 때 습관적으로 꺼내지 않기</td></tr><tr><td class="">멀티태스킹</td><td class="">글쓰기, 독서, 식사 등 하나의 행동에 집중</td></tr><tr><td class="">무료함</td><td class="">즉시 자극으로 채우지 않고 생각할 시간으로 활용</td></tr><tr><td class="">오락</td><td class="">의도적으로 선택한 오락은 죄책감 없이 즐기기</td></tr><tr><td class="">AI</td><td class="">자신의 사고와 창작을 대신하기보다 훈련을 보조하도록 사용</td></tr></tbody></table></div>
+<h3>지식과 신체적 기반</h3>
+<div class="tw"><table><thead><tr><th class="">영역</th><th class="">목표</th></tr></thead><tbody><tr><td class="">문학</td><td class="">인간과 이야기의 이해</td></tr><tr><td class="">철학</td><td class="">사고의 깊이와 가치관 확장</td></tr><tr><td class="">심리학</td><td class="">인간의 행동과 인지편향 이해</td></tr><tr><td class="">논리학·수학</td><td class="">엄밀한 추론과 확률적 사고</td></tr><tr><td class="">역사·사회</td><td class="">인간과 사건의 맥락 이해</td></tr><tr><td class="">과학</td><td class="">세계가 작동하는 원리 이해</td></tr><tr><td class="">운동</td><td class="">신체적 체력과 안정적인 생활 기반 확보</td></tr><tr><td class="">수면</td><td class="">기억력과 집중력, 감정 조절을 위한 회복</td></tr></tbody></table></div>
+<p>자신의 정신과 신체를 소모하는 것이 아니라, 더 많은 것을 경험하고 만들어낼 수 있도록 역량을 확장하는 것이 목적이다.</p></section><section class="sec" id="s07"><header class="sh"><span class="no">07</span><div><h2>데일리 훈련 루틴</h2></div></header><p>전체 훈련 과목을 매일 수행할 필요는 없다. 매일 반복할 필수 훈련과 요일별로 순환하는 훈련, 일상 자체에서 수행하는 훈련으로 구분한다.</p>
+<h3>정규 루틴 — DAILY ROUTINE</h3>
+<ul><li><b>하루 훈련 시간:</b> 70분</li><li><b>하루 집필 분량:</b> 700~1,500자</li></ul>
+<div class="tw"><table><thead><tr><th class="">시간대</th><th class="">영역</th><th class="r">시간</th><th class="">훈련 내용</th></tr></thead><tbody><tr><td class="">아침</td><td class="">SELF-MASTERY</td><td class="r">10분</td><td class="">집중 명상 5분 / 전날의 기억 복기 5분</td></tr><tr><td class="">저녁</td><td class="">WRITER</td><td class="r">35분</td><td class="">제로베이스 20분 / 문체 변환 10분 / 로그라인 5분</td></tr><tr><td class="">저녁</td><td class="">COMPETITOR</td><td class="r">10분</td><td class="">관찰·기억·추론·전략 훈련 중 순환</td></tr><tr><td class="">취침 전</td><td class="">FOUNDATION</td><td class="r">15분</td><td class="">능동적 독서 / 지식 습득 및 회상</td></tr><tr><td class=""><b>합계</b></td><td class=""></td><td class="r"><b>70분</b></td><td class=""></td></tr></tbody></table></div>
+<p>출퇴근 및 일상에서는 무자극 시간, 순간 관찰, 아이디어 채집, 감정 조절을 별도로 수행한다.</p>
+<h3>컨디션에 따른 훈련 강도</h3>
+<div class="tw"><table><thead><tr><th class="">구분</th><th class="r">최소 루틴</th><th class="r">정규 루틴</th><th class="r">확장 루틴</th></tr></thead><tbody><tr><td class="">자기 운용</td><td class="r">3분</td><td class="r">10분</td><td class="r">15분</td></tr><tr><td class="">작가 훈련</td><td class="r">10분</td><td class="r">35분</td><td class="r">60분</td></tr><tr><td class="">승부사 훈련</td><td class="r">5분</td><td class="r">10분</td><td class="r">30분</td></tr><tr><td class="">독서</td><td class="r">5분</td><td class="r">15분</td><td class="r">30분</td></tr><tr><td class=""><b>합계</b></td><td class="r"><b>23분</b></td><td class="r"><b>70분</b></td><td class="r"><b>135분</b></td></tr></tbody></table></div>
+<p>바쁜 날이나 컨디션이 좋지 않은 날에는 최소 루틴으로 전환해도 된다. 하루를 실패했다고 규정하고 전부 포기하기보다 그날 가능한 최선의 훈련을 수행하는 것 자체가 승부사적 태도다.</p>
+<h3>주간 순환 훈련</h3>
+<div class="tw"><table><thead><tr><th class="">요일</th><th class="">작가 심화 과제</th><th class="">승부사 심화 과제</th></tr></thead><tbody><tr><td class="">월</td><td class="">인물과 대사</td><td class="">관찰력</td></tr><tr><td class="">화</td><td class="">감정과 심리 묘사</td><td class="">기억력</td></tr><tr><td class="">수</td><td class="">관점 전환</td><td class="">논리적 추론</td></tr><tr><td class="">목</td><td class="">톤 전환</td><td class="">확률적 판단</td></tr><tr><td class="">금</td><td class="">즉흥 창작</td><td class="">시간 압박 의사결정</td></tr><tr><td class="">토</td><td class="">자유 집필 및 작품 완성</td><td class="">전략 게임 및 실전</td></tr><tr><td class="">일</td><td class="">습작 복기</td><td class="">판단 복기 및 주간 성찰</td></tr></tbody></table></div></section><section class="sec" id="s08"><header class="sh"><span class="no">08</span><div><h2>성장 및 평가 체계</h2></div></header><p>훈련을 수행했다는 만족감만 얻고 실제 능력이 성장하지 않는 상황도 경계한다.</p>
+<p>훈련 과정뿐 아니라 자신의 실제 실력이 어떻게 변화하는지도 확인한다.</p>
+<div class="tw"><table><thead><tr><th class="">평가 영역</th><th class="">측정할 지표</th></tr></thead><tbody><tr><td class="">생산력</td><td class="">제한 시간 내 작성한 글자 수</td></tr><tr><td class="">전개력</td><td class="">외부 도움 없이 장면을 끝까지 이어가는 능력</td></tr><tr><td class="">표현력</td><td class="">이전 습작과 비교한 문장 및 문체의 변화</td></tr><tr><td class="">발상력</td><td class="">로그라인 생산량과 아이디어의 다양성</td></tr><tr><td class="">관찰력</td><td class="">관찰한 정보의 정확도와 누락률</td></tr><tr><td class="">기억력</td><td class="">즉시 회상 및 지연 회상의 정확도</td></tr><tr><td class="">추론력</td><td class="">정답률과 추론 과정의 타당성</td></tr><tr><td class="">판단력</td><td class="">의사결정의 근거와 확신도의 적절성</td></tr><tr><td class="">압박 대응력</td><td class="">제한 시간과 압박 유무에 따른 수행력 차이</td></tr><tr><td class="">자기통제력</td><td class="">계획한 행동을 실제 수행한 비율</td></tr><tr><td class="">주의력</td><td class="">무의식적인 스마트폰 및 숏폼 사용 시간</td></tr></tbody></table></div>
+<h3>성장 단계</h3>
+<div class="tw"><table><thead><tr><th class="">단계</th><th class="">기간</th><th class="">목표</th></tr></thead><tbody><tr><td class="">01. 통제</td><td class="">1~2주차</td><td class="">무의식적인 자극 소비를 줄이고 훈련을 시작한다.</td></tr><tr><td class="">02. 기초</td><td class="">3~4주차</td><td class="">집필·관찰·기억·집중 훈련을 습관화한다.</td></tr><tr><td class="">03. 확장</td><td class="">2개월차</td><td class="">훈련의 분량과 난이도를 높이고 모드 전환을 연습한다.</td></tr><tr><td class="">04. 실전</td><td class="">3개월차</td><td class="">단편소설을 완성하고 실제 평가와 승부의 장에 들어간다.</td></tr><tr><td class="">05. 자기극복</td><td class="">4개월차 이후</td><td class="">실전에서 확인한 한계를 바탕으로 훈련을 반복하고 발전시킨다.</td></tr></tbody></table></div>
+<blockquote>시간, 분량, 성장 단계는 현재까지 논의한 목표를 바탕으로 설정한 초기 기준이다. 과학적으로 검증된 최적의 훈련량이나 성장 속도를 의미하지 않으며, 실제 훈련을 하면서 조정한다.</blockquote></section><section class="sec" id="s09"><header class="sh"><span class="no">09</span><div><h2>프로젝트 운영 원칙</h2></div></header><ol class="nums"><li><b>생산이 평가에 앞선다.</b> 글을 쓰는 도중에는 좋은 글인지 판단하지 않는다.</li><li><b>실전이 자의식에 앞선다.</b> 자신이 뛰어나다는 믿음을 실제 결과물과 실력으로 검증한다.</li><li><b>사실이 감정에 앞선다.</b> 판단의 순간에는 자신이 믿고 싶은 것보다 확인된 사실을 우선한다.</li><li><b>행동이 계획에 앞선다.</b> 완벽한 훈련 시스템을 설계하는 것으로 훈련을 대신하지 않는다.</li><li><b>성장이 자존심에 앞선다.</b> 자신의 부족함을 인정하는 것을 패배로 여기지 않는다.</li><li><b>자유가 규율에 앞선다.</b> 규칙에 종속되기 위해서가 아니라 더 자유로워지기 위해 훈련한다.</li><li><b>탁월함이 과시를 요구하지 않는다.</b> 능력은 기르되 소탈함과 인간미를 잃지 않는다.</li><li><b>자기극복을 타인에게 강요하지 않는다.</b> 자신에게 높은 기준을 적용하되 타인의 삶을 존중한다.</li><li><b>유희를 잃지 않는다.</b> 훈련으로 인해 삶이 경직되고 창작의 즐거움이 사라지지 않도록 한다.</li></ol></section><section class="sec" id="s10"><header class="sh"><span class="no">10</span><div><span class="en">MANIFESTO</span><h2>내가 되고 싶은 인간</h2></div></header><h3>나 자신이라는 작품</h3>
+<p>나는 나 자신의 가능성에 타협하지 않는다.</p>
+<p>내가 어디까지 갈 수 있는지 확인하기 전에 스스로 한계를 정하지 않는다. 타인이 충분하다고 말하더라도 그것을 나의 최종적인 모습으로 받아들이지 않는다.</p>
+<p>나는 자유롭게 상상하고 끊임없이 창조한다. 평범한 것에서 특별함을 발견하고, 무관한 것들을 연결하며, 아무것도 없는 곳에서 이야기를 만들어낸다.</p>
+<p>나는 인간의 어리석음과 불완전함을 이해하되 인간을 경멸하지 않는다. 지성을 갖추되 현학적이지 않고, 능력을 갖추되 과시하지 않는다.</p>
+<p>나는 누구보다 깊이 감정을 느낀다. 그러나 나의 선택권을 감정에 넘기지 않는다.</p>
+<p>불리한 상황에서도 지나간 수에 매몰되지 않는다. 승리할 가능성이 조금이라도 남아 있다면 그것을 높일 수 있는 최선의 수를 찾는다.</p>
+<p>나는 결정적인 순간을 회피하지 않는다. 나의 실제 능력이 시험받는 것을 두려워하지 않으며, 실패의 가능성 때문에 도전을 포기하지 않는다.</p>
+<p>자신의 능력을 믿되 자신의 판단을 의심할 수 있다. 실패하면 복기하고, 부족하면 배우며, 흔들리면 다시 돌아온다.</p>
+<p>나는 나의 주의력과 시간, 행동의 주인이 된다. 순간적인 자극과 타인의 평가가 내 삶의 방향을 결정하도록 두지 않는다.</p>
+<p>가능성을 열어야 할 때는 한없이 자유롭고, 가능성을 닫아야 할 때는 주저하지 않는다.</p>
+<p>나는 타인에게 나의 삶을 강요하지 않는다. 그들이 나와 다른 행복을 추구한다면 그 선택을 존중한다.</p>
+<p>나의 감수성과 장난기, 엉뚱함을 부정하지 않는다. 오히려 그것을 발전시키고 필요할 때 자유롭게 사용할 수 있는 힘을 기른다.</p>
+<p>내 일에는 진지하되 나 자신을 지나치게 심각하게 여기지 않는다.</p>
+<p>나는 내가 원하는 인간이 되기 위해 나 자신을 끊임없이 만들어간다.</p>
+<p class="lead"><b>능력은 날카롭게.</b></p>
+<p class="lead"><b>태도는 소탈하게.</b></p>
+<p class="lead"><b>정신은 자유롭게.</b></p>
+<p class="lead"><b>승부의 순간에는 대담하게.</b></p>
+<div class="orn" aria-hidden="true">✦</div>
+<p>이 프로젝트는 기존의 자신을 버리는 것이 목표가 아니다.</p>
+<p>감정적인 자신, 트릭스터 기질을 가진 자신, 상상에 빠지는 자신을 제거하는 것이 아니다. 그 모든 기질을 더욱 발전시키면서, 필요할 때 누구보다 냉정하고 집중력 있는 인간이 될 수 있는 힘을 기르는 것이다.</p>
+<blockquote><b>자신에게는 니체의 자기극복을.</b><br><b>타인에게는 불교의 자비를.</b><br><b>창작에는 장진의 자유로움을.</b><br><b>승부에는 페이커의 냉철함과 대담함을.</b></blockquote>
+<p>이것을 프로젝트의 기본 헌장으로 삼고, 각 훈련 과목의 구체적인 방법과 난이도, 평가 기준을 발전시켜 나간다.</p></section></main><script>(()=>{const links=[...document.querySelectorAll('.bar a')];const secs=links.map(a=>document.querySelector(a.hash));const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id));const on=links.find(a=>a.classList.contains('on'));if(on)on.scrollIntoView({block:'nearest',inline:'nearest'});}})},{rootMargin:'-30% 0px -60% 0px'});secs.forEach(s=>s&&io.observe(s));})();</script><!--pwa--><script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('./sw.js').catch(() => {});</script><!--/pwa--></body></html>

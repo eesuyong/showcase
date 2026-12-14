@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>습작 : 작가가 되는 연습</title>
+<meta name="description" content="매일 세 개의 이야기를 상상하고, 하나의 이야기를 글로 만든다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 습작 — 디지털 습작 노트. 색은 기획서 06장 그대로. */
+:root {
+  --bg: #F7F5F0; --paper: #FDFCF9; --ink: #252525; --sub: #8C8983; --accent: #526B5A; --line: #E4E0D8;
+  --soft: #EFECE5; --ai: #F1EFEA; --warn: #9A5B3C;
+  --serif: "Noto Serif KR", "AppleMyungjo", "Nanum Myeongjo", serif;
+  --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --body: var(--serif); --size: 17px; --lh: 1.9;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #191B1A; --paper: #202322; --ink: #E6E4DF; --sub: #8F8D87; --accent: #8DAE98; --line: #313533;
+  --soft: #262A28; --ai: #262928; --warn: #D49A7A; color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --bg: #191B1A; --paper: #202322; --ink: #E6E4DF; --sub: #8F8D87; --accent: #8DAE98; --line: #313533;
+    --soft: #262A28; --ai: #262928; --warn: #D49A7A; color-scheme: dark;
+  }
+}
+:root[data-font="sans"] { --body: var(--sans); }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--sans);
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+/* 머리와 메뉴: 모바일은 메뉴가 아래, PC는 위 */
+.top {
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px;
+  padding: calc(10px + env(safe-area-inset-top)) 20px 10px; background: var(--bg);
+}
+.brand { font: 600 19px/1 var(--serif); text-decoration: none; letter-spacing: .02em; }
+.gear { margin-left: auto; color: var(--sub); display: grid; place-items: center; width: 36px; height: 36px; }
+.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; justify-content: space-around;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line);
+}
+.tabs a { flex: 1; text-align: center; text-decoration: none; color: var(--sub); padding: 8px 0; font-size: 15px; }
+.tabs a.on { color: var(--ink); font-weight: 600; }
+@media (min-width: 760px) {
+  body { padding-bottom: 40px; }
+  .tabs { position: static; border: 0; padding: 0; margin-left: 28px; gap: 4px; background: none; justify-content: flex-start; }
+  .tabs a { flex: none; padding: 6px 12px; }
+}
+body.writing .tabs { display: none; }
+body.writing { padding-bottom: 0; }
+body.focus .top, body.focus .chrome { display: none; }
+
+main { max-width: 720px; margin: 0 auto; padding: 8px 20px 40px; }
+main.wide { max-width: 1080px; }
+
+/* 글자 */
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; }
+h1 { font-size: 26px; line-height: 1.35; margin: 18px 0 6px; }
+h2 { font-size: 19px; margin: 34px 0 10px; }
+h3 { font-size: 16px; margin: 22px 0 8px; }
+.kicker { font: 600 11px/1 var(--sans); letter-spacing: .16em; color: var(--sub); text-transform: uppercase; }
+.sub { color: var(--sub); }
+.small { font-size: 13px; }
+.serif { font-family: var(--serif); }
+.num { font-variant-numeric: tabular-nums; }
+p { margin: 8px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+
+/* 버튼: 한 화면에 주 버튼 하나 */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 0 22px;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--paper); text-decoration: none; cursor: pointer;
+}
+.btn.main { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+:root[data-theme="dark"] .btn.main { color: #142019; }
+@media (prefers-color-scheme: dark) { :root[data-theme="auto"] .btn.main { color: #142019; } }
+.btn.block { display: flex; width: 100%; }
+.btn:disabled { opacity: .4; cursor: default; }
+.link { background: none; border: 0; padding: 4px 0; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.link.quiet { color: var(--sub); }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.row.end { justify-content: flex-end; }
+.spread { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.mini { border: 1px solid var(--line); background: none; border-radius: 8px; padding: 4px 10px; font-size: 13px; color: var(--sub); cursor: pointer; }
+
+/* 오늘 */
+.date { font: 600 30px/1.25 var(--serif); margin: 20px 0 2px; }
+.sets { margin: 26px 0 8px; }
+.set { padding: 18px 0; border-top: 1px solid var(--line); }
+.set:last-child { border-bottom: 1px solid var(--line); }
+.words { font: 400 21px/1.5 var(--serif); margin-top: 6px; word-break: keep-all; }
+.words .dot { color: var(--sub); margin: 0 .35em; }
+.words .w.used { color: var(--accent); }
+.kinds { font-size: 12px; color: var(--sub); margin-top: 2px; }
+.steps { display: flex; gap: 6px; flex-wrap: wrap; margin: 22px 0 18px; font-size: 13px; color: var(--sub); }
+.steps span { padding: 2px 0; }
+.steps span.on { color: var(--ink); font-weight: 600; }
+.steps span.done { color: var(--accent); }
+.steps i { font-style: normal; color: var(--line); }
+.note { background: var(--soft); border-radius: 10px; padding: 12px 14px; font-size: 14px; margin: 14px 0; }
+.note.warn { color: var(--warn); }
+.carry { display: block; text-decoration: none; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; margin: 18px 0; background: var(--paper); }
+
+/* 입력: 종이 */
+textarea, input[type=text], input[type=search], input[type=time], select {
+  width: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; outline: none;
+}
+textarea:focus, input:focus, select:focus { border-color: var(--accent); }
+textarea { resize: none; display: block; overflow: hidden; }
+.logline { font: 400 17px/1.7 var(--serif); min-height: 84px; margin-top: 12px; }
+.editor { font-family: var(--body); font-size: var(--size); line-height: var(--lh); min-height: 220px; padding: 18px; border-color: transparent; }
+.editor:focus { border-color: var(--line); }
+.title-in { font: 600 22px/1.4 var(--serif); border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; padding: 8px 0; }
+.title-in:focus { border-color: var(--accent); }
+label.field { display: block; margin: 16px 0 6px; font-size: 13px; color: var(--sub); }
+
+/* 콘셉트 고르기 */
+.choices { display: grid; gap: 10px; margin: 14px 0 22px; }
+.choice { display: flex; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); cursor: pointer; text-align: left; }
+.choice.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.choice .k { font: 600 12px/1.9 var(--sans); color: var(--sub); flex: none; width: 18px; }
+.choice .t { font: 400 16px/1.7 var(--serif); }
+
+/* 집필 */
+.pin { position: sticky; top: calc(56px + env(safe-area-inset-top)); z-index: 3; background: var(--bg); padding: 8px 0 10px; border-bottom: 1px solid var(--line); }
+.pin .lg { font: 400 15px/1.6 var(--serif); }
+.cond { display: grid; grid-template-columns: 52px 1fr; gap: 6px 10px; font-size: 14px; margin: 10px 0 2px; }
+.cond dt { color: var(--sub); }
+.cond dd { margin: 0; }
+.cond select { padding: 4px 8px; width: auto; font-size: 14px; }
+.scene { margin: 26px 0; }
+.scene .head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.scene .head .kicker { flex: 1; }
+.scene .cnt { font-size: 12px; color: var(--sub); font-variant-numeric: tabular-nums; }
+.meter {
+  position: sticky; bottom: 0; z-index: 3; display: flex; gap: 14px; align-items: center; justify-content: space-between;
+  padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); font-size: 13px; color: var(--sub);
+}
+.meter.hide .stat { visibility: hidden; }
+.unfocus { position: fixed; top: calc(8px + env(safe-area-inset-top)); right: 10px; z-index: 6; opacity: .45; }
+body:not(.focus) .unfocus { display: none; }
+
+/* 문체 변환 */
+.peek { font: 400 15px/1.8 var(--body); color: var(--sub); white-space: pre-wrap; border-left: 2px solid var(--line); padding: 2px 0 2px 14px; margin: 10px 0; }
+.peek.clip { max-height: 7.2em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); cursor: pointer; }
+.add { margin: 20px 0 28px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.add.off { opacity: .5; }
+.add .why { font-size: 13px; color: var(--sub); margin: 4px 0 10px; }
+.pair { display: grid; gap: 12px; }
+@media (min-width: 900px) { .pair { grid-template-columns: 1fr 1fr; } }
+.ai { background: var(--ai); border-radius: 10px; padding: 14px 16px; font: 400 15px/1.85 var(--sans); color: var(--sub); white-space: pre-wrap;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.ai ul { margin: 0; padding-left: 18px; white-space: normal; }
+.tag-ai { font: 600 11px/1 var(--sans); letter-spacing: .12em; color: var(--sub); margin-bottom: 8px; display: block; }
+.mine { min-height: 140px; font-family: var(--body); font-size: var(--size); line-height: var(--lh); }
+
+/* 목록 */
+.list { list-style: none; margin: 10px 0; padding: 0; }
+.list li { border-bottom: 1px solid var(--line); }
+.item { display: block; padding: 16px 0; text-decoration: none; }
+.item .t { font: 600 17px/1.5 var(--serif); }
+.item .m { font-size: 13px; color: var(--sub); margin-top: 3px; }
+.item .l { font: 400 14px/1.6 var(--serif); color: var(--sub); margin-top: 4px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+.chip { border: 1px solid var(--line); background: none; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: var(--sub); cursor: pointer; }
+.chip.on { border-color: var(--ink); color: var(--ink); }
+.tag { display: inline-block; font-size: 12px; color: var(--accent); margin-right: 8px; }
+.idea { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.idea .t { font: 400 16px/1.7 var(--serif); }
+.idea .m { font-size: 12px; color: var(--sub); margin-top: 4px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.star { background: none; border: 0; cursor: pointer; font-size: 17px; color: var(--line); padding: 0 2px; line-height: 1; }
+.star.on { color: var(--accent); }
+.tagin { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; padding: 2px 0; font-size: 12px; width: 140px; }
+.empty { color: var(--sub); padding: 30px 0; text-align: center; }
+
+/* 읽기 */
+.read { font: 400 var(--size)/var(--lh) var(--body); white-space: pre-wrap; word-break: keep-all; margin: 20px 0; }
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 18px 0; }
+.facts div { background: var(--paper); padding: 12px 14px; }
+.facts b { display: block; font: 600 20px/1.3 var(--serif); font-variant-numeric: tabular-nums; }
+.facts span { font-size: 12px; color: var(--sub); }
+@media (min-width: 760px) { .facts.four { grid-template-columns: repeat(4, 1fr); } }
+
+/* 기록 */
+.bars { display: flex; align-items: flex-end; gap: 6px; height: 120px; margin: 14px 0 4px; }
+.bars div { flex: 1; background: var(--accent); opacity: .75; border-radius: 3px 3px 0 0; min-height: 2px; }
+.bars div.zero { background: var(--line); opacity: 1; }
+.barlab { display: flex; gap: 6px; font-size: 11px; color: var(--sub); }
+.barlab span { flex: 1; text-align: center; }
+.ladder { width: 100%; border-collapse: collapse; font-size: 14px; margin: 10px 0; }
+.ladder td, .ladder th { padding: 9px 4px; border-bottom: 1px solid var(--line); text-align: left; }
+.ladder th { font-weight: 400; color: var(--sub); font-size: 12px; }
+.ladder tr.got td:first-child { color: var(--accent); font-weight: 600; }
+.ladder td.r, .ladder th.r { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* 도전 */
+.clock { font: 600 34px/1 var(--serif); font-variant-numeric: tabular-nums; }
+.progress { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; margin: 8px 0; }
+.progress i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+
+/* 설정 */
+.set-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.set-row > span:first-child { flex: none; }
+.set-row select, .set-row input { width: auto; max-width: 60%; padding: 8px 10px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+.seg button { border: 0; background: var(--paper); padding: 7px 12px; font-size: 14px; cursor: pointer; color: var(--sub); }
+.seg button.on { background: var(--ink); color: var(--bg); }
+input[type=range] { width: 150px; accent-color: var(--accent); }
+
+/* 제출 시트 */
+.sheet { position: fixed; inset: 0; z-index: 20; background: rgba(20, 20, 18, .35); display: flex; align-items: flex-end; justify-content: center; }
+.sheet .box {
+  background: var(--bg); width: 100%; max-width: 560px; max-height: 92vh; overflow: auto; border-radius: 16px 16px 0 0;
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+}
+@media (min-width: 760px) { .sheet { align-items: center; } .sheet .box { border-radius: 16px; } }
+.sheet h2 { margin-top: 4px; }
+.sheet ol { padding-left: 20px; margin: 10px 0; }
+.sheet ol li { margin: 6px 0; }
+.fname { font: 13px/1.4 ui-monospace, Menlo, monospace; background: var(--soft); padding: 6px 10px; border-radius: 6px; word-break: break-all; }
+.paste { min-height: 120px; font-size: 13px; font-family: ui-monospace, Menlo, monospace; }
+.toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 30;
+  background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px; max-width: 90vw; }
+.manifesto { font: 400 15px/2 var(--serif); color: var(--sub); text-align: center; margin: 46px 0 10px; }
+.score { font: 600 20px/1 var(--serif); color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.score small { font: 400 12px var(--sans); color: var(--sub); }
+.verdict { font: 400 15px/1.7 var(--serif); color: var(--accent); margin: 12px 0 0; }
+.pts { padding-left: 18px; margin: 10px 0; }
+.pts li { margin: 3px 0; }
+
+</style>
+<!--pwa--><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="theme-color" content="#526B5A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="습작"><!--/pwa--></head>
+<body>
+<header class="top">
+  <a class="brand" href="#/today">습작</a>
+  <nav class="tabs" aria-label="메뉴">
+    <a href="#/today" data-tab="today">오늘</a>
+    <a href="#/works" data-tab="works">습작</a>
+    <a href="#/ideas" data-tab="ideas">발상</a>
+    <a href="#/progress" data-tab="progress">기록</a>
+  </nav>
+  <a class="gear" href="#/settings" aria-label="설정" title="설정">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+  </a>
+</header>
+<main id="app"></main>
+<div id="sheet" class="sheet" hidden></div>
+<script>
+// 글감 단어 사전. 하루 3세트 × 3단어를 날짜로 뽑는다(app.js의 wordSets).
+// 한 세트의 세 단어는 서로 다른 분류에서 뽑고, 최근 REST_DAYS일 안에 나온 단어는 다시 뽑지 않는다.
+// 단어는 쉼표로 나눈다. 단어를 고치면 그날 이후의 출제가 바뀐다(이미 연 날의 단어는 기기에 저장돼 그대로다).
+const WORDS = {
+  인물: `쌍둥이, 막내, 외동딸, 장남, 의붓아버지, 새어머니, 할머니, 증조할아버지, 사촌, 처제, 시누이, 사돈, 첫사랑,
+    전남편, 전처, 약혼자, 소꿉친구, 동창, 하숙생, 집주인, 세입자, 이웃집 노인, 단골손님, 낯선 아이, 가출 소년,
+    은둔자, 상속자, 쌍둥이 형, 목격자, 실종자, 용의자, 피해자, 증인, 공범, 밀고자, 망명자, 탈영병, 전학생,
+    재수생, 신입 사원, 퇴직자, 노숙인, 떠돌이 악사, 천재 소녀, 몽유병 환자, 기억상실자, 거짓말쟁이, 수집가,
+    구두쇠, 허풍쟁이, 겁쟁이, 고집쟁이, 이방인, 여행자, 순례자, 피난민, 귀향자, 마지막 생존자, 유령, 도플갱어,
+    주정뱅이, 팬클럽 회장, 입양아, 후견인, 쌍둥이 자매, 자원봉사자, 반장, 깡패 두목, 사기꾼, 소매치기, 탈옥수,
+    문지기, 은퇴한 스파이, 무명 가수, 왕년의 스타, 짝사랑하는 사람, 백 살 노인, 신혼부부, 늦둥이, 가정부`,
+  직업: `부검의, 장의사, 조향사, 성우, 속기사, 번역가, 통역사, 대필 작가, 교정자, 사서, 기록연구사, 문화재 복원가,
+    피아노 조율사, 악기 장인, 제빵사, 바리스타, 소믈리에, 정육점 주인, 생선 장수, 꽃집 주인, 열쇠공, 시계 수리공,
+    구두 수선공, 재단사, 세탁소 주인, 이발사, 미용사, 세신사, 등대지기, 산림 감시원, 해녀, 어부, 양봉가, 농부,
+    택배 기사, 대리운전 기사, 택시 기사, 버스 기사, 기관사, 항해사, 관제사, 승무원, 경비원, 환경미화원,
+    엘리베이터 수리공, 배관공, 도배사, 간호사, 조산사, 마취과 의사, 수의사, 약사, 사회복지사, 상담사, 점술가,
+    무당, 신부, 수녀, 스님, 판사, 검사, 국선 변호사, 형사, 교도관, 법의학자, 보험 조사원, 감정평가사, 세무사,
+    경매사, 전당포 주인, 고물상, 기상 캐스터, 아나운서, 라디오 DJ, 사진사, 영사기사, 마술사, 곡예사, 광대,
+    대역 배우, 스턴트맨, 성형외과 의사, 정신과 의사, 사육사, 박제사, 천문학자, 고고학자, 지질학자, 해양학자,
+    집배원, 전화 교환원, 콜센터 상담원, 웨딩 플래너, 유품 정리사, 동시통역사, 탐정, 요리 연구가`,
+  사물: `우산, 오르골, 만년필, 타자기, 회중시계, 손거울, 열쇠 꾸러미, 자물쇠, 편지 봉투, 엽서, 일기장, 앨범,
+    필름 카메라, 녹음기, 카세트테이프, 라디오, 공중전화, 삐삐, 무전기, 망원경, 나침반, 낡은 지도, 지구본,
+    모래시계, 메트로놈, 체스판, 주사위, 트럼프 카드, 화투, 복권, 영수증, 택배 상자, 여행 가방, 유모차, 휠체어,
+    지팡이, 의족, 보청기, 안경, 틀니, 가발, 마네킹, 곰 인형, 꼭두각시, 가면, 왕관, 반지, 목걸이, 한쪽 장갑,
+    넥타이, 빨간 구두, 고무장화, 털모자, 우비, 도시락, 보온병, 밥솥, 냉장고, 전자레인지, 다리미, 재봉틀,
+    세탁기, 선풍기, 석유난로, 전기장판, 촛불, 성냥, 라이터, 손전등, 거울, 액자, 초상화, 물감, 연필깎이, 지우개,
+    수첩, 달력, 신문, 잡지, 국어사전, 성경, 족보, 유언장, 계약서, 차용증, 신분증, 여권, 명함, 통장, 금고, 동전,
+    지폐, 돼지 저금통, 빈 병, 유리구슬, 조개껍데기, 화석, 운석, 새장, 어항, 화분, 씨앗 봉투, 소금, 통조림,
+    라면, 김치통, 약봉지, 체온계, 주사기, 붕대, 반창고, 수갑, 낚싯대, 리모컨, 자전거, 비디오테이프`,
+  장소: `세탁소, 동네 목욕탕, 동네 슈퍼, 편의점, 분식집, 노래방, PC방, 만화방, 비디오 가게, 사진관, 전당포, 헌책방,
+    문방구, 철물점, 약국, 한의원, 치과, 산부인과, 장례식장, 납골당, 공동묘지, 화장터, 결혼식장, 뷔페, 폐교, 분교,
+    기숙사, 고시원, 옥탑방, 반지하, 다락방, 지하실, 창고, 비상계단, 옥상, 지하 주차장, 지하철, 고속버스 터미널,
+    기차역, 간이역, 공항, 출국장, 세관, 유람선, 여객선 갑판, 등대, 방파제, 무인도, 해수욕장, 갯벌, 염전, 수산시장,
+    재래시장, 야시장, 백화점, 대형 마트, 놀이공원, 회전목마, 관람차, 동물원, 수족관, 식물원, 천문대, 박물관,
+    미술관, 도서관, 서고, 영화관, 극장 분장실, 무대 뒤, 방송국, 라디오 부스, 경찰서, 파출소, 법정, 교도소,
+    면회실, 응급실, 중환자실, 수술실, 정신병원, 요양원, 보건소, 우체국, 은행, 금고실, 시청, 주민센터, 군부대,
+    초소, 휴전선, 국경, 검문소, 터널, 산장, 고속도로 휴게소, 캠핑장, 폐광, 숲속 오두막, 산사, 성당, 교회,
+    기도원, 점집, 찜질방, 모텔, 여관, 호텔 스위트룸, 엘리베이터 안, 심야 버스, 빨래방, 컨테이너 사무실`,
+  사건: `동창회, 결혼식, 장례식, 돌잔치, 환갑잔치, 생일 파티, 송별회, 신입생 환영회, 입학식, 졸업식, 수능 날, 면접,
+    첫 출근, 퇴사, 이삿날, 정전, 단수, 폭설, 태풍, 홍수, 지진, 화재, 산불, 교통사고, 뺑소니, 실종, 납치, 도난,
+    위조, 표절, 횡령, 보이스피싱, 협박 편지, 고백, 이별, 재회, 첫 만남, 맞선, 소개팅, 약혼, 파혼, 이혼, 재혼,
+    상속 분쟁, 파산, 경매, 복권 당첨, 선거, 개표 방송, 방송 사고, 생방송, 오디션, 결승전, 마라톤, 운동회,
+    수학여행, 소풍, 가족 여행, 성지 순례, 탈출, 망명, 귀국, 출소, 입대, 전역, 첫 휴가, 명절 귀성, 설날, 추석,
+    크리스마스이브, 섣달그믐, 마지막 영업일, 개업식, 폐업, 재개발, 철거, 묘지 이장, 유물 발굴, 부검, 재판, 판결,
+    사형 집행, 특별 사면, 특종, 오보, 헛소문, 사진 유출, 오배송, 잘못 걸려 온 전화, 엘리베이터 고장, 막차 놓치기,
+    길 잃기, 정체불명의 소포, 익명의 편지, 우연한 목격, 비밀 누설, 깜짝 파티, 몰래카메라, 일기예보, 개기일식,
+    유성우, 정기 건강검진, 집들이, 제사, 반상회, 휴교령`,
+  감정: `그리움, 질투, 수치심, 죄책감, 후회, 미련, 체념, 안도감, 해방감, 설렘, 서운함, 억울함, 분노, 앙심, 원한,
+    증오, 연민, 동정, 경외, 경멸, 혐오, 불안, 초조함, 공포, 전율, 배신감, 소외감, 외로움, 고독, 권태, 무기력,
+    허무, 공허함, 상실감, 비통, 환희, 황홀, 만족, 감사, 뿌듯함, 자부심, 우월감, 열등감, 패배감, 승부욕, 호기심,
+    경이로움, 당혹감, 민망함, 짜증, 울컥함, 먹먹함, 아련함, 향수, 미안함, 부끄러움, 망설임, 두려움, 용기, 결심,
+    희망, 절망, 기대, 실망, 좌절, 위안, 다정함, 애틋함, 집착, 소유욕, 평온, 무심함, 쓸쓸함, 홀가분함, 시기심,
+    의기양양, 겸연쩍음, 섭섭함`,
+  추상: `유통기한, 운명, 우연, 필연, 기억, 망각, 영원, 순간, 약속, 비밀, 거짓말, 진실, 정의, 복수, 용서, 구원,
+    속죄, 대가, 거래, 빚, 유산, 혈통, 이름, 정체성, 이중생활, 자유, 감시, 통제, 규칙, 금기, 전통, 관습, 소문,
+    명예, 체면, 권력, 계급, 서열, 경쟁, 승리, 패배, 성공, 실패, 행운, 불운, 저주, 축복, 예언, 징조, 꿈, 악몽,
+    환상, 착각, 오해, 침묵, 변명, 핑계, 증거, 알리바이, 기록, 흔적, 상처, 흉터, 치유, 반복, 시작, 끝, 마지막,
+    처음, 두 번째 기회, 선택, 갈림길, 경계, 고향, 소속, 가족, 우정, 의리, 배신, 충성, 신념, 의심, 믿음, 기적,
+    인과응보, 나비효과, 중력, 무게, 거리, 속도, 침묵의 대가`,
+  자연: `첫눈, 장마, 소나기, 안개, 황사, 무지개, 번개, 천둥, 우박, 서리, 고드름, 폭염, 열대야, 한파, 늦가을,
+    초여름, 새벽 네 시, 자정, 정오, 해 질 녘, 동틀 무렵, 백야, 보름달, 그믐달, 초승달, 일식, 월식, 별똥별,
+    혜성, 은하수, 북극성, 파도, 썰물, 밀물, 해일, 강물, 개울, 폭포, 호수, 늪, 사막, 오아시스, 빙하, 화산, 온천,
+    동굴, 바위, 절벽, 모래, 낙엽, 단풍, 벚꽃, 목련, 해바라기, 민들레, 동백꽃, 이끼, 버섯, 대나무, 은행나무,
+    고목, 까마귀, 까치, 비둘기, 철새, 고래, 해파리, 반딧불이, 매미, 귀뚜라미, 길고양이, 떠돌이 개, 늑대, 여우,
+    사슴, 부엉이, 금붕어, 거북이, 달팽이, 개미, 윤달, 동지, 하지, 봄비`,
+};
+for (const k in WORDS) WORDS[k] = WORDS[k].split(",").map(w => w.trim()).filter(Boolean);
+const KINDS = Object.keys(WORDS);
+
+</script>
+<script>
+'use strict';
+// 습작 : 작가가 되는 연습. 이 기기에만 저장하고, GitHub에는 '제출'로 파일을 올린다(토큰 없음).
+// 파일 형식과 Codex 규칙은 training/AGENTS.md. 기록 계산은 tools/common.py와 같은 기준이다.
+
+const KEY = 'seupjak.v1';
+const EPOCH = '2026-12-01';          // 단어 출제를 이날부터 하루씩 이어서 계산한다
+const REST_DAYS = 30;                // 한 번 나온 단어는 30일 동안 다시 내지 않는다
+const IDLE = 60 * 1000;              // 1분 넘게 손을 떼면 그 사이는 집필 시간에서 뺀다
+const MIN_CHARS = 200, MIN_MS = 5 * 60 * 1000, LOW_WINDOW = 20, LOW_NEED = 10;
+const LEVELS = [[1, 500, 30], [2, 500, 20], [3, 1000, 30], [4, 2000, 60], [5, 4000, 120], [6, 4000, 90], [7, 4000, 60]];
+const AI_LEVELS = { 초급: '보완 문단 전체를 받아요', 중급: '넣을 행동과 정보만 받아요', 고급: '보완할 자리만 받아요', 실전: 'AI 없이 혼자 완성해요' };
+const STEPS = ['하이 콘셉트', '코칭', '제로베이스', '보완', '문체 변환', '완성'];
+const STAGE_STEP = { concept: 0, cwait: 1, refine: 1, write: 2, wait: 3, convert: 4, finish: 5, done: 6 };
+const STAGE_NAME = { concept: '하이 콘셉트', cwait: '코칭 기다리는 중', refine: '로그라인 다시 쓰기', write: '제로베이스 집필', wait: '보완 기다리는 중', convert: '문체 변환', finish: '완성 전', done: '완성' };
+const DEFAULTS = { theme: 'auto', font: 'serif', size: 17, lh: 1.9, aiLevel: '초급', coach: 'on', codexTime: '', meter: true,
+  repo: 'eesuyong/workbench', branch: 'main', dir: 'training/writer/sessions', lastBackup: '' };
+
+// ---------- 저장 ----------
+function fix(s) { s.sub = { scenes: [], work: [], concepts: [], ...(s.sub || {}) }; s.coaching = s.coaching || null; return s; }
+let S = load();
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && s.v === 1) { s.settings = { ...DEFAULTS, ...s.settings }; s.challenges = s.challenges || []; Object.values(s.sessions).forEach(fix); return s; }
+  } catch (e) { /* 처음이거나 깨진 경우 */ }
+  return { v: 1, sessions: {}, challenges: [], settings: { ...DEFAULTS } };
+}
+let saveTimer;
+function save(now) {
+  clearTimeout(saveTimer);
+  const write = () => {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); }
+    catch (e) { toast('기기 저장 공간이 부족해요. 설정에서 백업을 받아 두세요.'); }
+  };
+  if (now) write(); else saveTimer = setTimeout(write, 300);
+}
+addEventListener('visibilitychange', () => { if (document.hidden) save(true); });
+addEventListener('pagehide', () => save(true));
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+// ---------- 작은 도구 ----------
+const $ = (q, el = document) => el.querySelector(q);
+const $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const count = t => [...String(t || '').replace(/\r?\n/g, '')].length;   // 공백 포함, 줄바꿈 제외
+const fmt = n => Math.round(n).toLocaleString('ko-KR');
+const mins = ms => Math.round(ms / 60000);
+const clock = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const speed = (ch, ms) => ms ? ch / (ms / 3600000) : 0;
+const sum = (a, f) => a.reduce((t, x) => t + f(x), 0);
+const LETTER = ['A', 'B', 'C'];
+const two = n => String(n).padStart(2, '0');
+
+function ymd(d) { return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`; }
+function dayKey(t = Date.now()) { return ymd(new Date(t - 4 * 3600 * 1000)); }   // 하루는 새벽 4시에 바뀐다
+function parseDay(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); }
+function addDays(s, n) { const d = parseDay(s); d.setDate(d.getDate() + n); return ymd(d); }
+function dayNum(s) { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d) / 86400000; }
+function dayLabel(s) { const d = parseDay(s); return `${d.getMonth() + 1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`; }
+
+function grow(ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 2 + 'px'; }
+function toast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg; document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2600);
+}
+// 친 시간만 센다: 앞 글자와 1분 안에 이어 치면 그 간격을 더한다
+function tick(o) {
+  const t = Date.now();
+  if (o.last && t - o.last <= IDLE) { const g = t - o.last; o.ms += g; o.burst = (o.burst || 0) + g; o.longest = Math.max(o.longest || 0, o.burst); }
+  else o.burst = 0;
+  o.last = t;
+}
+const timer = () => ({ ms: 0, last: 0, burst: 0, longest: 0 });
+
+// ---------- 난수(날짜로 정해지는) ----------
+function seed(str) {
+  let h = 1779033703 ^ str.length;
+  for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; }
+  h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909);
+  return (h ^= h >>> 16) >>> 0;
+}
+function rng(str) {
+  let a = seed(str);
+  return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+const pick = (r, a) => a[Math.floor(r() * a.length)];
+function shuffle(r, a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+// ---------- 글감: 3세트 × 3단어 ----------
+const setCache = {}; let setLast = null; const lastUsed = {};
+function setsFor(day, used) {
+  const r = rng('words:' + day);
+  const order = shuffle(r, KINDS).concat(shuffle(r, KINDS));
+  const chosen = [], sets = [];
+  let k = 0;
+  for (let s = 0; s < 3; s++) {
+    const set = [];
+    while (set.length < 3) {
+      const kind = order[k++ % order.length];
+      if (set.some(x => x.kind === kind)) continue;
+      const ok = w => !chosen.some(c => c.includes(w) || w.includes(c));
+      let pool = WORDS[kind].filter(w => ok(w) && !(w in used && dayNum(day) - used[w] < REST_DAYS));
+      if (!pool.length) pool = WORDS[kind].filter(ok);
+      const w = pick(r, pool);
+      set.push({ w, kind }); chosen.push(w);
+    }
+    sets.push(set);
+  }
+  return sets;
+}
+function wordSets(day) {
+  if (setCache[day]) return setCache[day];
+  if (day < EPOCH) return setsFor(day, {});
+  let d = setLast ? addDays(setLast, 1) : EPOCH;
+  while (d <= day) {
+    const sets = setsFor(d, lastUsed);
+    sets.flat().forEach(x => { lastUsed[x.w] = dayNum(d); });
+    setCache[d] = sets; setLast = d; d = addDays(d, 1);
+  }
+  return setCache[day];
+}
+
+// ---------- 집필 조건 ----------
+const GENRES = [
+  ['미스터리', '살인 시체 부검 형사 탐정 실종 범인 증거 알리바이 용의자 수사 단서 목격 사라진 추리'],
+  ['스릴러', '추격 납치 협박 탈옥 도망 쫓기 인질 폭탄 감금 위협 쫓는'],
+  ['호러', '유령 귀신 저주 무덤 악몽 혼령 원혼 빙의 괴물 도플갱어 죽은 자'],
+  ['SF', '인공지능 로봇 미래 우주 시간 여행 복제 기계 행성 외계 안드로이드 가상 실험실'],
+  ['판타지', '마법 용 신 저승 요정 마녀 정령 전설 왕국 이세계 환생 소원'],
+  ['로맨스', '사랑 연인 첫사랑 고백 결혼 이별 짝사랑 데이트 약혼 재회 설렘 맞선 소개팅'],
+  ['코미디', '소동 엉뚱 우스 해프닝 몰래카메라 허풍 망신 좌충우돌'],
+  ['가족극', '엄마 아빠 어머니 아버지 할머니 할아버지 가족 아들 딸 형제 자매 남매 며느리 사위 제사 명절'],
+  ['범죄극', '사기 횡령 도둑 소매치기 밀수 조직 마약 강도 위조 금고 탈옥수 전당포'],
+  ['성장물', '학생 소년 소녀 졸업 입학 사춘기 청춘 수능 전학 재수 첫 출근'],
+];
+const NEUTRAL = ['휴먼 드라마', '블랙 코미디', '미스터리', '성장물', '우화', '부조리극', '로맨틱 코미디'];
+const GENRE_ALL = [...new Set([...GENRES.map(g => g[0]), ...NEUTRAL])];
+const TONES = ['건조하고 유희적', '서늘하고 담담한', '따뜻하고 능청스러운', '빠르고 경쾌한', '느리고 서정적인', '냉소적이지만 다정한',
+  '진지한 척하는 코믹', '절제된 긴장감', '수다스럽고 산만한', '고요하고 쓸쓸한', '천진하고 엉뚱한', '차갑고 정확한'];
+const POVS = ['1인칭 주인공', '1인칭 관찰자', '3인칭 제한(한 인물 곁에서)', '3인칭 관찰자(겉모습만)', '전지적 작가', '2인칭(너)', '사람이 아닌 것의 1인칭'];
+const FORMS = [['소설', 6], ['콩트', 2], ['편지', 1], ['일기', 1], ['진술서', 1], ['인터뷰 녹취', 1], ['희곡(대사와 지문)', 1], ['라디오 사연', 1]];
+const RULES = ['감정을 직접 설명하지 않는다.', '한 문장에 형용사를 하나 넘게 쓰지 않는다.', '세 장면 모두에 같은 사물을 한 번씩 등장시킨다.',
+  '대사를 쓰지 않는다.', '장면마다 대사로 시작한다.', '첫 문장은 열다섯 자를 넘기지 않는다.', '인물의 이름을 쓰지 않는다.', '과거 회상을 쓰지 않는다.',
+  '장면마다 소리를 하나씩 묘사한다.', '날씨를 쓰지 않는다.', '‘그리고’를 쓰지 않는다.', '한 장면은 한 공간에서만 벌어진다.',
+  '장면마다 냄새를 하나 이상 묘사한다.', '장면마다 숫자를 하나씩 넣는다.', '세 장면의 시간대를 모두 다르게 한다.',
+  '거짓말을 하는 인물을 한 명 넣는다.', '마지막 문장을 질문으로 끝낸다.', '현재 시제로만 쓴다.'];
+function weighted(r, list) { let t = r() * sum(list, x => x[1]); for (const [v, w] of list) { if ((t -= w) < 0) return v; } return list[0][0]; }
+function guessGenre(text) {
+  let best = null, score = 0;
+  for (const [g, kw] of GENRES) {
+    const n = kw.split(' ').filter(k => text.includes(k)).length;
+    if (n > score) { score = n; best = g; }
+  }
+  return best;
+}
+function makeCond(s, i) {
+  const r = rng(`cond:${s.date}:${i}`);
+  const best = guessGenre(lg(s, i) + ' ' + s.words[i].map(x => x.w).join(' '));
+  const form = weighted(r, FORMS);
+  let pov = pick(r, POVS);
+  if (/편지|일기|진술서|라디오/.test(form)) pov = '1인칭 주인공';
+  if (/희곡|인터뷰/.test(form)) pov = '—(대사와 지문)';
+  let rule;
+  do { rule = pick(r, RULES); } while (/희곡|인터뷰/.test(form) && /대사|회상|형용사|이름/.test(rule));
+  return { genre: best || pick(r, NEUTRAL), tone: pick(r, TONES), pov, form, rule };
+}
+
+// ---------- 하루 훈련(세션) ----------
+function newSession(day) {
+  const words = wordSets(day).map(set => set.map(x => ({ ...x })));
+  const s = {
+    date: day, no: Object.keys(S.sessions).length + 1, words, stage: 'concept',
+    loglines: words.map(() => ({ text: '', fav: false, tags: [] })), concept: timer(),
+    chosen: null, cond: null, level: null,
+    scenes: [1, 2, 3].map(id => ({ id, text: '', ...timer() })),
+    coaching: null, additions: null, work: null, sub: { scenes: [], work: [], concepts: [] }, created: Date.now(), updated: Date.now(),
+  };
+  S.sessions[day] = s; save(); return s;
+}
+const touch = s => { s.updated = Date.now(); save(); };
+const lg = (s, i) => (s.loglines[i].refined || '').trim() || s.loglines[i].text.trim();   // 다시 쓴 로그라인이 있으면 그것
+const sessions = () => Object.values(S.sessions).sort((a, b) => a.date < b.date ? -1 : 1);
+const sceneChars = s => sum(s.scenes, x => count(x.text));
+const sceneMs = s => sum(s.scenes, x => x.ms || 0);
+const liveAdds = s => (s.additions?.items || []).filter(i => !i.deleted);
+const mineChars = s => sum(liveAdds(s), i => count(i.mine));
+const mineMs = s => sum(liveAdds(s), i => i.ms || 0);
+function integrate(s) {
+  const adds = liveAdds(s).filter(i => i.mine.trim());
+  const at = n => adds.filter(i => i.after === n).map(i => i.mine.trim());
+  const parts = [...at(0)];
+  s.scenes.forEach((sc, k) => { parts.push(sc.text.trim()); parts.push(...at(k + 1)); });
+  return parts.filter(Boolean).join('\n\n');
+}
+
+// ---------- 파일 만들기(GitHub에 올리는 양식) ----------
+function strip(o) { return JSON.parse(JSON.stringify(o, (k, v) => (k === 'last' || k === 'burst') ? undefined : v)); }
+const embed = obj => '<!-- seupjak\n' + JSON.stringify(obj).replace(/-->/g, '--\\u003e') + '\n-->\n';
+function extract(text) {
+  const m = String(text).match(/<!--\s*seupjak\s*(\{[\s\S]*\})\s*-->/);
+  if (!m) return null;
+  try { return JSON.parse(m[1]); } catch (e) { return null; }
+}
+const condLine = c => c ? `${c.genre} · ${c.tone} · ${c.pov} · ${c.form} · ${c.rule}` : '';
+function mdConcepts(s) {
+  const L = [`# 로그라인 — ${s.date} (${s.no}회차)`, '', '코칭을 받을 로그라인 셋이에요. 규칙은 training/AGENTS.md의 \'로그라인 코칭 규칙\'.', ''];
+  s.words.forEach((set, i) => L.push(`## CONCEPT ${LETTER[i]}`, `- 단어: ${set.map(x => x.w).join(' · ')}`, `- 로그라인: ${s.loglines[i].text.trim().replace(/\n/g, ' ')}`, ''));
+  return L.join('\n') + '\n' + embed({ type: 'concepts', v: 1, ...strip({ ...s, coaching: null, additions: null, work: null }) });
+}
+function mdScenes(s) {
+  const L = [`# 습작 장면 — ${s.date} (${s.no}회차)`, '', '## 하이 콘셉트'];
+  s.words.forEach((set, i) => L.push(`- ${LETTER[i]}. ${set.map(x => x.w).join(' · ')} — ${lg(s, i) || '(비움)'}${lg(s, i) !== s.loglines[i].text.trim() ? ` (원문: ${s.loglines[i].text.trim()})` : ''}${i === s.chosen ? ' **(고름)**' : ''}`));
+  const c = s.cond;
+  L.push('', '## 고른 콘셉트', '', '> ' + lg(s, s.chosen).trim().replace(/\n/g, ' '), '', '## 집필 조건',
+    `- 장르: ${c.genre}`, `- 톤: ${c.tone}`, `- 시점: ${c.pov}`, `- 양식: ${c.form}`, `- 제약: ${c.rule}`, '',
+    '## 보완 요청', `- 개입 수준: ${s.level} (${AI_LEVELS[s.level]})`, '');
+  s.scenes.forEach((sc, k) => L.push(`## SCENE ${two(k + 1)}`, '', sc.text.trim(), ''));
+  L.push('## 기록');
+  s.scenes.forEach((sc, k) => L.push(`- SCENE ${two(k + 1)}: ${fmt(count(sc.text))}자 · ${clock(sc.ms)}`));
+  L.push(`- 합계: ${fmt(sceneChars(s))}자 · ${mins(sceneMs(s))}분 · 시간당 ${fmt(speed(sceneChars(s), sceneMs(s)))}자`, '');
+  return L.join('\n') + '\n' + embed({ type: 'scenes', v: 1, ...strip({ ...s, additions: null, work: null }) });
+}
+function mdWork(s) {
+  const adds = s.additions?.items || [];
+  const L = [`# ${s.work.title.trim() || '제목 없음'}`, '', '> ' + lg(s, s.chosen).trim().replace(/\n/g, ' '), '', s.work.text.trim(), '', '---', '',
+    `- 날짜: ${s.date} (${s.no}회차)`, `- 집필 조건: ${condLine(s.cond)}`,
+    `- 직접 쓴 글자: ${fmt(sceneChars(s) + mineChars(s))}자 (장면 ${fmt(sceneChars(s))}자, 다시 쓴 문단 ${fmt(mineChars(s))}자)`,
+    `- 집필 시간: 장면 ${mins(sceneMs(s))}분, 문체 변환 ${mins(mineMs(s))}분`,
+    s.level === '실전' ? '- 보완: 실전(AI 없이)' : `- 보완(${s.level}): ${adds.length}개 중 ${liveAdds(s).filter(i => i.mine.trim()).length}개를 다시 씀, ${adds.filter(i => i.deleted).length}개 뺌`, ''];
+  return L.join('\n') + '\n' + embed({ type: 'work', v: 1, ...strip(s) });
+}
+function mdChallenge(c) {
+  const head = c.lv ? `Lv.${c.lv} 도전 — ${fmt(c.target)}자 / ${c.limitMin}분` : '자유 집필';
+  const L = [`# ${c.title.trim() || head}`, ''];
+  if (c.logline) L.push('> ' + c.logline.trim(), '');
+  L.push(c.text.trim(), '', '---', '', `- 날짜: ${c.date}`, `- ${head}`, `- 글자: ${fmt(count(c.text))}자, 친 시간 ${mins(c.ms)}분, 걸린 시간 ${mins(c.wallMs)}분`);
+  if (c.lv) L.push(`- 결과: ${c.success ? '성공' : '실패'} (제한 시간에 ${fmt(c.charsAtLimit ?? count(c.text))}자)`);
+  L.push('');
+  return L.join('\n') + '\n' + embed({ type: 'challenge', v: 1, ...strip(c) });
+}
+function cleanMd(title, logline, text) { return `# ${title}\n\n${logline ? '> ' + logline + '\n\n' : ''}${text.trim()}\n`; }
+const fileName = (date, kind, n) => `${date}-${kind}${n > 1 ? '-' + n : ''}.md`;
+const ghBase = () => `https://github.com/${S.settings.repo}`;
+const ghDir = () => S.settings.dir.replace(/^\/|\/$/g, '');
+const ghBlob = name => `${ghBase()}/blob/${S.settings.branch}/${ghDir()}/${name}`;
+const ghRaw = name => `${ghBase()}/raw/${S.settings.branch}/${ghDir()}/${name}`;
+const ghStats = () => `${ghBase()}/blob/${S.settings.branch}/${ghDir().replace(/\/sessions$/, '')}/STATS.md`;
+
+// ---------- 보완 파일 읽기(JSON 우선, 없으면 Markdown) ----------
+function where(v) {
+  const m = v.match(/SCENE\s*0?(\d)\s*(앞|뒤|과|와|사이)?/i);
+  if (!m) return null;
+  const n = +m[1];
+  return m[2] === '앞' ? n - 1 : n;
+}
+function mdItems(md) {
+  md = md.replace(/<!--[\s\S]*?-->/g, '');
+  const parts = md.split(/^\s*(?:#+\s*)?보완\s*(\d+)\s*$/m);
+  const items = [];
+  for (let i = 1; i < parts.length; i += 2) {
+    const it = { id: +parts[i], after: null, kind: '', reason: '', text: '', points: [] };
+    const body = [];
+    for (const line of parts[i + 1].split('\n')) {
+      const m = line.match(/^\s*[-*•]?\s*(위치|종류|이유|포함)\s*[:：]\s*(.*)$/);
+      if (!m) { body.push(line); continue; }
+      const v = m[2].trim();
+      if (m[1] === '위치') it.after = where(v);
+      else if (m[1] === '종류') it.kind = v;
+      else if (m[1] === '이유') it.reason = v;
+      else if (v && !v.startsWith('(')) it.points.push(v);
+    }
+    it.text = body.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    items.push(it);
+  }
+  return items;
+}
+function parseAdditions(text) {
+  const d = extract(text);
+  if (d && d.type === 'additions') return d;
+  const items = mdItems(text);
+  if (!items.length) return null;
+  return {
+    type: 'additions', items,
+    date: (text.match(/보완\s*[—–-]\s*(\d{4}-\d{2}-\d{2})/) || [])[1],
+    source: (text.match(/장면 파일\s*[:：]\s*(\S+\.md)/) || [])[1],
+    level: (text.match(/개입 수준\s*[:：]\s*(초급|중급|고급)/) || [])[1],
+  };
+}
+function attachAdditions(d, fallback) {
+  const s = (d.date && S.sessions[d.date]) || fallback;
+  if (!s) { toast(`${d.date || '?'}의 습작이 이 기기에 없어요.`); return null; }
+  if (s.stage === 'done') { toast('이미 완성한 습작이에요.'); return null; }
+  const items = (d.items || []).filter(it => it.after !== null && it.after >= 0 && it.after <= 3);
+  if (!items.length) { toast('보완 문단을 찾지 못했어요. 파일 전체를 붙여 넣어 주세요.'); return null; }
+  const old = s.additions?.items || [];
+  s.additions = {
+    source: d.source || '', level: d.level || s.level, got: Date.now(),
+    items: items.map((it, k) => ({ id: it.id || k + 1, after: it.after, kind: it.kind || '', reason: it.reason || '', text: it.text || '',
+      points: it.points || [], deleted: false, mine: old[k]?.mine || '', ...timer(), ms: old[k]?.ms || 0 })),
+  };
+  s.stage = 'convert'; touch(s);
+  return s;
+}
+
+// ---------- 코칭 파일 읽기(JSON 우선, 없으면 Markdown) ----------
+const COACH_FIELDS = { 점수: 'score', 장르: 'genres', 장점: 'good', '아쉬운 점': 'weak', '한 줄': 'verdict', '수정 로그라인': 'revised', '수정 포인트': 'points', '해석한 부분': 'assumed' };
+function parseCoaching(text) {
+  const d = extract(text);
+  if (d && d.type === 'coaching') return d;
+  if (!/CONCEPT\s*[ABC]/.test(text) || !/점수/.test(text)) return null;
+  const body = String(text).replace(/<!--[\s\S]*?-->/g, '');
+  const tableAt = body.search(/^\s*(?:#+\s*)?원문과 수정본의 차이\s*$/m);
+  const diagAt = body.search(/^\s*(?:#+\s*)?지금 필요한 훈련\s*$/m);
+  const ends = [tableAt, diagAt].filter(x => x >= 0);
+  const head = ends.length ? body.slice(0, Math.min(...ends)) : body;
+  const parts = head.split(/^\s*(?:#+\s*)?CONCEPT\s*([ABC])\s*$/m);
+  const items = [];
+  for (let i = 1; i < parts.length; i += 2) {
+    const it = { letter: parts[i], score: null, genres: [], good: '', weak: '', verdict: '', revised: '', points: [], assumed: '' };
+    for (const line of parts[i + 1].split('\n')) {
+      const m = line.match(/^\s*[-*•]?\s*(점수|장르|장점|아쉬운 점|한 줄|수정 로그라인|수정 포인트|해석한 부분)\s*[:：]\s*(.*)$/);
+      if (!m) continue;
+      const k = COACH_FIELDS[m[1]], v = m[2].trim();
+      if (k === 'score') it.score = parseFloat(v);
+      else if (k === 'genres') it.genres = v.split(/[,·]/).map(x => x.trim()).filter(Boolean);
+      else if (k === 'points') { if (v) it.points.push(v); }
+      else it[k] = v;
+    }
+    items.push(it);
+  }
+  const table = [];
+  if (tableAt >= 0) {
+    for (const line of body.slice(tableAt, diagAt > tableAt ? diagAt : undefined).split('\n')) {
+      const cells = (line.includes('|') ? line.split('|') : line.split('\t')).map(x => x.trim()).filter(Boolean);
+      if (cells.length >= 3 && /^[ABC]$/.test(cells[0])) table.push({ letter: cells[0], problem: cells[1], direction: cells[2] });
+    }
+  }
+  const diagnosis = diagAt >= 0 ? body.slice(diagAt).replace(/^[^\n]*\n/, '').trim().split(/\n\s*\n/)[0].trim() : '';
+  if (!items.length) return null;
+  return {
+    type: 'coaching', items, table, diagnosis,
+    date: (text.match(/코칭\s*[—–-]\s*(\d{4}-\d{2}-\d{2})/) || [])[1],
+    source: (text.match(/로그라인 파일\s*[:：]\s*(\S+\.md)/) || [])[1],
+  };
+}
+function attachCoaching(d, fallback) {
+  const s = (d.date && S.sessions[d.date]) || fallback;
+  if (!s) { toast(`${d.date || '?'}의 습작이 이 기기에 없어요.`); return null; }
+  const items = (d.items || []).filter(it => LETTER.includes(it.letter));
+  if (!items.length) { toast('코칭을 찾지 못했어요. 파일 전체를 붙여 넣어 주세요.'); return null; }
+  s.coaching = {
+    source: d.source || '', got: Date.now(), diagnosis: d.diagnosis || '', table: d.table || [],
+    items: items.map(it => ({ letter: it.letter, score: Number(it.score), genres: it.genres || [], good: it.good || '', weak: it.weak || '',
+      verdict: it.verdict || '', revised: it.revised || '', points: it.points || [], assumed: it.assumed || '' })),
+  };
+  s.loglines.forEach(l => { if (l.refined === undefined) l.refined = l.text; });
+  if (['concept', 'cwait'].includes(s.stage)) s.stage = 'refine';
+  touch(s);
+  return s;
+}
+
+// ---------- 불러오기(백업 .json, GitHub의 .md) ----------
+function importText(text, name = '') {
+  if (/\.json$/i.test(name) || /^\s*\{/.test(text)) {
+    let b; try { b = JSON.parse(text); } catch (e) { return '읽을 수 없는 백업 파일이에요.'; }
+    if (!b || b.v !== 1 || !b.sessions) return '습작 백업 파일이 아니에요.';
+    let n = 0;
+    for (const s of Object.values(b.sessions).map(fix)) { const mine = S.sessions[s.date]; if (!mine || (s.updated || 0) > (mine.updated || 0)) { S.sessions[s.date] = s; n++; } }
+    for (const c of b.challenges || []) { if (!S.challenges.some(x => x.id === c.id)) { S.challenges.push(c); n++; } }
+    save(true); return `백업에서 ${n}개를 들여왔어요.`;
+  }
+  const d = extract(text);
+  if (d && (d.type === 'scenes' || d.type === 'work' || d.type === 'concepts')) {
+    const { type, v, ...s } = d;
+    const mine = S.sessions[s.date];
+    if (mine && (mine.updated || 0) >= (s.updated || 0)) return '이 기기에 같거나 더 새로운 기록이 있어요.';
+    s.scenes.forEach(x => Object.assign(x, { last: 0, burst: 0 }));
+    fix(s);
+    S.sessions[s.date] = s; save(true); return `${s.date} 습작을 들여왔어요.`;
+  }
+  if (d && d.type === 'challenge') {
+    const { type, v, ...c } = d;
+    if (S.challenges.some(x => x.id === c.id)) return '이미 있는 도전 기록이에요.';
+    S.challenges.push(c); save(true); return '도전 기록을 들여왔어요.';
+  }
+  if (d && d.type === 'coaching' || !d && /CONCEPT\s*[ABC]/.test(text) && /점수/.test(text)) {
+    const c = parseCoaching(text); const s = c && attachCoaching(c);
+    return s ? `${s.date} 코칭을 받았어요.` : '';
+  }
+  const a = parseAdditions(text);
+  if (a) { const s = attachAdditions(a); return s ? `${s.date} 보완 문단을 받았어요.` : ''; }
+  return '알 수 없는 파일이에요.';
+}
+
+// ---------- 기록 계산(common.py와 같은 기준) ----------
+function stats() {
+  const ss = sessions(), recs = [], byDay = {};
+  let direct = 0, loglines = 0, convC = 0, convMs = 0; const scores = [];
+  const add = (d, n) => { byDay[d] = (byDay[d] || 0) + n; direct += n; };
+  for (const s of ss) {
+    loglines += s.loglines.filter(l => l.text.trim()).length;
+    for (const it of s.coaching?.items || []) if (isFinite(it.score)) scores.push(Number(it.score));
+    const ch = sceneChars(s);
+    if (ch) recs.push({ date: s.date, ch, ms: sceneMs(s), kind: '장면' });
+    add(s.date, ch + mineChars(s));
+    for (const i of liveAdds(s)) if (i.mine.trim()) { convC += count(i.mine); convMs += i.ms || 0; }
+  }
+  const done = S.challenges.filter(c => c.endedAt);
+  for (const c of done) { recs.push({ date: c.date, ch: count(c.text), ms: c.ms, kind: '도전' }); add(c.date, count(c.text)); }
+  recs.sort((a, b) => a.date < b.date ? -1 : 1);
+  const valid = recs.filter(r => r.ch >= MIN_CHARS && r.ms >= MIN_MS);
+  const speeds = valid.map(r => speed(r.ch, r.ms));
+  const recent = speeds.slice(-LOW_WINDOW);
+  const zero = valid.filter(r => r.kind === '장면');
+  let level = 0;
+  const rows = LEVELS.map(([lv, target, minutes]) => {
+    const tries = done.filter(c => c.lv === lv).slice(-5);
+    const ok = tries.filter(c => c.success).length;
+    if (ok >= 3) level = lv;
+    return { lv, target, minutes, tries: tries.length, ok };
+  });
+  const longest = recs.reduce((m, r) => !m || r.ms > m.ms ? r : m, null);
+  return {
+    days: ss.filter(s => s.stage === 'done').length, loglines, works: ss.filter(s => s.stage === 'done').length, direct,
+    records: recs.length, valid: valid.length,
+    zero: zero.length ? speed(sum(zero, r => r.ch), sum(zero, r => r.ms)) : 0, conv: speed(convC, convMs),
+    low: recent.length >= LOW_NEED ? [...recent].sort((a, b) => a - b)[Math.floor((recent.length - 1) * 0.25)] : null,
+    high: speeds.length ? Math.max(...speeds) : null, longest, level, rows, byDay,
+    coached: scores.length, scoreAll: scores.length ? sum(scores, x => x) / scores.length : null,
+    score10: scores.length ? sum(scores.slice(-10), x => x) / scores.slice(-10).length : null,
+  };
+}
+
+// ---------- 화면 ----------
+let interval = null;
+const VIEWS = {};
+const TAB = { today: 'today', concept: 'today', coach: 'today', write: 'today', convert: 'today', finish: 'today', works: 'works', work: 'works', ideas: 'ideas', progress: 'progress', challenge: 'progress', settings: '' };
+function applySettings() {
+  const st = S.settings, r = document.documentElement;
+  r.dataset.theme = st.theme; r.dataset.font = st.font;
+  r.style.setProperty('--size', st.size + 'px'); r.style.setProperty('--lh', st.lh);
+}
+function render() {
+  clearInterval(interval); interval = null;
+  applySettings();
+  const [name, arg] = (location.hash.replace(/^#\/?/, '') || 'today').split('/');
+  const view = VIEWS[name] ? name : 'today';
+  document.body.classList.toggle('writing', ['concept', 'coach', 'write', 'convert', 'finish', 'challenge'].includes(view));
+  document.body.classList.remove('focus');
+  $$('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === TAB[view]));
+  app.className = view === 'convert' ? 'wide' : '';
+  VIEWS[view](decodeURIComponent(arg || ''));
+  $$('textarea', app).forEach(grow);
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', render);
+addEventListener('resize', () => $$('textarea', app).forEach(grow));
+const go = h => { if (location.hash === h) render(); else location.hash = h; };
+const back = (href = '#/today', label = '오늘') => `<a class="link quiet" href="${href}">‹ ${label}</a>`;
+function sessionOr(day) { const s = S.sessions[day || dayKey()]; if (!s) { go('#/today'); return null; } return s; }
+function stepsHtml(stage) {
+  const at = STAGE_STEP[stage] ?? -1;
+  return `<div class="steps">${STEPS.map((t, i) => `<span class="${i < at ? 'done' : i === at ? 'on' : ''}">${t}</span>`).join('<i>·</i>')}</div>`;
+}
+function codexLine() {
+  return S.settings.codexTime ? `코칭과 보완 문단은 Codex가 매일 ${esc(S.settings.codexTime)}에 만들어요. 그 전에 제출하면 그 회차에 받아요.`
+    : 'Codex 실행 시각을 설정에 적어 두면 여기에 보여요.';
+}
+function nextHref(s) {
+  return { concept: `#/concept/${s.date}`, cwait: `#/coach/${s.date}`, refine: `#/concept/${s.date}`, write: `#/write/${s.date}`, wait: `#/convert/${s.date}`, convert: `#/convert/${s.date}`, finish: `#/finish/${s.date}`, done: `#/work/${s.date}` }[s.stage];
+}
+function wordsHtml(set, text = '') { return set.map(x => `<span class="w${text && text.includes(x.w) ? ' used' : ''}">${esc(x.w)}</span>`).join('<span class="dot">·</span>'); }
+
+// 오늘
+VIEWS.today = () => {
+  const day = dayKey(), s = S.sessions[day], sets = s ? s.words : wordSets(day);
+  const carry = sessions().filter(x => x.date < day && ['cwait', 'refine', 'write', 'wait', 'convert', 'finish'].includes(x.stage)).pop();
+  const unsent = sessions().filter(x => x.stage === 'done' && !x.sub.work.length);
+  const label = !s ? '시작하기' : { concept: '이어 쓰기', cwait: '코칭 받기', refine: '로그라인 다시 쓰기', write: '이어 쓰기', wait: '보완 문단 받기', convert: '문체 변환 이어 하기', finish: '습작 완성하기', done: '오늘 습작 읽기' }[s.stage];
+  app.innerHTML = `
+    <div class="date">${dayLabel(day)}</div>
+    <div class="sub">${s ? s.no : Object.keys(S.sessions).length + 1}회차${s && s.stage === 'done' ? ' · 오늘 훈련 완료' : ''}</div>
+    ${carry ? `<a class="carry" href="${nextHref(carry)}"><span class="kicker">이어서 할 일</span><div class="serif">${dayLabel(carry.date)} 습작 — ${STAGE_NAME[carry.stage]}</div></a>` : ''}
+    <div class="sets">${sets.map((set, i) => `<div class="set"><div class="kicker">CONCEPT ${LETTER[i]}</div>
+      <div class="words">${wordsHtml(set)}</div>
+      ${s && s.loglines[i].text.trim() ? `<div class="sub serif small" style="margin-top:6px">${i === s.chosen ? '✓ ' : ''}${esc(lg(s, i))}</div>` : ''}</div>`).join('')}</div>
+    ${s ? stepsHtml(s.stage) : '<p class="sub small" style="margin:18px 0">세 단어로 로그라인 셋 → 코칭 받고 다시 쓰기 → 하나 골라 장면 셋 → 보완 문단을 내 문장으로 → 습작 하나.</p>'}
+    ${s && ['cwait', 'wait'].includes(s.stage) ? `<div class="note">${codexLine()}</div>` : ''}
+    <button class="btn main block" id="go">${label}</button>
+    ${unsent.length ? `<div class="note">GitHub에 올리지 않은 습작이 ${unsent.length}편 있어요. <a href="#/work/${unsent[unsent.length - 1].date}">올리러 가기</a></div>` : ''}
+    <div class="manifesto">발상은 내 것으로.<br>핵심 장면은 내 손으로.<br>모든 문장은 내 목소리로.</div>`;
+  $('#go').onclick = () => { const x = s || newSession(day); go(nextHref(x)); };
+};
+
+// 1. 하이 콘셉트 → 2. 코칭 받기 → 다시 쓰기(정제) → 고르기
+VIEWS.concept = (day) => {
+  const s = sessionOr(day); if (!s) return;
+  if (s.stage === 'cwait') { go(`#/coach/${s.date}`); return; }
+  if (s.coaching) return refineView(s);
+  const coachOn = S.settings.coach !== 'off' && !s.skipCoach && s.stage === 'concept';
+  app.innerHTML = `
+    <div class="spread chrome" style="margin-top:6px">${back()}<span class="kicker">STEP 1 · 하이 콘셉트</span></div>
+    <h1>세 단어로 한 문장</h1>
+    <p class="sub">세 단어를 모두 써서, 이야기의 매력을 한 문장으로. 장르는 자유예요. 권장 5분.</p>
+    ${s.words.map((set, i) => `<div class="set"><div class="spread"><span class="kicker">CONCEPT ${LETTER[i]}</span><span class="small sub num" data-c="${i}"></span></div>
+      <div class="words" data-w="${i}">${wordsHtml(set, s.loglines[i].text)}</div>
+      <textarea class="logline" data-i="${i}" rows="2" placeholder="로그라인">${esc(s.loglines[i].text)}</textarea></div>`).join('')}
+    <div id="choose"></div>`;
+  const status = () => s.loglines.forEach((l, i) => {
+    const used = s.words[i].filter(x => l.text.includes(x.w)).length;
+    $(`[data-c="${i}"]`).textContent = l.text.trim() ? `단어 ${used}/3 · ${count(l.text)}자` : '';
+    $(`[data-w="${i}"]`).innerHTML = wordsHtml(s.words[i], l.text);
+  });
+  const box = $('#choose');
+  const after = () => {
+    if (!s.loglines.every(l => l.text.trim())) { box.innerHTML = ''; delete box.dataset.on; return; }
+    if (!coachOn) { chooseBox(s, box); return; }
+    if (box.dataset.on) return;
+    box.dataset.on = 'coach';
+    const again = s.sub.concepts.length > 0;
+    box.innerHTML = `<h2>코칭 받기</h2>
+      <p class="sub">로그라인 셋을 제출하면 Codex가 점수, 장점, 아쉬운 점, 수정 예시를 보내요. 받은 뒤 직접 다시 쓰고 하나를 골라요.</p>
+      <p class="small sub">${codexLine()}</p>
+      <button class="btn main block" id="sendC">${again ? '고친 로그라인 다시 제출' : '로그라인 제출하고 코칭 받기'}</button>
+      <p style="text-align:center"><button class="link quiet" id="skipC">코칭 없이 바로 고르기</button></p>`;
+    $('#sendC').onclick = () => submitSheet(s.date, 'concepts', s.sub.concepts.length + 1, () => mdConcepts(s), name => {
+      s.sub.concepts.push({ name, at: Date.now() }); s.stage = 'cwait'; touch(s); go(`#/coach/${s.date}`);
+    });
+    $('#skipC').onclick = () => { s.skipCoach = true; touch(s); render(); };
+  };
+  $$('textarea', app).forEach(ta => ta.oninput = () => {
+    s.loglines[+ta.dataset.i].text = ta.value; tick(s.concept); grow(ta); status(); after(); touch(s);
+  });
+  status(); after();
+};
+function chooseBox(s, box) {
+  const locked = s.scenes.some(x => x.text.trim());
+  if (box.dataset.on === 'choose') { $$('[data-pick] .t', box).forEach((t, i) => { t.textContent = lg(s, i); }); return; }
+  box.dataset.on = 'choose';
+  box.innerHTML = `<h2>어느 이야기를 쓸까요?</h2>${locked ? '<p class="small sub">장면을 쓰기 시작해서 고른 콘셉트는 바꿀 수 없어요.</p>' : ''}
+    <div class="choices">${s.loglines.map((l, i) => `<button class="choice${s.chosen === i ? ' on' : ''}" data-pick="${i}" ${locked ? 'disabled' : ''}><span class="k">${LETTER[i]}</span><span class="t">${esc(lg(s, i))}</span></button>`).join('')}</div>
+    <button class="btn main block" id="next" ${s.chosen === null ? 'disabled' : ''}>${locked ? '집필로 돌아가기' : '이 콘셉트로 쓰기'}</button>`;
+  $$('[data-pick]', box).forEach(b => b.onclick = () => {
+    s.chosen = +b.dataset.pick; touch(s);
+    $$('[data-pick]', box).forEach(x => x.classList.toggle('on', x === b)); $('#next').disabled = false;
+  });
+  $('#next').onclick = () => {
+    if (!locked && (!s.cond || s.cond.from !== s.chosen)) s.cond = { ...makeCond(s, s.chosen), from: s.chosen };
+    if (['concept', 'refine'].includes(s.stage)) s.stage = 'write';
+    touch(s); go(`#/write/${s.date}`);
+  };
+}
+function refineView(s) {
+  const c = s.coaching;
+  const card = (l, i) => {
+    const it = c.items.find(x => x.letter === LETTER[i]);
+    return `<div class="set">
+      <div class="spread"><span class="kicker">CONCEPT ${LETTER[i]} · ${s.words[i].map(x => esc(x.w)).join(' · ')}</span>
+        ${it && isFinite(it.score) ? `<span class="score">${Number(it.score).toFixed(1)}<small> / 10</small></span>` : ''}</div>
+      <p class="sub serif small" style="margin:6px 0 4px">원문 · ${esc(l.text)}</p>
+      ${it ? `<div>${it.genres.map(g => `<span class="tag">${esc(g)}</span>`).join('')}</div>
+        <h3>장점</h3><p>${esc(it.good)}</p>
+        <h3>아쉬운 점</h3><p>${esc(it.weak)}</p>
+        ${it.verdict ? `<p class="verdict">${esc(it.verdict)}</p>` : ''}
+        ${it.revised ? `<div class="ai" style="margin-top:12px"><span class="tag-ai">AI 수정 로그라인 · 참고만</span>${esc(it.revised)}</div>` : ''}
+        ${it.points.length ? `<ul class="small sub pts">${it.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+        ${it.assumed && it.assumed !== '없음' ? `<p class="small sub">해석해서 채운 부분 · ${esc(it.assumed)}</p>` : ''}` : '<p class="small sub">이 콘셉트의 코칭이 없어요.</p>'}
+      <label class="field">다시 쓴 로그라인</label>
+      <textarea class="logline" data-r="${i}" rows="2">${esc(l.refined ?? l.text)}</textarea>
+      <div class="small sub num" data-rc="${i}"></div></div>`;
+  };
+  app.innerHTML = `
+    <div class="spread chrome" style="margin-top:6px">${back()}<span class="kicker">STEP 2 · 코칭과 정제</span></div>
+    <h1>코칭을 읽고 다시 쓰기</h1>
+    <p class="sub">AI 수정본은 참고만 해요. 내 로그라인은 직접 다시 써요. 원문은 발상 보관함에 그대로 남아요.</p>
+    ${s.loglines.map(card).join('')}
+    ${c.table.length ? `<h2>원문과 수정본의 차이</h2><table class="ladder"><tr><th>구분</th><th>원문의 문제</th><th>수정 방향</th></tr>
+      ${c.table.map(r => `<tr><td>${esc(r.letter)}</td><td>${esc(r.problem)}</td><td>${esc(r.direction)}</td></tr>`).join('')}</table>` : ''}
+    ${c.diagnosis ? `<h2>지금 필요한 훈련</h2><p>${esc(c.diagnosis)}</p>` : ''}
+    <div id="choose"></div>`;
+  const status = () => s.loglines.forEach((l, i) => {
+    const el = $(`[data-rc="${i}"]`); const r = l.refined ?? l.text;
+    el.textContent = r.trim() === l.text.trim() ? '아직 원문과 같아요' : `${count(r)}자 · 원문 ${count(l.text)}자`;
+  });
+  const box = $('#choose');
+  $$('textarea[data-r]').forEach(ta => ta.oninput = () => {
+    const l = s.loglines[+ta.dataset.r]; l.refined = ta.value; s.refineT = s.refineT || timer(); tick(s.refineT);
+    grow(ta); status(); chooseBox(s, box); touch(s);
+  });
+  status(); chooseBox(s, box);
+}
+
+// 2. 제로베이스 집필
+VIEWS.write = (day) => {
+  const s = sessionOr(day); if (!s) return;
+  if (s.chosen === null || !s.cond) { go(`#/concept/${s.date}`); return; }
+  const sent = s.sub.scenes.length > 0;
+  const joined = () => s.scenes.map(x => x.text).join('\u0000');
+  const changed = () => sent && s.sentText !== undefined && joined() !== s.sentText;
+  const c = s.cond;
+  app.innerHTML = `
+    <div class="pin chrome">
+      <div class="spread">${back()}<span class="kicker">STEP 3 · 제로베이스</span><button class="mini" id="focus">집중</button></div>
+      <div class="lg" style="margin-top:8px">${esc(lg(s, s.chosen))}</div>
+      <button class="link quiet small" id="condT">집필 조건 ${S.settings.condOpen ? '접기' : '펼치기'}</button>
+      <dl class="cond" id="cond" ${S.settings.condOpen ? '' : 'hidden'}>
+        <dt>장르</dt><dd><select id="genre">${GENRE_ALL.map(g => `<option${g === c.genre ? ' selected' : ''}>${g}</option>`).join('')}</select></dd>
+        <dt>톤</dt><dd>${esc(c.tone)}</dd><dt>시점</dt><dd>${esc(c.pov)}</dd><dt>양식</dt><dd>${esc(c.form)}</dd><dt>제약</dt><dd>${esc(c.rule)}</dd>
+      </dl>
+    </div>
+    <button class="mini unfocus" id="unfocus">집중 끝</button>
+    ${sent ? `<div class="note chrome">제출한 장면이에요. 고치면 <b>다시 제출</b>해야 Codex가 새 장면으로 보완해요.${s.additions ? ' 다시 제출하면 받은 보완과 다시 쓴 문단은 지워져요.' : ''}</div>` : ''}
+    <div id="scenes"></div>
+    <div class="meter ${S.settings.meter ? '' : 'hide'}"><span class="stat num" id="stat"></span>
+      <span class="row"><button class="link quiet small" id="meterT">${S.settings.meter ? '숨기기' : '보기'}</button>
+      <button class="btn main" id="done" style="min-height:38px;padding:0 14px"></button></span></div>`;
+  const ph = ['자신이 상상한 장면 하나. 도입·전개·결말이 아니어도, 시간순이 아니어도 돼요.', '같은 콘셉트의 다른 장면.', '같은 콘셉트의 또 다른 장면.'];
+  const stat = () => {
+    const ch = sceneChars(s), ms = sceneMs(s);
+    $('#stat').textContent = `${fmt(ch)}자 · ${mins(ms)}분  /  목표 600자 · 15분`;
+    $('#done').disabled = !s.scenes.every(x => x.text.trim());
+    if (!$('#done').dataset.sure) $('#done').textContent = !sent ? '장면 다 썼어요' : changed() ? '다시 제출' : '다음으로';
+    $$('.scene').forEach((el, k) => { $('.cnt', el).textContent = `${fmt(count(s.scenes[k].text))}자`; });
+  };
+  const draw = () => {
+    $('#scenes').innerHTML = s.scenes.map((sc, k) => `<section class="scene">
+      <div class="head"><span class="kicker">SCENE ${two(k + 1)}</span><span class="cnt"></span>
+      ${sent ? '' : `<button class="mini chrome" data-up="${k}" ${k === 0 ? 'disabled' : ''} aria-label="위로">↑</button><button class="mini chrome" data-down="${k}" ${k === 2 ? 'disabled' : ''} aria-label="아래로">↓</button>`}</div>
+      <textarea class="editor" data-k="${k}" placeholder="${ph[k]}">${esc(sc.text)}</textarea></section>`).join('');
+    $$('#scenes textarea').forEach(ta => { grow(ta); ta.oninput = () => { const sc = s.scenes[+ta.dataset.k]; sc.text = ta.value; tick(sc); grow(ta); stat(); touch(s); }; });
+    const swap = (a, b) => { [s.scenes[a], s.scenes[b]] = [s.scenes[b], s.scenes[a]]; touch(s); draw(); stat(); };
+    $$('[data-up]').forEach(b => b.onclick = () => swap(+b.dataset.up, +b.dataset.up - 1));
+    $$('[data-down]').forEach(b => b.onclick = () => swap(+b.dataset.down, +b.dataset.down + 1));
+  };
+  draw(); stat();
+  $('#condT').onclick = () => { S.settings.condOpen = !S.settings.condOpen; save(); $('#cond').hidden = !S.settings.condOpen; $('#condT').textContent = `집필 조건 ${S.settings.condOpen ? '접기' : '펼치기'}`; };
+  $('#genre').onchange = e => { c.genre = e.target.value; touch(s); };
+  $('#meterT').onclick = () => { S.settings.meter = !S.settings.meter; save(); $('.meter').classList.toggle('hide', !S.settings.meter); $('#meterT').textContent = S.settings.meter ? '숨기기' : '보기'; };
+  $('#focus').onclick = () => document.body.classList.add('focus');
+  $('#unfocus').onclick = () => document.body.classList.remove('focus');
+  $('#done').onclick = () => {
+    const btn = $('#done');
+    if (sent && !changed()) { go(nextHref(s)); return; }
+    if (sent && s.additions && !btn.dataset.sure) {
+      btn.dataset.sure = '1'; btn.textContent = '한 번 더 누르면 다시 제출';
+      setTimeout(() => { if (btn.isConnected) { delete btn.dataset.sure; stat(); } }, 3000); return;
+    }
+    s.level = S.settings.aiLevel;
+    if (s.level === '실전') { s.stage = 'finish'; touch(s); go(`#/finish/${s.date}`); return; }
+    submitSheet(s.date, 'scenes', s.sub.scenes.length + 1, () => mdScenes(s), name => {
+      s.sub.scenes.push({ name, at: Date.now() }); s.sentText = joined(); s.stage = 'wait'; s.additions = null; touch(s); go(`#/convert/${s.date}`);
+    });
+  };
+};
+
+// 3·4. 보완 받기와 문체 변환
+VIEWS.convert = (day) => {
+  const s = sessionOr(day); if (!s) return;
+  if (!s.additions) return waitView(s);
+  const lv = s.additions.level || s.level;
+  const peek = (sc, k) => `<div class="kicker" style="margin-top:22px">SCENE ${two(k + 1)} · 내가 쓴 장면</div><div class="peek clip" data-peek>${esc(sc.text.trim())}</div>`;
+  const addHtml = it => `<div class="add${it.deleted ? ' off' : ''}" data-id="${it.id}">
+    <div class="spread"><span class="kicker">보완 ${it.id} · ${esc(it.kind || '보완')}</span><button class="mini" data-del="${it.id}">${it.deleted ? '되살리기' : '이 보완 빼기'}</button></div>
+    ${it.reason ? `<div class="why">${esc(it.reason)}</div>` : ''}
+    <div class="pair" ${it.deleted ? 'hidden' : ''}>
+      <div class="ai"><span class="tag-ai">AI 원문</span>${it.text ? esc(it.text)
+        : it.points.length ? `<ul>${it.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>`
+        : '이 자리에 들어갈 문단을 직접 생각해서 써 보세요.'}</div>
+      <div><span class="tag-ai">나의 문장</span><textarea class="mine" data-m="${it.id}" placeholder="${it.text ? '같은 내용을 내 문체와 호흡으로' : '이 자리에 들어갈 문단'}">${esc(it.mine)}</textarea>
+      <div class="small sub num" data-mc="${it.id}"></div></div>
+    </div></div>`;
+  const items = s.additions.items;
+  const slot = n => items.filter(i => i.after === n).map(addHtml).join('');
+  app.innerHTML = `
+    <div class="spread chrome" style="margin-top:6px">${back()}<span class="kicker">STEP 5 · 문체 변환 · ${esc(lv)}</span><button class="mini" id="focus">집중</button></div>
+    <button class="mini unfocus" id="unfocus">집중 끝</button>
+    <h1 class="chrome">나의 문장으로</h1>
+    <p class="sub chrome">AI 원문은 연습 재료예요. 같은 내용을 내 문체로 다시 써야 습작에 들어가요. 필요 없는 보완은 빼도 돼요.</p>
+    ${slot(0)}${s.scenes.map((sc, k) => peek(sc, k) + slot(k + 1)).join('')}
+    <div class="meter"><span class="stat num" id="stat"></span><button class="btn main" id="done" style="min-height:38px;padding:0 14px">습작으로 정리</button></div>`;
+  const stat = () => {
+    const left = liveAdds(s).filter(i => !i.mine.trim()).length;
+    $('#stat').textContent = `다시 쓴 문단 ${fmt(mineChars(s))}자 · ${mins(mineMs(s))}분${left ? ` · 안 쓴 보완 ${left}개는 빠져요` : ''}`;
+    items.forEach(it => { const el = $(`[data-mc="${it.id}"]`); if (el) el.textContent = it.mine ? `${fmt(count(it.mine))}자` : ''; });
+  };
+  $$('[data-peek]').forEach(p => p.onclick = () => p.classList.toggle('clip'));
+  $$('textarea.mine').forEach(ta => ta.oninput = () => { const it = items.find(i => i.id === +ta.dataset.m); it.mine = ta.value; tick(it); grow(ta); stat(); touch(s); });
+  $$('[data-del]').forEach(b => b.onclick = () => { const it = items.find(i => i.id === +b.dataset.del); it.deleted = !it.deleted; touch(s); render(); });
+  $('#focus').onclick = () => document.body.classList.add('focus');
+  $('#unfocus').onclick = () => document.body.classList.remove('focus');
+  $('#done').onclick = () => { s.stage = 'finish'; touch(s); go(`#/finish/${s.date}`); };
+  stat();
+};
+// Codex 결과 받기 화면(코칭·보완 공용): 원본 열기 → 복사 → 붙여넣기(또는 파일)
+function receive(o) {
+  app.innerHTML = `
+    <div class="spread" style="margin-top:6px">${back()}<span class="kicker">${o.step}</span></div>
+    <h1>${o.title}</h1>
+    <p class="sub">${codexLine()}</p>
+    ${o.sent ? `<p class="small sub">제출한 파일 <span class="fname">${esc(o.sent)}</span></p>` : ''}
+    <h2>Codex 결과 가져오기</h2>
+    <ol class="sub" style="padding-left:20px">
+      <li><a href="${esc(ghRaw(o.want))}" target="_blank" rel="noopener">${o.what} 파일 원본 열기</a> (${esc(o.want)}) — 아직 없다고 나오면 Codex가 돌기 전이에요.</li>
+      <li>글 전체를 선택해 복사하고, 아래에 붙여 넣기. 파일로 받았으면 '파일 고르기'.</li>
+    </ol>
+    <textarea class="paste" id="paste" placeholder="여기에 붙여 넣기"></textarea>
+    <div class="row" style="margin-top:12px"><button class="btn main" id="take">가져오기</button>
+      <label class="btn">파일 고르기<input type="file" id="file" accept=".md,.txt,text/markdown,text/plain" hidden></label>
+      <a class="link quiet" href="${esc(ghBlob(o.want))}" target="_blank" rel="noopener">GitHub에서 보기</a></div>
+    <hr>
+    <p class="small sub">${o.skipNote}</p>
+    <div class="row">${o.extra || ''}<button class="link quiet" id="skip">${o.skipLabel}</button></div>`;
+  const take = text => {
+    const d = o.parse(text);
+    if (!d) { toast(`${o.what}을 찾지 못했어요. 파일 전체를 붙여 넣어 주세요.`); return; }
+    if (d.date && d.date !== o.s.date) toast(`${d.date}의 ${o.what} 파일이에요. 그날 습작에 넣었어요.`);
+    const x = o.attach(d); if (x) go(o.next(x));
+  };
+  $('#take').onclick = () => take($('#paste').value);
+  $('#file').onchange = e => { const f = e.target.files[0]; if (f) f.text().then(take); };
+  $('#skip').onclick = o.onSkip;
+  if (o.bind) o.bind();
+}
+VIEWS.coach = (day) => {
+  const s = sessionOr(day); if (!s) return;
+  if (s.coaching || s.stage !== 'cwait') { go(`#/concept/${s.date}`); return; }
+  const last = s.sub.concepts[s.sub.concepts.length - 1];
+  receive({
+    s, step: 'STEP 2 · 코칭', title: '코칭 기다리는 중', what: '코칭', sent: last?.name,
+    want: last ? last.name.replace('-concepts', '-coaching') : fileName(s.date, 'coaching', 1),
+    parse: parseCoaching, attach: d => attachCoaching(d, s), next: x => `#/concept/${x.date}`,
+    skipNote: '기다릴 수 없으면 코칭 없이 바로 골라도 돼요. 코칭이 나중에 오면 설정 → 가져오기로 넣을 수 있어요.',
+    skipLabel: '코칭 없이 바로 고르기', onSkip: () => { s.skipCoach = true; s.stage = 'concept'; touch(s); go(`#/concept/${s.date}`); },
+    extra: '<button class="btn" id="edit">로그라인 고치기</button>',
+    bind: () => { $('#edit').onclick = () => { s.stage = 'concept'; touch(s); go(`#/concept/${s.date}`); }; },
+  });
+};
+function waitView(s) {
+  const last = s.sub.scenes[s.sub.scenes.length - 1];
+  receive({
+    s, step: 'STEP 4 · 보완', title: '보완 문단 기다리는 중', what: '보완', sent: last?.name,
+    want: last ? last.name.replace('-scenes', '-additions') : fileName(s.date, 'additions', 1),
+    parse: parseAdditions, attach: d => attachAdditions(d, s), next: x => `#/convert/${x.date}`,
+    skipNote: 'Codex가 실패했거나 기다릴 수 없으면 보완 없이 마무리해도 돼요. 쓴 장면은 그대로 남아요.',
+    skipLabel: '보완 없이 완성하기', onSkip: () => { s.stage = 'finish'; touch(s); go(`#/finish/${s.date}`); },
+    extra: `<a class="btn" href="#/write/${s.date}">장면 보기</a>`,
+  });
+}
+
+// 5. 습작 완성
+VIEWS.finish = (day) => {
+  const s = sessionOr(day); if (!s) return;
+  if (!s.work) s.work = { title: '', text: integrate(s), edited: false, doneAt: null };
+  if (!s.work.edited) s.work.text = integrate(s);
+  const totalWorks = sessions().filter(x => x.stage === 'done' || x === s).length;
+  app.innerHTML = `
+    <div class="spread" style="margin-top:6px">${back()}<span class="kicker">STEP 6 · 완성</span></div>
+    <input type="text" class="title-in" id="title" placeholder="제목" value="${esc(s.work.title)}">
+    <p class="sub serif small">${esc(lg(s, s.chosen))}</p>
+    <textarea class="editor" id="text" style="background:var(--paper);border-color:var(--line)">${esc(s.work.text)}</textarea>
+    <p class="small sub">여기서 고친 내용은 습작에만 들어가요. 훈련 기록(장면, 다시 쓴 문단)은 그대로 남아요.
+      ${s.work.edited ? '<button class="link quiet small" id="reset">처음 모양으로 되돌리기</button>' : ''}</p>
+    <div class="facts four">
+      <div><b>${fmt(sceneChars(s) + mineChars(s))}자</b><span>직접 쓴 글자</span></div>
+      <div><b>${mins(sceneMs(s) + mineMs(s))}분</b><span>총 집필 시간</span></div>
+      <div><b id="len">${fmt(count(s.work.text))}자</b><span>습작 분량</span></div>
+      <div><b>${totalWorks}편</b><span>누적 습작</span></div>
+    </div>
+    <button class="btn main block" id="done">${s.stage === 'done' ? '고친 내용 저장' : '습작 완성'}</button>`;
+  $('#title').oninput = e => { s.work.title = e.target.value; touch(s); };
+  $('#text').oninput = e => { s.work.text = e.target.value; s.work.edited = true; grow(e.target); $('#len').textContent = `${fmt(count(s.work.text))}자`; touch(s); };
+  if ($('#reset')) $('#reset').onclick = () => { s.work.edited = false; s.work.text = integrate(s); touch(s); render(); };
+  $('#done').onclick = () => {
+    const first = s.stage !== 'done';
+    s.stage = 'done'; s.work.doneAt = s.work.doneAt || Date.now(); touch(s);
+    submitSheet(s.date, 'work', s.sub.work.length + 1, () => mdWork(s), name => { s.sub.work.push({ name, at: Date.now() }); touch(s); go(`#/work/${s.date}`); },
+      () => go(`#/work/${s.date}`), first ? '습작을 완성했어요.' : '');
+  };
+};
+
+// 습작 읽기
+VIEWS.work = (key) => {
+  if (key.startsWith('c-')) return challengeRead(key.slice(2));
+  const s = sessionOr(key); if (!s) return;
+  if (s.stage !== 'done') { go(nextHref(s)); return; }
+  const sent = s.sub.work.length;
+  const title = s.work.title.trim() || '제목 없음';
+  app.innerHTML = `
+    <div class="spread" style="margin-top:6px">${back('#/works', '습작')}<span class="kicker">${s.date} · ${s.no}회차</span></div>
+    <h1>${esc(title)}</h1>
+    <p class="sub serif">${esc(lg(s, s.chosen))}</p>
+    <div><span class="tag">${esc(s.cond.genre)}</span><span class="tag">${esc(s.cond.form)}</span><span class="tag">${esc(s.level === '실전' ? '실전' : '보완 ' + s.level)}</span></div>
+    <div class="read">${esc(s.work.text)}</div>
+    <div class="facts four">
+      <div><b>${fmt(sceneChars(s) + mineChars(s))}자</b><span>직접 쓴 글자</span></div>
+      <div><b>${mins(sceneMs(s) + mineMs(s))}분</b><span>집필 시간</span></div>
+      <div><b>${fmt(count(s.work.text))}자</b><span>습작 분량</span></div>
+      <div><b>${sceneMs(s) ? fmt(speed(sceneChars(s), sceneMs(s))) : '—'}</b><span>장면 시간당 글자</span></div>
+    </div>
+    ${sent ? `<p class="small sub">GitHub에 올림: ${esc(s.sub.work[sent - 1].name)}</p>` : '<div class="note">아직 GitHub에 올리지 않았어요.</div>'}
+    <div class="row"><button class="btn${sent ? '' : ' main'}" id="up">${sent ? '다시 올리기' : 'GitHub에 올리기'}</button>
+      <a class="btn" href="#/finish/${s.date}">고치기</a>
+      <button class="link quiet" id="md">Markdown</button><button class="link quiet" id="txt">텍스트</button></div>`;
+  $('#up').onclick = () => submitSheet(s.date, 'work', sent + 1, () => mdWork(s), name => { s.sub.work.push({ name, at: Date.now() }); touch(s); render(); });
+  $('#md').onclick = () => download(`${s.date}-${title}.md`, cleanMd(title, lg(s, s.chosen), s.work.text));
+  $('#txt').onclick = () => download(`${s.date}-${title}.txt`, `${title}\n\n${s.work.text.trim()}\n`, 'text/plain');
+};
+
+// 습작 보관함
+VIEWS.works = (arg) => {
+  const f = arg || 'all';
+  const ss = sessions().reverse();
+  const done = ss.filter(s => s.stage === 'done'), going = ss.filter(s => s.stage !== 'done' && s.loglines.some(l => l.text.trim()));
+  const ch = S.challenges.filter(c => c.endedAt).slice().reverse();
+  const workLi = s => `<li><a class="item" href="#/work/${s.date}"><div class="t">${esc(s.work.title.trim() || '제목 없음')}</div>
+    <div class="m">${s.date} · ${fmt(count(s.work.text))}자 · ${esc(s.cond.genre)}${s.sub.work.length ? '' : ' · GitHub 전'}</div>
+    <div class="l">${esc(lg(s, s.chosen))}</div></a></li>`;
+  const goingLi = s => `<li><a class="item" href="${nextHref(s)}"><div class="t">${s.chosen !== null ? esc(lg(s, s.chosen)) : dayLabel(s.date) + '의 발상'}</div>
+    <div class="m">${s.date} · ${STAGE_NAME[s.stage]} · 장면 ${fmt(sceneChars(s))}자</div></a></li>`;
+  const chLi = c => `<li><a class="item" href="#/work/c-${c.id}"><div class="t">${esc(c.title.trim() || (c.lv ? `Lv.${c.lv} 도전` : '자유 집필'))}</div>
+    <div class="m">${c.date} · ${c.lv ? `Lv.${c.lv} ${c.success ? '성공' : '실패'}` : '자유 집필'} · ${fmt(count(c.text))}자 · ${mins(c.wallMs)}분</div></a></li>`;
+  const sec = (h, list, fn) => list.length ? `${h ? `<h2>${h}</h2>` : ''}<ul class="list">${list.map(fn).join('')}</ul>` : '';
+  app.innerHTML = `<h1>습작</h1>
+    <div class="chips">${[['all', '전체'], ['done', '완성'], ['going', '쓰는 중'], ['ch', '도전·자유']].map(([k, t]) => `<a class="chip${f === k ? ' on' : ''}" href="#/works/${k}">${t}</a>`).join('')}</div>
+    ${f === 'all' || f === 'going' ? sec(f === 'all' ? '쓰는 중' : '', going, goingLi) : ''}
+    ${f === 'all' || f === 'done' ? sec(f === 'all' ? '완성' : '', done, workLi) : ''}
+    ${f === 'all' || f === 'ch' ? sec(f === 'all' ? '도전·자유 집필' : '', ch, chLi) : ''}
+    ${!done.length && !going.length && !ch.length ? '<p class="empty">아직 습작이 없어요. 오늘에서 시작해요.</p>' : ''}`;
+};
+
+// 발상 보관함
+let ideaQ = '', ideaF = 'all', ideaSort = 'new', ideaSeed = null;
+VIEWS.ideas = () => {
+  app.innerHTML = `<h1>발상</h1><p class="sub small">고르지 않은 콘셉트도 모두 여기 남아요.</p>
+    <input type="search" id="q" placeholder="로그라인, 단어, 태그 검색" value="${esc(ideaQ)}">
+    <div class="spread"><div class="chips">${[['all', '전체'], ['fav', '★ 즐겨찾기'], ['chosen', '쓴 것'], ['unused', '안 쓴 것']].map(([k, t]) => `<button class="chip${ideaF === k ? ' on' : ''}" data-f="${k}">${t}</button>`).join('')}</div>
+    <select id="sort" style="width:auto;padding:6px 10px"><option value="new"${ideaSort === 'new' ? ' selected' : ''}>최신순</option><option value="old"${ideaSort === 'old' ? ' selected' : ''}>오래된순</option></select></div>
+    <div id="list"></div>`;
+  const list = () => {
+    const q = ideaQ.trim();
+    let all = [];
+    for (const s of sessions()) s.loglines.forEach((l, i) => { if (l.text.trim()) all.push({ s, l, i, it: s.coaching?.items.find(x => x.letter === LETTER[i]) }); });
+    if (ideaSort === 'new') all.reverse();
+    all = all.filter(({ s, l, i }) => (ideaF !== 'fav' || l.fav) && (ideaF !== 'chosen' || s.chosen === i) && (ideaF !== 'unused' || s.chosen !== i)
+      && (!q || [l.text, l.refined || '', ...s.words[i].map(x => x.w), ...(l.tags || [])].join(' ').includes(q)));
+    $('#list').innerHTML = all.length ? all.map(({ s, l, i, it }) => `<div class="idea"><div class="t">${esc(lg(s, i))}</div>
+      ${lg(s, i) !== l.text.trim() ? `<div class="small sub serif" style="margin-top:2px">원문 · ${esc(l.text)}</div>` : ''}
+      <div class="m"><button class="star${l.fav ? ' on' : ''}" data-fav="${s.date}:${i}" aria-label="즐겨찾기">★</button>
+      <span>${s.date}</span><span>${s.words[i].map(x => esc(x.w)).join(' · ')}</span>${it && isFinite(it.score) ? `<span>코칭 ${Number(it.score).toFixed(1)}</span>` : ''}${s.chosen === i ? '<span class="tag">쓴 것</span>' : ''}
+      <input class="tagin" data-tag="${s.date}:${i}" placeholder="태그(쉼표로)" value="${esc((l.tags || []).join(', '))}">
+      <button class="link small" data-free="${s.date}:${i}">자유 집필</button></div></div>`).join('')
+      : '<p class="empty">없어요.</p>';
+    const ref = v => { const [d, i] = v.split(':'); return [S.sessions[d], +i]; };
+    $$('[data-fav]').forEach(b => b.onclick = () => { const [s, i] = ref(b.dataset.fav); s.loglines[i].fav = !s.loglines[i].fav; touch(s); b.classList.toggle('on'); });
+    $$('[data-tag]').forEach(inp => inp.onchange = () => { const [s, i] = ref(inp.dataset.tag); s.loglines[i].tags = inp.value.split(',').map(t => t.trim()).filter(Boolean); touch(s); });
+    $$('[data-free]').forEach(b => b.onclick = () => { const [s, i] = ref(b.dataset.free); ideaSeed = lg(s, i); go('#/challenge/free'); });
+  };
+  $('#q').oninput = e => { ideaQ = e.target.value; list(); };
+  $('#sort').onchange = e => { ideaSort = e.target.value; list(); };
+  $$('[data-f]').forEach(b => b.onclick = () => { ideaF = b.dataset.f; $$('[data-f]').forEach(x => x.classList.toggle('on', x === b)); list(); });
+  list();
+};
+
+// 기록
+VIEWS.progress = () => {
+  const t = stats();
+  const weeks = [];
+  const today = parseDay(dayKey());
+  const monday = new Date(today); monday.setDate(today.getDate() - (today.getDay() + 6) % 7);
+  for (let w = 7; w >= 0; w--) {
+    const start = new Date(monday); start.setDate(monday.getDate() - w * 7);
+    let n = 0; for (let d = 0; d < 7; d++) { const x = new Date(start); x.setDate(start.getDate() + d); n += t.byDay[ymd(x)] || 0; }
+    weeks.push({ label: `${start.getMonth() + 1}/${start.getDate()}`, n });
+  }
+  const max = Math.max(1, ...weeks.map(w => w.n));
+  const next = Math.min(7, t.level + 1);
+  const run = S.challenges.find(c => !c.endedAt);
+  app.innerHTML = `<h1>기록</h1><p class="sub small">남과 비교하지 않고, 지난 나와 비교해요. 이 기기에 저장된 기록으로 계산해요.</p>
+    <div class="facts four">
+      <div><b>${t.days}일</b><span>훈련일</span></div><div><b>${t.loglines}개</b><span>로그라인</span></div>
+      <div><b>${t.works}편</b><span>습작</span></div><div><b>${fmt(t.direct)}자</b><span>직접 쓴 글자</span></div>
+    </div>
+    <h2>속도 <span class="small sub" style="font-family:var(--sans);font-weight:400">시간당 글자</span></h2>
+    <div class="facts">
+      <div><b>${t.zero ? fmt(t.zero) : '—'}</b><span>제로베이스</span></div>
+      <div><b>${t.conv ? fmt(t.conv) : '—'}</b><span>문체 변환</span></div>
+      <div><b>${t.low ? fmt(t.low) : `${t.valid}/${LOW_NEED}`}</b><span>저점${t.low ? ' (최근 하위 25%)' : ' — 유효 기록이 모이면'}</span></div>
+      <div><b>${t.high ? fmt(t.high) : '—'}</b><span>고점</span></div>
+    </div>
+    <h2>로그라인 코칭</h2>
+    <div class="facts"><div><b>${t.score10 !== null ? t.score10.toFixed(1) : '—'}</b><span>최근 10개 평균 점수</span></div>
+      <div><b>${t.scoreAll !== null ? t.scoreAll.toFixed(1) : '—'}</b><span>전체 평균 (${t.coached}개)</span></div></div>
+    ${t.longest ? `<p class="small sub">가장 오래 쓴 기록: ${t.longest.date} ${t.longest.kind}, ${mins(t.longest.ms)}분 동안 ${fmt(t.longest.ch)}자</p>` : ''}
+    <p class="small sub">유효 기록은 ${MIN_CHARS}자 이상, 5분 이상 쓴 것. 시간은 실제로 친 시간만 세요. 1분 넘게 멈춘 시간과 AI를 기다린 시간은 빠져요.</p>
+    <h2>주간 집필량</h2>
+    <div class="bars">${weeks.map(w => `<div class="${w.n ? '' : 'zero'}" style="height:${Math.max(2, w.n / max * 100)}%" title="${fmt(w.n)}자"></div>`).join('')}</div>
+    <div class="barlab">${weeks.map(w => `<span>${w.label}</span>`).join('')}</div>
+    <p class="small sub num">이번 주 ${fmt(weeks[7].n)}자 · 지난주 ${fmt(weeks[6].n)}자</p>
+    <h2>레벨 ${t.level ? `<span class="tag">지금 Lv.${t.level}</span>` : ''}</h2>
+    <p class="small sub">레벨은 우열이 아니라 훈련 목표예요. 도전 기록으로만 정하고, 최근 5번 중 3번 성공하면 달성이에요.</p>
+    <table class="ladder"><tr><th>레벨</th><th>목표</th><th class="r">시간당</th><th class="r">최근 도전</th><th class="r">성공</th></tr>
+      ${t.rows.map(r => `<tr class="${r.ok >= 3 ? 'got' : ''}"><td>Lv.${r.lv}</td><td>${fmt(r.target)}자 / ${r.minutes}분</td><td class="r">${fmt(r.target / r.minutes * 60)}</td><td class="r">${r.tries}</td><td class="r">${r.ok}${r.ok >= 3 ? ' ✓' : ''}</td></tr>`).join('')}
+    </table>
+    <div class="row" style="margin-top:16px">${run ? `<a class="btn main" href="#/challenge">진행 중인 도전 이어 하기</a>`
+      : `<a class="btn main" href="#/challenge/lv${next}">Lv.${next} 도전하기</a><a class="btn" href="#/challenge/free">자유 집필</a>`}</div>
+    <p class="small" style="margin-top:24px"><a href="${esc(ghStats())}" target="_blank" rel="noopener">GitHub의 STATS.md 보기</a> <span class="sub">— 제출한 파일로 Codex가 갱신해요</span></p>`;
+};
+
+// 레벨 도전·자유 집필(4,000자 챌린지 포함)
+VIEWS.challenge = (arg) => {
+  const run = S.challenges.find(c => !c.endedAt);
+  if (run) return challengeRun(run);
+  let lv = /^lv(\d)$/.test(arg) ? +arg.slice(2) : arg === 'free' ? 0 : Math.min(7, stats().level + 1);
+  const seed = ideaSeed; ideaSeed = null;
+  const drawSetup = () => {
+    const L = LEVELS[lv - 1];
+    app.innerHTML = `<div class="spread" style="margin-top:6px">${back('#/progress', '기록')}<span class="kicker">도전</span></div>
+      <h1>${lv ? `Lv.${lv} 도전` : '자유 집필'}</h1>
+      <div class="seg" style="margin:8px 0 14px;flex-wrap:wrap">${LEVELS.map(([n]) => `<button data-lv="${n}" class="${n === lv ? 'on' : ''}">Lv.${n}</button>`).join('')}<button data-lv="0" class="${lv ? '' : 'on'}">자유</button></div>
+      <p class="sub">${lv ? `${fmt(L[1])}자를 ${L[2]}분 안에. 시작하면 시계가 돌고, ${L[2]}분이 되는 순간의 글자 수로 성공을 정해요. 그 뒤에도 계속 쓸 수 있어요.`
+        : '목표 없이 길게 써요. 걸린 시간과 글자 수만 남겨요.'}</p>
+      <label class="field" for="lg">로그라인 (선택)</label><textarea class="logline" id="lg" rows="2" placeholder="무엇을 쓸지 한 문장으로">${esc(seed || '')}</textarea>
+      <button class="btn main block" id="start" style="margin-top:18px">시작</button>`;
+    $$('[data-lv]').forEach(b => b.onclick = () => { lv = +b.dataset.lv; const keep = $('#lg').value; drawSetup(); $('#lg').value = keep; });
+    $('#start').onclick = () => {
+      const day = dayKey();
+      const c = { id: Date.now(), date: day, n: S.challenges.filter(x => x.date === day).length + 1, lv: lv || null,
+        target: lv ? L[1] : null, limitMin: lv ? L[2] : null, logline: $('#lg').value.trim(), title: '', text: '', ...timer(),
+        startedAt: Date.now(), endedAt: null, wallMs: 0, charsAtLimit: null, success: null, sub: [] };
+      S.challenges.push(c); save(true); render();
+    };
+  };
+  drawSetup();
+};
+function challengeRun(c) {
+  app.innerHTML = `<div class="pin chrome"><div class="spread">${back('#/progress', '기록')}<span class="kicker">${c.lv ? `Lv.${c.lv} · ${fmt(c.target)}자 / ${c.limitMin}분` : '자유 집필'}</span><button class="mini" id="focus">집중</button></div>
+      <div class="spread" style="margin-top:8px"><span class="clock" id="clock"></span><span class="sub num" id="cnt"></span></div>
+      ${c.lv ? '<div class="progress"><i id="bar"></i></div>' : ''}${c.logline ? `<div class="lg sub">${esc(c.logline)}</div>` : ''}</div>
+    <button class="mini unfocus" id="unfocus">집중 끝</button>
+    <input type="text" class="title-in" id="title" placeholder="제목 (선택)" value="${esc(c.title)}" style="margin-top:14px">
+    <textarea class="editor" id="text" placeholder="쓰세요." style="min-height:50vh">${esc(c.text)}</textarea>
+    <div class="meter"><span class="stat" id="msg"></span><button class="btn main" id="end" style="min-height:38px;padding:0 14px">끝내기</button></div>`;
+  const upd = () => {
+    const el = Date.now() - c.startedAt, n = count(c.text);
+    if (c.lv) {
+      const left = c.limitMin * 60000 - el;
+      if (left <= 0 && c.charsAtLimit === null) {
+        c.charsAtLimit = n; c.success = n >= c.target; save(true);
+        toast(c.success ? `시간 끝 — ${fmt(n)}자, 성공이에요.` : `시간 끝 — ${fmt(n)}자. 계속 써도 돼요.`);
+      }
+      $('#clock').textContent = left > 0 ? clock(left) : '+' + clock(-left);
+      $('#bar').style.width = Math.min(100, n / c.target * 100) + '%';
+      $('#msg').textContent = c.charsAtLimit !== null ? `제한 시간에 ${fmt(c.charsAtLimit)}자 · ${c.success ? '성공' : '실패'}` : `남은 시간 안에 ${fmt(Math.max(0, c.target - n))}자 더`;
+    } else { $('#clock').textContent = clock(el); $('#msg').textContent = `친 시간 ${mins(c.ms)}분`; }
+    $('#cnt').textContent = `${fmt(n)}자`;
+  };
+  $('#text').oninput = e => { c.text = e.target.value; tick(c); grow(e.target); upd(); save(); };
+  $('#title').oninput = e => { c.title = e.target.value; save(); };
+  $('#focus').onclick = () => document.body.classList.add('focus');
+  $('#unfocus').onclick = () => document.body.classList.remove('focus');
+  $('#end').onclick = () => {
+    if ($('#end').dataset.sure !== '1') { $('#end').dataset.sure = '1'; $('#end').textContent = '정말 끝내기'; setTimeout(() => { const b = $('#end'); if (b) { b.dataset.sure = ''; b.textContent = '끝내기'; } }, 3000); return; }
+    c.endedAt = Date.now(); c.wallMs = c.endedAt - c.startedAt;
+    if (c.lv && c.success === null) { c.charsAtLimit = count(c.text); c.success = c.charsAtLimit >= c.target; }
+    save(true);
+    submitSheet(c.date, 'challenge', c.n, () => mdChallenge(c), name => { c.sub.push({ name, at: Date.now() }); save(); go(`#/work/c-${c.id}`); },
+      () => go(`#/work/c-${c.id}`), c.lv ? (c.success ? `Lv.${c.lv} 성공이에요.` : `Lv.${c.lv} — 이번엔 ${fmt(c.charsAtLimit)}자.`) : '');
+  };
+  upd(); interval = setInterval(upd, 1000);
+}
+function challengeRead(id) {
+  const c = S.challenges.find(x => String(x.id) === id); if (!c) { go('#/works'); return; }
+  const title = c.title.trim() || (c.lv ? `Lv.${c.lv} 도전` : '자유 집필');
+  app.innerHTML = `<div class="spread" style="margin-top:6px">${back('#/works/ch', '습작')}<span class="kicker">${c.date}</span></div>
+    <h1>${esc(title)}</h1>${c.logline ? `<p class="sub serif">${esc(c.logline)}</p>` : ''}
+    <div class="read">${esc(c.text)}</div>
+    <div class="facts four"><div><b>${fmt(count(c.text))}자</b><span>글자</span></div><div><b>${mins(c.wallMs)}분</b><span>걸린 시간</span></div>
+      <div><b>${c.ms ? fmt(speed(count(c.text), c.ms)) : '—'}</b><span>시간당 글자</span></div>
+      <div><b>${c.lv ? (c.success ? '성공' : '실패') : '자유'}</b><span>${c.lv ? `Lv.${c.lv} · 제한 시간에 ${fmt(c.charsAtLimit)}자` : '목표 없음'}</span></div></div>
+    <div class="row"><button class="btn${c.sub.length ? '' : ' main'}" id="up">${c.sub.length ? '다시 올리기' : 'GitHub에 올리기'}</button>
+      <button class="link quiet" id="md">Markdown</button><button class="link quiet" id="txt">텍스트</button></div>`;
+  $('#up').onclick = () => submitSheet(c.date, 'challenge', c.n, () => mdChallenge(c), name => { c.sub.push({ name, at: Date.now() }); save(); render(); });
+  $('#md').onclick = () => download(`${c.date}-${title}.md`, cleanMd(title, c.logline, c.text));
+  $('#txt').onclick = () => download(`${c.date}-${title}.txt`, `${title}\n\n${c.text.trim()}\n`, 'text/plain');
+}
+
+// 설정
+VIEWS.settings = () => {
+  const st = S.settings;
+  const seg = (key, opts) => `<span class="seg">${opts.map(([v, t]) => `<button data-k="${key}" data-v="${v}" class="${String(st[key]) === String(v) ? 'on' : ''}">${t}</button>`).join('')}</span>`;
+  app.innerHTML = `<h1>설정</h1>
+    <h2>보기</h2>
+    <div class="set-row"><span>화면</span>${seg('theme', [['auto', '자동'], ['light', '밝게'], ['dark', '어둡게']])}</div>
+    <div class="set-row"><span>본문 서체</span>${seg('font', [['serif', '명조'], ['sans', '고딕']])}</div>
+    <div class="set-row"><span>글자 크기 <span class="sub num" id="sizeV">${st.size}</span></span><input type="range" min="15" max="22" step="1" id="size" value="${st.size}"></div>
+    <div class="set-row"><span>행간 <span class="sub num" id="lhV">${st.lh}</span></span><input type="range" min="1.5" max="2.3" step="0.1" id="lh" value="${st.lh}"></div>
+    <p class="read" style="margin:14px 0;font-size:var(--size)">영감이 없는 날에도 쓰고, 잘 쓰이지 않는 날에도 쓴다.</p>
+    <h2>훈련</h2>
+    <div class="set-row"><span>로그라인 코칭</span>${seg('coach', [['on', '받기'], ['off', '안 받기']])}</div>
+    <p class="small sub">받기로 두면 로그라인 셋을 제출하고 Codex 코칭을 받은 뒤 다시 써서 골라요.</p>
+    <div class="set-row"><span>AI 개입 수준</span>${seg('aiLevel', Object.keys(AI_LEVELS).map(k => [k, k]))}</div>
+    <p class="small sub" id="aiHelp">${AI_LEVELS[st.aiLevel]}. 장면을 제출할 때의 수준이 그 회차에 적용돼요.</p>
+    <div class="set-row"><span>Codex 실행 시각</span><input type="text" id="codex" placeholder="예: 07:00, 21:00" value="${esc(st.codexTime)}"></div>
+    <p class="small sub">코칭과 보완을 하루에 받으려면 Codex를 두 번 돌려요. 아침에 로그라인을 내면 낮에 코칭, 저녁에 장면을 내면 밤에 보완이 와요.</p>
+    <h2>GitHub</h2>
+    <div class="set-row"><span>저장소</span><input type="text" id="repo" value="${esc(st.repo)}" autocapitalize="off" spellcheck="false"></div>
+    <div class="set-row"><span>브랜치</span><input type="text" id="branch" value="${esc(st.branch)}" autocapitalize="off" spellcheck="false"></div>
+    <div class="set-row"><span>폴더</span><input type="text" id="dir" value="${esc(st.dir)}" autocapitalize="off" spellcheck="false"></div>
+    <p class="small sub">토큰은 쓰지 않아요. 제출할 때 GitHub 새 파일 화면을 열어, 직접 붙여 넣고 커밋해요.</p>
+    <h2>데이터</h2>
+    <p class="small sub">글은 이 기기 브라우저에 저장돼요. 홈 화면에 추가해 두면 Safari가 지우지 않아요. 가끔 백업을 받아 두세요.${st.lastBackup ? ` 마지막 백업: ${esc(st.lastBackup)}.` : ''}</p>
+    <div class="row"><button class="btn" id="backup">전체 백업 받기 (.json)</button>
+      <label class="btn">가져오기<input type="file" id="imp" accept=".json,.md,.txt,application/json,text/markdown,text/plain" multiple hidden></label></div>
+    <p class="small sub">가져오기는 백업 .json, GitHub의 습작 파일(.md), 보완 파일(.md)을 받아요. 이 기기에 더 새로운 기록이 있으면 그대로 둬요.</p>
+    <div class="manifesto" style="margin-top:40px">좋은 글을 기다리는 사람이 아니라<br>좋은 글을 만들어낼 수 있는 사람이 된다.<br><br>습작 — 작가가 되는 연습.</div>`;
+  $$('[data-k]').forEach(b => b.onclick = () => {
+    st[b.dataset.k] = b.dataset.v; save(); applySettings();
+    $$(`[data-k="${b.dataset.k}"]`).forEach(x => x.classList.toggle('on', x === b));
+    if (b.dataset.k === 'aiLevel') $('#aiHelp').textContent = `${AI_LEVELS[st.aiLevel]}. 장면을 제출할 때의 수준이 그 회차에 적용돼요.`;
+  });
+  $('#size').oninput = e => { st.size = +e.target.value; $('#sizeV').textContent = st.size; applySettings(); save(); };
+  $('#lh').oninput = e => { st.lh = +e.target.value; $('#lhV').textContent = st.lh; applySettings(); save(); };
+  $('#codex').onchange = e => { st.codexTime = e.target.value.trim(); save(); };
+  ['repo', 'branch', 'dir'].forEach(k => { $('#' + k).onchange = e => { st[k] = e.target.value.trim() || DEFAULTS[k]; e.target.value = st[k]; save(); }; });
+  $('#backup').onclick = () => { st.lastBackup = dayKey(); save(true); download(`seupjak-backup-${dayKey()}.json`, JSON.stringify(S, null, 1), 'application/json'); render(); };
+  $('#imp').onchange = async e => {
+    const msgs = [];
+    for (const f of e.target.files) msgs.push(importText(await f.text(), f.name));
+    toast(msgs.filter(Boolean).join(' / ')); e.target.value = '';
+  };
+};
+
+// ---------- 제출 시트: 복사 → GitHub 새 파일 화면 → 붙여 넣고 커밋 ----------
+function copyText(t) {
+  const legacy = () => {
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length);
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) { /* 막힌 브라우저 */ }
+    ta.remove(); return ok;
+  };
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).then(() => true, legacy);
+  return Promise.resolve(legacy());
+}
+function download(name, text, type = 'text/markdown') {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' }));
+  a.download = name.replace(/[\\/:*?"<>|]/g, '_');
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+function submitSheet(date, kind, n, build, onDone, onLater, headline = '') {
+  const box = $('#sheet');
+  let num = n;
+  const draw = () => {
+    const name = fileName(date, kind, num);
+    const what = { scenes: '장면', work: '습작', challenge: '도전 기록' }[kind];
+    box.innerHTML = `<div class="box" role="dialog" aria-label="GitHub에 올리기">
+      ${headline ? `<p class="serif" style="margin:0 0 4px">${esc(headline)}</p>` : ''}
+      <h2>GitHub에 ${what} 올리기</h2>
+      <div class="fname">${esc(ghDir())}/${esc(name)}</div>
+      <ol>
+        <li><b>복사하고 GitHub 열기</b>를 누르면 내용이 복사되고 새 파일 화면이 열려요.</li>
+        <li>본문 칸을 길게 눌러 <b>붙여넣기</b>.</li>
+        <li><b>Commit changes…</b> → 다시 <b>Commit changes</b>.</li>
+        <li>여기로 돌아와 <b>올렸어요</b>.</li>
+      </ol>
+      <button class="btn main block" id="copyGo">복사하고 GitHub 열기</button>
+      <div class="row" style="margin-top:10px"><button class="btn" id="save">파일로 저장</button>
+        <a class="link quiet small" href="${esc(ghBase())}/upload/${esc(S.settings.branch)}/${esc(ghDir())}" target="_blank" rel="noopener">파일 업로드 화면</a></div>
+      <p class="small sub">'이미 있는 파일'이라고 나오면 <button class="link small" id="bump">이름을 ${esc(fileName(date, kind, num + 1))}로</button></p>
+      <hr style="margin:16px 0">
+      <div class="row end"><button class="link quiet" id="later">나중에</button><button class="btn" id="ok">올렸어요</button></div></div>`;
+    $('#copyGo', box).onclick = () => {
+      const md = build();
+      const p = copyText(md);
+      window.open(`${ghBase()}/new/${S.settings.branch}/${ghDir()}?filename=${encodeURIComponent(name)}`, '_blank', 'noopener');
+      p.then(ok => toast(ok ? '복사했어요. GitHub에서 붙여 넣으세요.' : '복사가 막혔어요. 파일로 저장해서 올려 주세요.'));
+    };
+    $('#save', box).onclick = () => download(name, build());
+    $('#bump', box).onclick = () => { num++; draw(); };
+    $('#later', box).onclick = () => { box.hidden = true; if (onLater) onLater(); };
+    $('#ok', box).onclick = () => { box.hidden = true; onDone(name); toast('올린 것으로 적어 뒀어요.'); };
+  };
+  draw(); box.hidden = false;
+  box.onclick = e => { if (e.target === box) { box.hidden = true; if (onLater) onLater(); } };
+}
+
+render();
+
+</script>
+<!--pwa--><script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('./sw.js').catch(() => {});</script><!--/pwa--></body>
+</html>
