@@ -2,7 +2,7 @@
 // 공부 목록 타일: 각 공부 페이지가 이 브라우저에 남긴 진도를 읽어 보여 준다(읽기만 함).
 (() => {
   // [타일 id, localStorage 키]
-  const TILES = [['tileJapanese', 'jp20-done'], ['tileEcon', 'econ-done'], ['tilePsy', 'psy-done']];
+  const TILES = [['tileJapanese', 'jp20-done'], ['tileEcon', 'econ-done'], ['tileEcon2', 'econ2-done'], ['tilePsy', 'psy-done']];
   function paint(id, key) {
     const tile = document.getElementById(id);
     if (!tile) return;
