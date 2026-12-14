@@ -670,7 +670,7 @@ function parseCoaching(text) {
       if (cells.length >= 3 && /^[ABC]$/.test(cells[0])) table.push({ letter: cells[0], problem: cells[1], direction: cells[2] });
     }
   }
-  const diagnosis = diagAt >= 0 ? body.slice(diagAt).replace(/^[^\n]*\n/, '').trim().split(/\n\s*\n/)[0].trim() : '';
+  const diagnosis = diagAt >= 0 ? body.slice(diagAt).replace(/^\s*[^\n]*\n/, '').trim().split(/\n\s*\n/)[0].trim() : '';
   if (!items.length) return null;
   return {
     type: 'coaching', items, table, diagnosis,
