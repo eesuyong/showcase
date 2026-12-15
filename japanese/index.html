@@ -17,10 +17,10 @@ mark { background: var(--acc-bg); color: var(--acc); border-radius: 3px; padding
 .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--c); color: #fff; }
 .brand { color: #fff; text-decoration: none; font-weight: 800; white-space: nowrap; }
 .menu, .setbtn { background: rgba(255,255,255,.14); border: 0; color: #fff; border-radius: 8px; width: 38px; height: 38px; font-size: 18px; }
-.jump { margin-left: auto; min-width: 0; flex: 0 1 auto; max-width: 52vw; font: inherit; font-size: 14px; padding: 6px 8px; border-radius: 8px; border: 0; }
+.jump { margin-left: auto; min-width: 0; flex: 0 1 auto; max-width: calc(52vw / var(--z, 1)); font: inherit; font-size: 14px; padding: 6px 8px; border-radius: 8px; border: 0; }
 .settings { position: sticky; top: 58px; z-index: 19; background: var(--paper); border-bottom: 1px solid var(--line); padding: 12px 16px;
   display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; font-size: 14px; }
-.settings select { font: inherit; padding: 4px; max-width: 60vw; }
+.settings select { font: inherit; padding: 4px; max-width: calc(60vw / var(--z, 1)); }
 .voicemsg { flex-basis: 100%; margin: 0; color: var(--acc); font-size: 13px; }
 .voicemsg:empty { display: none; }
 .side { position: fixed; top: 58px; bottom: 0; left: 0; width: 280px; overflow-y: auto; background: var(--paper); border-right: 1px solid var(--line);
@@ -35,7 +35,7 @@ mark { background: var(--acc-bg); color: var(--acc); border-radius: 3px; padding
 .done { color: var(--ok); visibility: hidden; font-weight: 800; }
 .side a.is-done .done { visibility: visible; }
 main { max-width: 860px; margin: 0 auto; padding: 16px 14px 60px; }
-@media (min-width: 1100px) { .side { transform: none; } .menu { display: none; } main { margin-left: max(300px, calc((100% - 860px + 280px) / 2)); margin-right: auto; padding: 24px 32px 80px; } }
+@media (min-width: 1100px) and (hover: hover) { .side { transform: none; } .menu { display: none; } main { margin-left: max(300px, calc((100% - 860px + 280px) / 2)); margin-right: auto; padding: 24px 32px 80px; } }
 
 /* 강 머리 */
 .lhead { display: flex; gap: 16px; align-items: center; padding: 18px 4px 10px; }
@@ -237,7 +237,13 @@ table.chart th.j { font-size: 16px; color: var(--c); width: 34px; }
 .dl { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line); }
 .dl a { color: var(--c); font-weight: 700; text-decoration: none; }
 .dl small { color: var(--muted); }
-
+/* 가로로 놓은 폴더블·태블릿: 남는 폭만큼 화면 전체를 같은 비율로 키운다(세로 화면·PC는 그대로). --z는 vh·vw 보정용 */
+@media (orientation:landscape) and (pointer:coarse) and (min-width:1010px){html{zoom:1.1;--z:1.1}}
+@media (orientation:landscape) and (pointer:coarse) and (min-width:1100px){html{zoom:1.2;--z:1.2}}
+@media (orientation:landscape) and (pointer:coarse) and (min-width:1190px){html{zoom:1.3;--z:1.3}}
+@media (orientation:landscape) and (pointer:coarse) and (min-width:1290px){html{zoom:1.4;--z:1.4}}
+@media (orientation:landscape) and (pointer:coarse) and (min-width:1380px){html{zoom:1.5;--z:1.5}}
+@media (orientation:landscape) and (pointer:coarse) and (min-width:1470px){html{zoom:1.6;--z:1.6}}
 </style><!--pwa--><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="theme-color" content="#1f6b63"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="기초 일본어"><!--/pwa--></head><body>
 <div class="top"><button class="menu" aria-label="목차 열기">☰</button><a class="brand" href="#l1">기초 일본어 60강</a>
 <select class="jump" aria-label="강 선택"><option value="1">1강 · 일본어 문자와 발음</option><option value="2">2강 · 나는 학생입니다</option><option value="3">3강 · 이것은 카메라가 아닙니다</option><option value="4">4강 · 그는 부자가 아닙니다</option><option value="5">5강 · 이것은 나의 가방입니다</option><option value="6">6강 · 오늘은 금요일입니다</option><option value="7">7강 · 이것은 무엇입니까?</option><option value="8">8강 · 옛날에 이곳은 영화관이었습니다</option><option value="9">9강 · 이곳은 동물원이 아니었습니다</option><option value="10">10강 · 그 테스트는 지난주가 아니었습니다</option><option value="11">11강 · 내가 좋아하는 커피입니다</option><option value="12">12강 · 그녀는 친절합니다</option><option value="13">13강 · 그는 일본어를 잘합니다</option><option value="14">14강 · 이 그림은 예쁘지 않습니다</option><option value="15">15강 · 그는 춤을 잘 춥니까?</option><option value="16">16강 · 어제의 일은 힘들었습니다</option><option value="17">17강 · 월요일은 한가하지 않았습니다</option><option value="18">18강 · 지금 몇 시입니까?</option><option value="19">19강 · 시험은 언제입니까?</option><option value="20">20강 · 야구는 12시부터 3시까지입니다</option><option value="21">21강 · 밝은 방입니다</option><option value="22">22강 · 오늘은 춥습니다</option><option value="23">23강 · 학교는 멀지 않습니다</option><option value="24">24강 · 지금 밖은 어둡습니까?</option><option value="25">25강 · 오늘은 바람이 강해서 춥습니다</option><option value="26">26강 · 어제는 날씨가 좋았습니다</option><option value="27">27강 · 어제는 별로 춥지 않았습니다</option><option value="28">28강 · 사과가 한 개 있습니다</option><option value="29">29강 · 언니가 한 명 있습니다</option><option value="30">30강 · 일본어의 동사</option><option value="31">31강 · 아침밥을 먹습니다</option><option value="32">32강 · 과일은 거의 먹지 않습니다</option><option value="33">33강 · 문을 열었습니다</option><option value="34">34강 · 신문을 읽습니다</option><option value="35">35강 · 술은 그다지 마시지 않습니다</option><option value="36">36강 · 일본어 회화를 배웠습니다</option><option value="37">37강 · 운동을 합니다</option><option value="38">38강 · 한국에 옵니다</option><option value="39">39강 · 어제는 비가 내리지 않았습니다</option><option value="40">40강 · 술을 자주 마십니까?</option><option value="41">41강 · 함께 쇼핑해요</option><option value="42">42강 · 일본에 가고 싶습니다</option><option value="43">43강 · 커피를 마시며 신문을 읽었습니다</option><option value="44">44강 · 이 펜은 사용하기 편합니다</option><option value="45">45강 · 동사의 ない형</option><option value="46">46강 · 사진을 찍지 말아주세요</option><option value="47">47강 · 그렇게 서두르지 않아도 괜찮습니다</option><option value="48">48강 · 내일까지 숙제를 내야 합니다</option><option value="49">49강 · 동사의 て형</option><option value="50">50강 · 잠깐 기다려 주세요</option><option value="51">51강 · 고양이가 자고 있습니다</option><option value="52">52강 · 창문을 열어도 됩니까?</option><option value="53">53강 · 동사의 た형</option><option value="54">54강 · 일본에 산 적이 있습니다</option><option value="55">55강 · 아침 일찍 외출하는 게 좋습니다</option><option value="56">56강 · 동사의 의지형</option><option value="57">57강 · 일본에 가려고 생각합니다</option><option value="58">58강 · 운전을 할 수 있습니다</option><option value="59">59강 · 나는 부모님께 카네이션을 드렸습니다</option><option value="60">60강 · 남자친구는 나에게 향수를 주었습니다</option></select>

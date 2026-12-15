@@ -205,6 +205,13 @@ p{margin:6px 0}
 .goals .gh ol{margin:2px 0 0;padding-left:26px;font-weight:400}
 .goals>p{font-size:14px}
 .chno.pro small{font-size:8px;letter-spacing:.02em}
+/* 가로로 놓은 폴더블·태블릿: 남는 폭만큼 화면 전체를 같은 비율로 키운다(세로 화면·PC는 그대로). --z는 vh·vw 보정용 */
+@media (orientation:landscape) and (pointer:coarse) and (min-width:960px){html{zoom:1.1;--z:1.1}}
+@media (orientation:landscape) and (pointer:coarse) and (min-width:1050px){html{zoom:1.2;--z:1.2}}
+@media (orientation:landscape) and (pointer:coarse) and (min-width:1140px){html{zoom:1.3;--z:1.3}}
+@media (orientation:landscape) and (pointer:coarse) and (min-width:1230px){html{zoom:1.4;--z:1.4}}
+@media (orientation:landscape) and (pointer:coarse) and (min-width:1310px){html{zoom:1.5;--z:1.5}}
+@media (orientation:landscape) and (pointer:coarse) and (min-width:1400px){html{zoom:1.6;--z:1.6}}
 </style><!--pwa--><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="theme-color" content="#7d2537"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="심리학"><!--/pwa--></head><body>
 <header class="top" id="top"><a class="brand" href="#">심리학개론</a><nav><a href="#">목차</a><a href="#terms">용어집</a></nav></header>
 <main id="app"><p class="loading">불러오는 중…</p></main>
