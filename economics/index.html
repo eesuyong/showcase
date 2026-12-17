@@ -1,5 +1,70 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1"><!--fit--><script data-w="820">/* 가로로 놓은 폴더블·태블릿에서 화면 전체를 폭에 맞게 키운다(세로 화면·PC는 그대로).
+   release.py가 공부 페이지 <head>에 넣고, showcase 홈에는 fit.js 파일로 복사한다.
+   data-w = 그 페이지 본문의 최대 폭(px). 본문이 화면 폭의 94%를 넘지 않는 만큼 1.1~1.6배로 키운다.
+
+   CSS 미디어 쿼리로 하지 않는 까닭: 폰을 돌리는 도중(회전 애니메이션 중)에 배율이 바뀌면
+   iOS Safari가 화면 확대 배율·가로 스크롤을 엉뚱한 값으로 남겨서 정렬이 틀어진다.
+   그래서 회전이 끝난 뒤에 한 번만 배율을 정하고, 남은 확대·가로 밀림을 되돌리고, 읽던 위치를 지킨다. */
+(function () {
+  var W = +(document.currentScript && document.currentScript.dataset.w) || 820;
+  var root = document.documentElement, cur = 0, timer = 0;
+  var land = matchMedia('(orientation: landscape) and (pointer: coarse)');
+
+  function want() {
+    if (!land.matches) return 1;
+    // 미디어 쿼리 폭은 zoom의 영향을 받지 않아서, 지금 배율과 상관없이 실제 화면 폭으로 고른다
+    for (var z = 16; z > 10; z--) if (matchMedia('(min-width: ' + Math.ceil(W * z / 9.4) + 'px)').matches) return z / 10;
+    return 1;
+  }
+
+  function resetScale() {
+    // 회전 뒤 남은 확대 배율을 1로 되돌린다(잠깐 maximum-scale=1을 걸었다 푼다)
+    var m = document.querySelector('meta[name="viewport"]');
+    if (!m) return;
+    var c = m.getAttribute('content');
+    if (c.indexOf('maximum-scale') >= 0) return;
+    m.setAttribute('content', c + ', maximum-scale=1');
+    setTimeout(function () { m.setAttribute('content', c); }, 500);
+  }
+
+  // 읽던 위치(문서 안의 비율). 회전이 시작되면 얼려 두었다가 끝난 뒤 그 자리로 돌려놓는다
+  var se = document.scrollingElement || root, saved = 0, frozen = false;
+  function where() { var room = se.scrollHeight - innerHeight; return room > 0 ? scrollY / room : 0; }
+  addEventListener('scroll', function () { if (!frozen) saved = where(); }, { passive: true });
+
+  function apply(rotated) {
+    var z = want(), first = !cur;
+    if (z !== cur) {
+      cur = z;
+      root.style.zoom = z === 1 ? '' : String(z);
+      root.style.setProperty('--z', String(z));
+    } else if (!rotated) { frozen = false; return; }
+    if (first) return;
+    resetScale();
+    requestAnimationFrame(function () {
+      // 가로 밀림은 0으로, 세로는 읽던 비율 그대로
+      // behavior: 'instant' — 부드러운 스크롤(scroll-behavior: smooth)인 페이지에서도 바로 그 자리로
+      scrollTo({ left: 0, top: Math.max(0, Math.round(saved * (se.scrollHeight - innerHeight))), behavior: 'instant' });
+      setTimeout(function () { frozen = false; }, 200);
+    });
+  }
+
+  var rot = false;
+  function later(rotated) {
+    rot = rot || rotated;
+    frozen = true;
+    clearTimeout(timer);
+    // iOS는 회전 직후 크기를 늦게 알려 주므로 조금 기다렸다 한 번만
+    timer = setTimeout(function () { var r = rot; rot = false; apply(r); }, rot ? 350 : 150);
+  }
+
+  apply(false);
+  addEventListener('resize', function () { later(false); });
+  addEventListener('orientationchange', function () { later(true); });
+  if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', function () { later(true); });
+})();
+</script><!--/fit--><meta name="robots" content="noindex,nofollow">
 <title>경제학 원론</title><style>:root{--c:#24507a;--c2:#3a6d9e;--tint:#e8eef5;--acc:#b8621b;--acc-bg:#fbefe3;--ink:#1d232b;--muted:#5f6b78;--line:#d7dee6;--bg:#f5f7f9;--paper:#fff;--ok:#2c7a4b;--ng:#b9442f;
   --s1:#257de0;--s2:#f47230;--s3:#00a888;--s0:#8a949e}
 @media (prefers-color-scheme:dark){:root{--c:#8fb8e0;--c2:#6f9fcf;--tint:#1f2b38;--acc:#f0a15e;--acc-bg:#3a2a1c;--ink:#e7ecf1;--muted:#a2adb9;--line:#36414d;--bg:#12171d;--paper:#1a2129;--ok:#6fcf93;--ng:#f08a6c;
@@ -215,13 +280,6 @@ p{margin:6px 0}
 .hist li:first-child{border-top:0}
 .hist span:first-child{color:var(--muted)}
 @media (max-width:420px){.top nav a{padding:5px 7px;font-size:13px}}
-/* 가로로 놓은 폴더블·태블릿: 남는 폭만큼 화면 전체를 같은 비율로 키운다(세로 화면·PC는 그대로). --z는 vh·vw 보정용 */
-@media (orientation:landscape) and (pointer:coarse) and (min-width:960px){html{zoom:1.1;--z:1.1}}
-@media (orientation:landscape) and (pointer:coarse) and (min-width:1050px){html{zoom:1.2;--z:1.2}}
-@media (orientation:landscape) and (pointer:coarse) and (min-width:1140px){html{zoom:1.3;--z:1.3}}
-@media (orientation:landscape) and (pointer:coarse) and (min-width:1230px){html{zoom:1.4;--z:1.4}}
-@media (orientation:landscape) and (pointer:coarse) and (min-width:1310px){html{zoom:1.5;--z:1.5}}
-@media (orientation:landscape) and (pointer:coarse) and (min-width:1400px){html{zoom:1.6;--z:1.6}}
 </style><!--pwa--><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="theme-color" content="#24507a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="경제학"><!--/pwa--></head><body>
 <header class="top" id="top"><a class="brand" href="#">경제학 원론</a><nav><a href="#">목차</a><a href="#terms">용어집</a><a href="#wrong">오답</a><a href="#exam">모의고사</a></nav></header>
 <main id="app"><p class="loading">불러오는 중…</p></main>
