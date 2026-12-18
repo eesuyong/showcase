@@ -507,17 +507,22 @@ function load() {
   } catch (e) { /* 처음이거나 깨진 경우 */ }
   return { v: 1, sessions: {}, challenges: [], settings: { ...DEFAULTS } };
 }
-let saveTimer;
+let saveTimer, dirty = false;   // dirty: 이 탭에서 고쳤는데 아직 기기에 쓰지 않은 것이 있음
 function save(now) {
   clearTimeout(saveTimer);
+  dirty = true;
   const write = () => {
-    try { localStorage.setItem(KEY, JSON.stringify(S)); }
+    try { localStorage.setItem(KEY, JSON.stringify(S)); dirty = false; }
     catch (e) { toast('기기 저장 공간이 부족해요. 설정에서 백업을 받아 두세요.'); }
   };
   if (now) write(); else saveTimer = setTimeout(write, 300);
 }
-addEventListener('visibilitychange', () => { if (document.hidden) save(true); });
-addEventListener('pagehide', () => save(true));
+// 숨겨지거나 닫힐 때는 '고친 것이 있을 때만' 쓴다. 손대지 않은 다른 탭이 낡은 상태로 덮어쓰지 않게.
+const flush = () => { if (dirty) save(true); };
+addEventListener('visibilitychange', () => { if (document.hidden) flush(); else if (!dirty) { S = load(); render(); } });
+addEventListener('pagehide', flush);
+// 다른 탭이 저장하면, 이 탭에 고친 것이 없을 때 새 내용을 받아 온다(보이는 중이면 다시 그림)
+addEventListener('storage', e => { if (e.key === KEY && !dirty) { S = load(); if (!document.hidden) render(); } });
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
 // ---------- 작은 도구 ----------

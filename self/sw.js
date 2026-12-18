@@ -13,7 +13,10 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.endsWith('.pdf')) return;
+  const BASE = new URL('./', self.location).pathname;
   if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
+    // 자기 폴더의 페이지(BASE, BASE/index.html)만 맡는다. 하위 폴더의 다른 앱(예: /self/writer/)은 그 앱의 워커와 네트워크에 맡긴다.
+    if (url.pathname !== BASE && url.pathname !== BASE + 'index.html') return;
     // 페이지: 인터넷이 되면 새 것을 받아 저장, 안 되면 저장해 둔 것
     e.respondWith(fetch(req).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); }
