@@ -65,9 +65,9 @@
   if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', function () { later(true); });
 })();
 </script><!--/fit--><meta name="robots" content="noindex,nofollow">
-<title>기초 일본어 60강</title><style>:root { --c:#1f6b63; --on-c:#fff; --c2:#2f8a7f; --tint:#e5f1ee; --tint2:#f3f8f6; --acc:#d4583a; --acc-bg:#fbece6;
+<title>기초 일본어 60강</title><style>:root { --c:#1f6b63; --on-c:#fff; --on-c-soft:rgba(255,255,255,.14); --on-acc:#fff; --c2:#2f8a7f; --tint:#e5f1ee; --tint2:#f3f8f6; --acc:#d4583a; --acc-bg:#fbece6;
   --ink:#1e2422; --muted:#66716d; --line:#d3e1dc; --bg:#f6f8f7; --paper:#fff; --ok:#2f8a4f; --ng:#c0492f; }
-@media (prefers-color-scheme: dark) { :root { --c:#7cc7b9; --on-c:#121917; --c2:#5fb3a5; --tint:#21332f; --tint2:#1b2826; --acc:#f08a6c; --acc-bg:#3a2722;
+@media (prefers-color-scheme: dark) { :root { --c:#7cc7b9; --on-c:#121917; --on-c-soft:rgba(0,0,0,.12); --on-acc:#121917; --c2:#5fb3a5; --tint:#21332f; --tint2:#1b2826; --acc:#f08a6c; --acc-bg:#3a2722;
   --ink:#e8eeec; --muted:#a3b0ab; --line:#33443f; --bg:#121917; --paper:#18211f; --ok:#6fd08f; --ng:#f08a6c; } }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -79,9 +79,9 @@ mark { background: var(--acc-bg); color: var(--acc); border-radius: 3px; padding
 [hidden] { display: none !important; }
 
 /* 상단 · 목차 */
-.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--c); color: #fff; }
-.brand { color: #fff; text-decoration: none; font-weight: 800; white-space: nowrap; }
-.menu, .setbtn { background: rgba(255,255,255,.14); border: 0; color: #fff; border-radius: 8px; width: 38px; height: 38px; font-size: 18px; }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--c); color: var(--on-c); }
+.brand { color: var(--on-c); text-decoration: none; font-weight: 800; white-space: nowrap; }
+.menu, .setbtn { background: var(--on-c-soft); border: 0; color: var(--on-c); border-radius: 8px; width: 38px; height: 38px; font-size: 18px; }
 .jump { margin-left: auto; min-width: 0; flex: 0 1 auto; max-width: calc(52vw / var(--z, 1)); font: inherit; font-size: 14px; padding: 6px 8px; border-radius: 8px; border: 0; }
 .settings { position: sticky; top: 58px; z-index: 19; background: var(--paper); border-bottom: 1px solid var(--line); padding: 12px 16px;
   display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; font-size: 14px; }
@@ -134,11 +134,11 @@ table.conj th, table.conj td { border: 1px solid var(--line); padding: 5px 8px; 
 .spk { border: 1px solid var(--line); background: var(--tint2); border-radius: 999px; width: 38px; height: 38px; font-size: 17px; line-height: 1; flex-shrink: 0; }
 .spk.big { width: 46px; height: 46px; font-size: 21px; }
 .spk:hover, .word:hover, .kc:hover, .tc:hover, .exw:hover { border-color: var(--c2); }
-.talking { background: var(--c) !important; color: #fff; border-color: var(--c) !important; }
-.talking .wsub, .talking small, .talking .wm { color: #fff !important; }
+.talking { background: var(--c) !important; color: var(--on-c); border-color: var(--c) !important; }
+.talking .wsub, .talking small, .talking .wm { color: var(--on-c) !important; }
 .pill { border: 1px solid var(--line); background: var(--tint2); border-radius: 999px; padding: 7px 14px; font-size: 14px; white-space: nowrap; }
 .pill:disabled { opacity: .4; cursor: default; }
-.pill.on { background: var(--c); color: #fff; border-color: var(--c); }
+.pill.on { background: var(--c); color: var(--on-c); border-color: var(--c); }
 .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 
 /* 단어 */
@@ -241,10 +241,10 @@ table.chart th.j { font-size: 16px; color: var(--c); width: 34px; }
 .center { text-align: center; } .toolbar.center { justify-content: center; }
 .special-link { font-weight: 700; }
 .side .special-link:first-child { margin-top: 6px; }
-.tcount:not(:empty) { margin-left: auto; background: var(--acc); color: #fff; font-size: 12px; border-radius: 999px; padding: 0 7px; line-height: 1.6; }
+.tcount:not(:empty) { margin-left: auto; background: var(--acc); color: var(--on-acc); font-size: 12px; border-radius: 999px; padding: 0 7px; line-height: 1.6; }
 .due { font-size: 11px; font-weight: 800; color: var(--c); background: var(--tint); border-radius: 6px; padding: 0 5px; }
 .due:empty, .tdue:empty { display: none; }
-.tdue { font-size: 11px; font-weight: 800; background: var(--acc); color: #fff; border-radius: 999px; padding: 0 6px; margin-left: 2px; vertical-align: 2px; }
+.tdue { font-size: 11px; font-weight: 800; background: var(--acc); color: var(--on-acc); border-radius: 999px; padding: 0 6px; margin-left: 2px; vertical-align: 2px; }
 @media (hover: none) { .jump { font-size: 16px; } }
 @media (hover: none) { .pconly { display: none; } }
 
