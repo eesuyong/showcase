@@ -34,11 +34,13 @@
 ## 반영
 ```
 cd ~/github/workbench
-python3 -I release.py <name>                      # 만들기(페이지 → PDF → 오프라인 파일 → 첫 화면 스크립트 버전) + 점검
+python3 -I release.py <name>                      # 웹 만들기(페이지 → 오프라인 파일 → PDF 날짜·첫 화면 스크립트 버전) + 점검
+python3 -I release.py <name> --pdf                # 사용자가 최종 컨펌한 뒤에만: 책 PDF까지
 python3 -I release.py <name> --push -m "메시지"     # 사용자가 원할 때만: 두 저장소 커밋·푸시
 ```
+- **웹 먼저, PDF는 컨펌 뒤**(2026-12-21 사용자 결정): 고칠 점은 웹에 먼저 반영해 보여 주고, 사용자가 최종 컨펌하면 `--pdf`로 PDF를 다시 만든다. 새 과목은 처음 한 번 `--pdf`가 필요하다(PDF가 없으면 release.py가 멈추고 알려 준다).
 - 시작 전에 두 저장소에서 `git fetch`(다른 PC나 다른 도구의 커밋이 있을 수 있다). release.py --push도 먼저 fetch한다.
-- 원고가 그대로면 PDF를 다시 만들지 않는다(`.release-state.json`). 강제로 하려면 `--force`.
+- 원고가 그대로면 `--pdf`여도 PDF를 다시 만들지 않는다(`.release-state.json`). 강제로 하려면 `--pdf --force`.
 - "넘치는 쪽"이 나오면 PDF가 멈춘다. 그 쪽의 긴 요점·표를 나누거나 줄인다.
 - 확인용 로컬 서버: `cd ~/github/showcase && python3 -m http.server 8000 --bind 127.0.0.1` → `http://localhost:8000/<out>/`. 파일을 바로 열면(`file://`) 서비스 워커 같은 일부 기능이 돌지 않는다.
 - 푸시는 공개 사이트에 바로 나간다. 사용자가 푸시하라고 할 때만 한다.

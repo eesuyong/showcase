@@ -433,7 +433,7 @@ const EconFig = (() => {
       <small>완료 <b>${done.size}</b> / ${total}장</small>
       <a class="continue" href="#ch/${next}"><div><span>${done.size ? '이어서 공부하기' : '여기서 시작하세요'}</span><b>${next}장 ${esc(nc.title)}</b></div><i>›</i></a>
       <div class="drill"><a href="#wrong">오답 노트<b>${Object.keys(wrongs()).length}</b></a><a href="#exam">모의고사<b>20문제</b></a></div>
-      <a class="pdf" href="./economics-principles.pdf" download="경제학원론.pdf">📕 책으로 보기 · PDF 받기 <small>A5 · ${D.pdf ? esc(D.pdf) : ''}</small></a></section>`;
+      <a class="pdf" href="./economics-principles.pdf" download="경제학원론.pdf">📕 책으로 보기 · PDF 받기 <small>A5 · ${D.pdf ? esc(D.pdf) : ''}<span class=pdf-date> · 12.18 수정</span></small></a></section>`;
     for (const p of D.parts) {
       h += `<section class="card part"><h2><span class="pno">Part ${p.n}</span>${esc(p.title)}<small>교재 ${p.page}쪽~</small></h2><ol class="chs">`;
       for (const n of p.chs) {

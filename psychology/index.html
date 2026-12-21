@@ -425,7 +425,7 @@ const EconFig = (() => {
       <div class="track" role="progressbar" aria-label="완료한 장" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done.size}"><div style="width:${(done.size / total * 100).toFixed(1)}%"></div></div>
       <small>완료 <b>${done.size}</b> / ${total}개 장</small>
       <a class="continue" href="#ch/${next}"><div><span>${done.size ? '이어서 공부하기' : '여기서 시작하세요'}</span><b>${lab(next)} ${esc(nc.title)}</b></div><i>›</i></a>
-      <a class="pdf" href="./psychology-intro.pdf" download="심리학개론.pdf">📕 책으로 보기 · PDF 받기 <small>A5 · ${D.pdf ? esc(D.pdf) : ''}</small></a></section>`;
+      <a class="pdf" href="./psychology-intro.pdf" download="심리학개론.pdf">📕 책으로 보기 · PDF 받기 <small>A5 · ${D.pdf ? esc(D.pdf) : ''}<span class=pdf-date> · 12.18 수정</span></small></a></section>`;
     h += `<details class="card goals"><summary>이 교재가 내세우는 여덟 가지 목표</summary><ol>${goalsHTML()}</ol>
       <p class="muted">이 노트도 같은 방향을 따라요. 절마다 <b>생활 속 예</b>를 달고, 교재의 「비판적으로 생각하기」는 따로 상자로 두고, 장 끝에서 <b>퀴즈</b>로 다시 확인해요.</p></details>`;
     {
