@@ -558,14 +558,20 @@ const TalkText = (() => {
   }
   function speak(text, who) { if (!canSpeak || !text) return; stopAll(); speechSynthesis.speak(utter(text, who)); }
   const markLine = i => app.querySelectorAll('.line').forEach((el, j) => el.classList.toggle('now', j === i));
+  // '전체 듣기' 버튼: 멈춰 있으면 처음부터, 재생 중이면 정지
   function playAll(n) {
-    if (!canSpeak) return;
     if (PLAY) { stopAll(); return; }
+    playFrom(n, 0);
+  }
+  // 대화 줄을 누르면 그 줄부터 끝까지 이어서 읽는다(재생 중에 다른 줄을 누르면 거기서 다시)
+  function playFrom(n, from) {
+    if (!canSpeak) return;
     stopAll();
     const c = CH[n], who = speakers(c), tok = PLAYTOK;
     PLAY = n; setPlayBtn(true);
     const done = () => { if (tok === PLAYTOK && PLAY) { PLAY = 0; markLine(-1); setPlayBtn(false); } };
     c.dialog.forEach((l, i) => {
+      if (i < from) return;
       const u = utter(l.en, who.indexOf(l.who), c);
       u.onstart = () => { if (tok === PLAYTOK) markLine(i); };
       if (i === c.dialog.length - 1) { u.onend = done; u.onerror = done; }
@@ -622,7 +628,7 @@ const TalkText = (() => {
       <button class="switch" aria-pressed="${he}" data-hide-en>영어 가리기</button><button class="switch" aria-pressed="${hk}" data-hide-ko>우리말 가리기</button></div>
       ${canSpeak ? `<p class="vnow"><span>${nowHTML(c)}</span> <a href="#voice">억양 고르기 ›</a></p>` : ''}
       <ol class="lines">${c.dialog.map((l, i) => lineHTML(c, l, i, who)).join('')}</ol>
-      <p class="hint">${canSpeak ? '줄을 누르면 그 줄을 들려줘요. ' : ''}영어를 가리고 우리말만 보며 먼저 말해 본 뒤, 줄을 눌러 확인해 보세요.</p></section>`;
+      <p class="hint">${canSpeak ? '줄을 누르면 그 줄부터 끝까지 이어서 들려줘요(멈추려면 ■ 정지). ' : ''}영어를 가리고 우리말만 보며 먼저 말해 본 뒤, 줄을 눌러 확인해 보세요.</p></section>`;
   }
   function exprHTML(c) {
     if (!c.expressions.length) return '';
@@ -924,6 +930,10 @@ const TalkText = (() => {
   app.addEventListener('click', e => {
     const line = e.target.closest('.line');
     if (line && line.closest('.talk.no-en, .talk.no-ko')) line.classList.add('show');
+    if (line && canSpeak) {
+      const m = line.id.match(/^l(\d+)-(\d+)$/);
+      if (m) { e.stopPropagation(); playFrom(+m[1], +m[2]); return; }
+    }
     const rv = e.target.closest('.rv');
     if (rv && !rv.classList.contains('open')) { rv.classList.add('open'); return; }
     const say = e.target.closest('[data-say]');
