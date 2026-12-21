@@ -77,7 +77,7 @@
   const goals = D.goals.map(g => `<li><b>${esc(g.h)}</b> — ${g.items.map(t => `${++gk}. ${esc(t)}`).join(' ')}</li>`).join('');
   blocks.push({ full: true, kind: 'bare', html: `<div class="howto"><h1 class="fronth">이 책의 구성</h1>
     <p>${B.source ? `${esc(B.source)}의 ${NUMS.length}개 ${U}을 같은 차례로 정리했어요. 교재를 읽기 전에 훑어보거나, 읽은 뒤 복습할 때 쓰세요.` : `${NUMS.length}개 ${U}으로 정리했어요.`} ${U}마다 다음 순서로 되어 있어요.</p>
-    <ol><li><b>이 ${U}의 질문</b> — ${U} 전체가 답하려는 물음 한 줄</li><li><b>핵심 정리</b> — 절·소절 순서대로 요점과 생활 속 예(<b>예</b>), 그림과 표</li>
+    <ol><li><b>이 ${U}의 질문</b> — ${U} 전체가 답하려는 물음 한 줄</li>${NUMS.some(n => (ch(n).aims || []).length) ? `<li><b>이 ${U}을 마치면</b> — 다 읽고 나서 설명하거나 판단할 수 있어야 할 것. 확인 문제가 이것을 묻는다</li>` : ''}<li><b>핵심 정리</b> — 절·소절 순서대로 요점과 생활 속 예(<b>예</b>), 그림과 표</li>
     ${NUMS.some(n => (ch(n).sections || []).some(s => s.think)) ? `<li><b>${esc(B.think)}</b> — 교재의 같은 이름 꼭지를 따져 보는 상자</li>` : ''}
     <li><b>한 줄 정리</b> — 장을 덮기 전에 기억할 것</li><li><b>핵심 용어</b> — 뜻과 원어</li><li><b>확인 문제</b> — 정답과 해설은 책 끝 「정답과 해설」에 있어요</li></ol>
     <p>${B.pages ? '절 제목 옆의 쪽수와 소절 이름 옆의 쪽수는 교재 쪽이에요. ' : ''}책 끝의 「찾아보기」에서 용어를 가나다순으로 찾을 수 있어요.</p>
@@ -101,7 +101,7 @@
     blocks.push({ full: true, kind: 'partp', ctx: { left: head, right: head }, html: `<div class="pt-band" id="c${n}"><div class="k">${n ? esc(B.unit_en || 'CHAPTER') : esc(B.zero_en)}</div><div class="n${n ? '' : ' w2'}">${n ? n : esc(B.zero)}</div><h1>${esc(c.title)}</h1></div>
       <ol class="pt-list">${c.sections.map((s, i) => `<li>${c.n ? `<span>${n}-${i + 1}</span>` : ''}${esc(s.h)}<small data-ref="s${n}-${i}">000쪽</small></li>`).join('')}</ol>
       ${range(c) ? `<p class="pt-src">${range(c)}</p>` : ''}` });
-    blocks.push({ brk: true, html: `<div class="opener"><p class="q">${rich(c.q)}</p><p class="intro">${rich(c.intro)}</p></div>` });
+    blocks.push({ brk: true, html: `<div class="opener"><p class="q" data-k="이 ${U}의 질문">${rich(c.q)}</p><p class="intro">${rich(c.intro)}</p>${c.aims && c.aims.length ? `<div class="aims"><b>이 ${U}을 마치면</b><ul>${c.aims.map(a => `<li>${rich(a)}</li>`).join('')}</ul></div>` : ''}</div>` });
     c.sections.forEach((s, i) => {
       const toc = c.toc[i], subPage = Object.fromEntries(toc.subs);
       blocks.push({ keep: true, ctx: { left: head, right: `<b>${c.n ? `${n}-${i + 1}` : c.label}</b> ${esc(s.h)}` },

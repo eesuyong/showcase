@@ -94,6 +94,7 @@
   }
   function renderRead(c) {
     let h = `<p class="intro">${rich(c.intro)}</p>`;
+    if (c.aims && c.aims.length) h += `<section class="card aims"><h2>이 ${U}을 마치면</h2><ul>${c.aims.map(a => `<li>${rich(a)}</li>`).join('')}</ul></section>`;
     c.sections.forEach((s, i) => {
       const toc = c.toc[i], subPage = Object.fromEntries(toc.subs);
       h += `<section class="card sec"><h2>${secNo(c, i)}${rich(s.h)}${B.pages && toc.page != null ? `<small class="spg">교재 ${toc.page}쪽</small>` : ''}</h2>`;
@@ -132,7 +133,8 @@
 
   // ---------- 퀴즈 ----------
   // 문제 종류: mc(4지선다) · ox · num(숫자 입력). 어느 문제든 fig(그림)가 붙을 수 있다.
-  // 들어올 때마다 문제 순서와 보기 순서를 섞는다. 틀린 문제는 오답 노트(K.wrong)에 남고, 두 번 연속 맞히면 빠진다.
+  // 들어올 때마다 문제 순서와 보기 순서를 섞는다. 틀린 문제는 오답 노트(K.wrong)에 남고, 맞힌 뒤 다른 날 한 번 더 맞히면 빠진다(곧바로 두 번 맞혀 빠지지 않게).
+  // 모의고사는 시험처럼 다 풀고 제출한 뒤에 정답과 해설을 보여 준다. 장 퀴즈·오답 노트는 답할 때마다 해설.
   const TYPE = { mc: '', ox: 'O/X', num: '계산' };
   const qid = (n, q) => { let h = 7; for (const ch of q.q) h = (h * 31 + ch.codePointAt(0)) | 0; return `${n}:${(h >>> 0).toString(36)}`; };
   const ALLQ = {};
@@ -140,7 +142,7 @@
   const fmt = v => v.toLocaleString('ko-KR', { maximumFractionDigits: 4 });
   function prep(n, q) {
     const t = q.t || 'mc';
-    const it = { n, id: qid(n, q), t, q: q.q, x: q.x, fig: q.fig };
+    const it = { n, id: qid(n, q), t, q: q.q, x: q.x, fig: q.fig, g: q.g == null ? [] : [].concat(q.g) };
     if (t === 'mc') it.o = shuffle(q.o.map((s, k) => ({ t: s, right: k === q.a })));
     else if (t === 'ox') it.o = [{ t: 'O', right: q.a === true }, { t: 'X', right: q.a === false }];
     else { it.a = q.a; it.tol = q.tol || 0; it.unit = q.unit || ''; }
@@ -150,9 +152,12 @@
   function wrongs() { const w = load(K.wrong, {}); for (const id in w) if (!ALLQ[id]) delete w[id]; return w; }
   function record(it, right) {
     if (!USE.has('wrong')) return;
-    const w = wrongs();
-    if (!right) w[it.id] = 0;
-    else if (it.id in w) { if (w[it.id] >= 1) delete w[it.id]; else w[it.id] = 1; }
+    const w = wrongs(), today = new Date().toLocaleDateString('sv');  // YYYY-MM-DD(기기 시간대)
+    if (!right) w[it.id] = { d: '' };                       // d: 마지막으로 맞힌 날
+    else if (it.id in w) {
+      const d = w[it.id] && w[it.id].d;
+      if (d && d !== today) delete w[it.id]; else w[it.id] = { d: today };
+    }
     save(K.wrong, w);
   }
 
@@ -182,9 +187,11 @@
       const msg = pct === 100 ? `모두 맞혔어요! 이 ${U}은 확실히 이해했어요.` : pct >= 70 ? '잘했어요. 틀린 문제만 한 번 더 읽어 보세요.' : '정리를 한 번 더 읽고 다시 풀어 보면 훨씬 쉬워져요.';
       head = `${msg}${prev != null ? ` (지금까지 최고 ${Math.max(prev, pct)}%)` : ''}`;
       if (!doneSet().has(Q.n)) acts += `<button class="btn main" data-done="${Q.n}">이 ${U} 완료</button>`;
+      const aims = CH[Q.n].aims || [], weak = [...new Set(Q.miss.flatMap(m => m.g))].filter(k => aims[k]).sort();
+      if (weak.length) head += `<span class="weak">다시 읽어 볼 목표: ${weak.map(k => rich(aims[k])).join(' · ')}</span>`;
     } else if (Q.mode === 'wrong') {
       const left = Object.keys(wrongs()).length;
-      head = left ? `오답 노트에 ${left}문제가 남았어요. 두 번 연속 맞히면 빠져요.` : '오답 노트를 모두 비웠어요!';
+      head = left ? `오답 노트에 ${left}문제가 남았어요. 맞힌 문제는 다른 날 한 번 더 맞히면 빠져요.` : '오답 노트를 모두 비웠어요!';
       if (!left) acts = USE.has('exam') ? '<a class="btn main" href="#exam">모의고사 보기</a>' : '';
     } else {
       if (!Q.saved) {
@@ -196,10 +203,13 @@
       head = `${scopeName(Q.scope)} · ${pct}점.${USE.has('wrong') ? ' 틀린 문제는 오답 노트에 모아 두었어요.' : ''}`;
       if (USE.has('wrong')) acts += '<a class="btn" href="#wrong">오답 노트</a>';
     }
-    const miss = Q.miss.map(m => `<li><div class="mq">${rich(m.q)}</div><div class="ma">정답: ${rich(m.a)}</div><div class="mx">${rich(m.x)}</div>
+    // 모의고사는 여기서 처음으로 문제마다 정답과 해설을 보여 준다(틀린 문제 먼저)
+    const exam = Q.mode === 'exam';
+    const list = exam ? [...Q.items].sort((a, b) => a.right - b.right).map(it => ({ n: it.n, q: it.q, a: ansText(it), x: it.x, ok: it.right })) : Q.miss;
+    const miss = list.map(m => `<li class="${m.ok ? 'ok' : 'no'}">${exam ? `<span class="mk">${m.ok ? '맞힘' : '틀림'}</span>` : ''}<div class="mq">${rich(m.q)}</div><div class="ma">정답: ${rich(m.a)}</div><div class="mx">${rich(m.x)}</div>
       ${Q.mode === 'ch' ? '' : `<a class="mlink" href="#ch/${m.n}">${lab(m.n)} ${esc(CH[m.n].title)} 정리 보기 ›</a>`}</li>`).join('');
     return `<section class="card"><div class="score"><div class="big">${Q.ok} / ${total}</div><p>${head}</p></div>
-      ${miss ? `<h2>틀린 문제</h2><ul class="miss">${miss}</ul>` : ''}<div class="qacts">${acts}</div></section>`;
+      ${miss ? `<h2>${exam ? '문제별 정답과 해설' : '틀린 문제'}</h2><ul class="miss">${miss}</ul>` : ''}<div class="qacts">${acts}</div></section>`;
   }
   function quizHTML() {
     const total = Q.items.length;
@@ -208,12 +218,16 @@
     const it = Q.items[Q.i];
     const tags = [Q.mode === 'ch' ? '' : lab(it.n), TYPE[it.t]].filter(Boolean).map(x => `<span class="qtag">${esc(x)}</span>`).join('');
     // 이미 답한 문제(다른 탭에 다녀와 다시 그릴 때)는 답한 상태 그대로 보여 주고 '다음 문제'로 넘어갈 수 있게 한다
-    const done = it.answered, dis = done ? ' disabled' : '';
+    const done = it.answered, dis = done ? ' disabled' : '', blind = Q.mode === 'exam';
     const body = it.t === 'num'
-      ? `<form class="numf${done ? (it.right ? ' ok' : ' no') : ''}" data-num><input class="numi" inputmode="decimal" autocomplete="off" aria-label="답(숫자)" placeholder="숫자로 답하기"${done ? ` value="${esc(it.val || '')}"` : ''}${dis}>${it.unit ? `<span class="unit">${esc(it.unit)}</span>` : ''}<button class="btn main" type="submit"${dis}>확인</button></form><p class="numhint">쉼표 없이 숫자만 써도 돼요. 음수는 -를 붙여요.</p>`
-      : `<div class="opts${it.t === 'ox' ? ' ox' : ''}">${it.o.map((o, k) => `<button class="opt${done ? (o.right ? ' ok' : k === it.pick ? ' no' : '') : ''}" data-k="${k}"${dis}>${it.t === 'ox' ? '' : `<i>${k + 1}</i>`}<span>${rich(o.t)}</span></button>`).join('')}</div>`;
+      ? `<form class="numf${done ? (blind ? ' sent' : it.right ? ' ok' : ' no') : ''}" data-num><input class="numi" inputmode="decimal" autocomplete="off" aria-label="답(숫자)" placeholder="숫자로 답하기"${done ? ` value="${esc(it.val || '')}"` : ''}${dis}>${it.unit ? `<span class="unit">${esc(it.unit)}</span>` : ''}<button class="btn main" type="submit"${dis}>확인</button></form><p class="numhint">쉼표 없이 숫자만 써도 돼요. 음수는 -를 붙여요.</p>`
+      : `<div class="opts${it.t === 'ox' ? ' ox' : ''}">${it.o.map((o, k) => `<button class="opt${done ? (blind ? (k === it.pick ? ' pick' : '') : o.right ? ' ok' : k === it.pick ? ' no' : '') : ''}" data-k="${k}"${dis}>${it.t === 'ox' ? '' : `<i>${k + 1}</i>`}<span>${rich(o.t)}</span></button>`).join('')}</div>`;
     return `<div class="qbar"><div class="track"><div style="width:${(Q.i / total * 100).toFixed(1)}%"></div></div><small>${Q.i + 1} / ${total}</small></div>
-      <section class="card">${tags ? `<p class="qtags">${tags}</p>` : ''}<p class="qq">${rich(it.q)}</p>${it.fig ? figHTML(it.fig) : ''}${body}<div class="fbwrap">${done ? fbHTML(it) : ''}</div></section>`;
+      <section class="card">${tags ? `<p class="qtags">${tags}</p>` : ''}<p class="qq">${rich(it.q)}</p>${it.fig ? figHTML(it.fig) : ''}${body}<div class="fbwrap">${done ? (blind ? nextHTML() : fbHTML(it)) : ''}</div></section>`;
+  }
+  function nextHTML() {
+    const last = Q.i === Q.items.length - 1;
+    return `<div class="qnext"><small>정답과 해설은 다 풀고 제출한 뒤에 보여요</small><button class="btn main" data-next>${last ? '제출하고 채점' : '다음 문제'}</button></div>`;
   }
   function fbHTML(it) {
     const right = it.right, last = Q.i === Q.items.length - 1;
@@ -226,15 +240,16 @@
     if (it.answered) return;
     it.answered = true;
     it.right = right; it.pick = k; it.val = val;
-    if (right) Q.ok++; else Q.miss.push({ n: it.n, q: it.q, a: ansText(it), x: it.x });
+    if (right) Q.ok++; else Q.miss.push({ n: it.n, q: it.q, a: ansText(it), x: it.x, g: it.g });
     record(it, right);
+    const blind = Q.mode === 'exam';  // 모의고사: 고른 것만 표시하고 정답·해설은 제출 뒤에
     if (it.t === 'num') {
       app.querySelectorAll('.numf input, .numf button').forEach(b => { b.disabled = true; });
-      app.querySelector('.numf').classList.add(right ? 'ok' : 'no');
+      app.querySelector('.numf').classList.add(blind ? 'sent' : right ? 'ok' : 'no');
     } else {
-      app.querySelectorAll('.opt').forEach((b, j) => { b.disabled = true; if (it.o[j].right) b.classList.add('ok'); else if (j === k) b.classList.add('no'); });
+      app.querySelectorAll('.opt').forEach((b, j) => { b.disabled = true; if (blind) { if (j === k) b.classList.add('pick'); } else if (it.o[j].right) b.classList.add('ok'); else if (j === k) b.classList.add('no'); });
     }
-    app.querySelector('.fbwrap').innerHTML = fbHTML(it);
+    app.querySelector('.fbwrap').innerHTML = blind ? nextHTML() : fbHTML(it);
     app.querySelector('[data-next]').focus();
   }
   function answerNum(form) {
@@ -264,7 +279,7 @@
     for (const id in w) by[ALLQ[id].n] = (by[ALLQ[id].n] || 0) + 1;
     const n = Object.keys(w).length;
     app.innerHTML = `<section class="card"><h1>오답 노트</h1>
-      <p class="muted">${U} 퀴즈와 모의고사에서 틀린 문제가 여기에 모여요. 다시 풀어 <b>두 번 연속</b> 맞히면 빠져요.</p>
+      <p class="muted">${U} 퀴즈와 모의고사에서 틀린 문제가 여기에 모여요. 다시 풀어 맞히고, <b>다른 날 한 번 더</b> 맞히면 빠져요.</p>
       ${n ? `<p class="bigline"><b>${n}</b>문제</p><a class="btn main wide" href="#wrong/go">모아서 풀기 (${Math.min(n, 20)}문제)</a>` : '<p class="empty">아직 틀린 문제가 없어요.</p>'}</section>
       ${n ? `<section class="card"><h2>${U}별</h2><ol class="chs">${NUMS.filter(c => by[c]).map(c => `<li><a class="chrow" href="#ch/${c}/quiz"><span class="cn">${c}</span><span class="ct">${esc(CH[c].title)}<small>틀린 문제 ${by[c]}개 · 이 ${U} 퀴즈 풀기</small></span></a></li>`).join('')}</ol></section>` : ''}`;
   }
