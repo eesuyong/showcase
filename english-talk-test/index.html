@@ -78,7 +78,7 @@
   if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', function () { later(true); });
 })();
 </script><!--/fit--><meta name="robots" content="noindex,nofollow">
-<title>영어 회화 노트 · 1주차 (테스트)</title><style>:root{--c:#1f5f6b;--c2:#2f7f8c;--tint:#e7f2f3;--acc:#2f5b9a;--acc-bg:#e9eff8;--ink:#1d232b;--muted:#5f6b78;--line:#d7dee6;--bg:#f5f7f9;--paper:#fff;--ok:#2c7a4b;--ng:#b9442f;
+<title>영어 회화 노트 · 챕터 1 (테스트)</title><style>:root{--c:#1f5f6b;--c2:#2f7f8c;--tint:#e7f2f3;--acc:#2f5b9a;--acc-bg:#e9eff8;--ink:#1d232b;--muted:#5f6b78;--line:#d7dee6;--bg:#f5f7f9;--paper:#fff;--ok:#2c7a4b;--ng:#b9442f;
   --s1:#257de0;--s2:#f47230;--s3:#00a888;--s0:#8a949e}
 @media (prefers-color-scheme:dark){:root{--c:#8fd0da;--c2:#6fb6c2;--tint:#1c2b2e;--acc:#93b6ea;--acc-bg:#1e2938;--ink:#e7ecf1;--muted:#a2adb9;--line:#36414d;--bg:#12171d;--paper:#1a2129;--ok:#6fcf93;--ng:#f08a6c;
   --s1:#338ced;--s2:#e76624;--s3:#00a888;--s0:#7d8893}}
@@ -429,10 +429,19 @@ ol.reveal{counter-reset:r}
 .top nav{flex:none}
 .top nav a{white-space:nowrap}
 @media (max-width:520px){.top{padding:10px 12px;gap:8px}.top nav{gap:2px}.top nav a{padding:5px 6px;font-size:13px}}
+/* 지금 목소리 표시와 소리 화면의 목소리 목록 */
+.vnow{margin:0 0 12px;font-size:13px;color:var(--muted)}
+.vnow b{color:var(--c)}
+.vpage h2 small{margin-left:6px;font-size:12px;font-weight:600;color:var(--muted)}
+.vlist{list-style:none;margin:0;padding:0}
+.vlist li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.vlist li span{flex:1;min-width:0;font-weight:600}
+.vlist li small{color:var(--muted)}
+.vlist .btn{padding:4px 12px}
 </style><!--pwa--><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="theme-color" content="#1f5f6b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="영어 회화"><!--/pwa--></head><body>
-<header class="top" id="top"><a class="brand" href="#">영어 회화 노트 · 1주차 (테스트)</a><nav><a href="#">목차</a><a href="#phrases">표현집</a><a href="#wrong">오답</a><a href="#exam">모의고사</a><a href="#voice">소리</a></nav></header>
+<header class="top" id="top"><a class="brand" href="#">영어 회화 노트 · 챕터 1 (테스트)</a><nav><a href="#">목차</a><a href="#phrases">단어</a><a href="#voice">소리</a></nav></header>
 <main id="app"><p class="loading">불러오는 중…</p></main>
-<script type="application/json" id="data">{"chapters":{"1":{"n":1,"label":"1강","title":"I use it almost every day.","ko":"거의 매일 써요.","day":"1st week · 월","review":false,"page":8,"end":13,"keyLine":1,"marks":[[1,"almost every day",1],[2,"What do you use it for?",2],[3,"use it to check",3],[5,"everyday",4],[7,"give it another try",5]],"scene":"회의 시작 전, 팀 동료 **Sam**과 **Minji**. Minji의 노트북에 요즘 많이 쓰는 AI 앱이 열려 있어요.","aims":["almost every day·most days·once in a while 같은 빈도 표현을 실제 횟수에 맞게 골라 말한다","every day와 everyday, almost every day와 almost days처럼 헷갈리는 형태를 구별한다","use it for·use it to로 용도를 말하고, What do you use it for?로 묻는다","짧게 답한 뒤 한마디 덧붙이거나 권해서 대화를 이어 간다"],"cast":{"Sam":"m","Minji":"f"},"dialog":[{"who":"Sam","en":"Is that the AI app everyone's talking about?","ko":"그게 다들 얘기하는 그 AI 앱이야?"},{"who":"Minji","en":"Yeah. I use it almost every day now.","ko":"응. 요즘 거의 매일 써."},{"who":"Sam","en":"Really? What do you use it for?","ko":"그래? 뭐에 쓰는데?"},{"who":"Minji","en":"Meeting notes, mainly. And I use it to check my emails before I send them.","ko":"주로 회의록. 그리고 메일 보내기 전에 확인하는 데도 써."},{"who":"Sam","en":"Huh. I've only tried it once or twice.","ko":"흠. 난 한두 번밖에 안 써 봤는데."},{"who":"Minji","en":"Honestly, it's great for everyday stuff like that.","ko":"솔직히 그런 일상적인 일에는 정말 좋아."},{"who":"Sam","en":"Do you think it'd work for my weekly reports?","ko":"내 주간 보고서에도 쓸 만할까?"},{"who":"Minji","en":"Definitely. You should give it another try.","ko":"당연하지. 다시 한번 써 봐."}],"expressions":[{"en":"almost every day","mark":"almost every day","def":"on most days of the week, but not quite all of them","ko":"거의 매일","b":"일주일에 대여섯 번쯤이에요. almost는 혼자 명사를 꾸미지 못하고 every·all·always 앞에 붙어요. 더 드물면 most days → a few times a week → once in a while → hardly ever로 내려가요.","dlg":[["How often do you work from home?","재택은 얼마나 자주 해?"],["Almost every day. I only go in on Fridays.","거의 매일. 금요일에만 출근해."]],"ex":[["I check my messages almost every day, even on vacation.","휴가 중에도 거의 매일 메시지를 확인해요."]]},{"en":"What do you use it for?","mark":"What do you use it for?","def":"a question about the purpose of something","ko":"그거 뭐에 써?","b":"용도를 물을 때는 for가 문장 끝에 남아요. ‘어디에 써?’를 그대로 옮긴 Where do you use it?은 장소를 묻는 말이 돼요.","dlg":[["I just bought a label maker.","라벨 프린터 하나 샀어."],["Nice. What do you use it for?","좋네. 뭐에 쓰는데?"]],"ex":[["What do you use this shared folder for?","이 공유 폴더는 뭐에 써요?"]]},{"en":"use it to ~","mark":"use it to check","def":"use something in order to do a particular thing","ko":"그걸로 ~하다, ~하는 데 쓰다","b":"to 뒤에는 동사원형, for 뒤에는 명사나 ~ing가 와요: {{I use it for meeting notes.}} / {{I use it to check my emails.}} 둘 다 맞아요.","dlg":[["Do you still use that translation app?","그 번역 앱 아직 써?"],["Yeah, I use it to read client emails.","응, 고객 메일 읽는 데 써."]],"ex":[["We use this sheet to track our team budget.","이 시트로 팀 예산을 관리해요."]]},{"en":"everyday","mark":"everyday","def":"ordinary; part of normal daily life","ko":"일상적인, 평소의","b":"붙여 쓴 **everyday**는 명사 앞에만 오는 형용사예요(everyday stuff, everyday English). 띄어 쓴 **every day**는 ‘매일’이라는 부사구라 동사를 꾸며요. 말로는 똑같이 들려서 메신저에서 자주 틀려요.","dlg":[["Is this phone good for gaming?","이 폰 게임용으로 괜찮아?"],["Not really. It's fine for everyday use, though.","별로. 그래도 평소 쓰기엔 괜찮아."]],"ex":[["These are just everyday problems. Don't worry.","그냥 흔히 있는 문제예요. 걱정 마세요."]]},{"en":"give it another try","mark":"give it another try","def":"try something again after an earlier attempt","ko":"다시 한번 해 보다","b":"처음 해 보라고 권할 때는 give it a try, 이미 해 본 사람에게는 another try예요. 2강의 give it another shot도 같은 뜻이에요.","dlg":[["That noodle place was closed last time.","그 국숫집 지난번엔 문 닫았더라."],["Let's give it another try this weekend.","이번 주말에 다시 가 보자."]],"ex":[["The first version didn't work, so I gave it another try.","첫 버전이 안 돼서 다시 해 봤어요."]]}],"pattern":[{"en":"How often do you ~?","ko":"얼마나 자주 ~해?","b":"빈도를 묻는 기본 틀이에요. 대답은 빈도 표현 하나로 짧게 해도 돼요: {{Almost every day.}} / {{Once in a while.}}","ex":[["재택근무는 얼마나 자주 해?","How often do you work from home?"],["그 앱은 얼마나 자주 써?","How often do you use that app?"],["운동은 얼마나 자주 해?","How often do you work out?"]]}],"mistakes":[{"wrong":"I use it almost days.","right":"I use it almost every day.","why":"almost는 혼자 명사를 꾸미지 못해요. **almost every day**나 **most days**라고 해요. 사람도 almost people이 아니라 most people, almost everyone이에요."},{"wrong":"It's great for every day stuff.","right":"It's great for everyday stuff.","why":"명사(stuff) 앞에서 ‘일상적인’이라는 뜻이면 붙여 쓴 형용사 **everyday**예요."},{"wrong":"I use usually it at work.","right":"I usually use it at work.","why":"usually·often 같은 한 단어 빈도 부사는 일반동사 앞에 와요. every day 같은 덩어리 표현은 문장 끝에 둬요."},{"wrong":"Where do you use it?","right":"What do you use it for?","why":"문법은 맞지만 장소를 묻는 말이에요. 용도가 궁금하면 What ~ for?로 물어요."}],"practice":[{"ko":"주로 이메일 쓰는 데 써요.","hint":"use it to","en":"I mostly use it to write emails."},{"ko":"그 앱은 거의 매일 확인해요.","hint":"almost every day","en":"I check that app almost every day."},{"ko":"한번 써 봐. 평소 하는 일에 정말 좋아.","hint":"give it a try · everyday","en":"Give it a try. It's great for everyday tasks."}],"quiz":[{"q":"동료가 AI 번역 앱을 얼마나 자주 쓰는지 물어요. 실제로는 일주일에 대여섯 번 써요. 가장 정확한 답은?","o":["I use it once in a while.","I use it almost every day.","I hardly ever use it.","I use it a few times a month."],"a":1,"g":0,"x":"일주일에 대여섯 번이면 almost every day예요. once in a while은 ‘가끔’, hardly ever는 ‘거의 안 씀’, a few times a month는 한 달에 몇 번이라 실제보다 훨씬 적어요."},{"q":"‘웬만한 날은, 절반 넘는 날’을 뜻하는 가장 자연스러운 표현은?","o":["most days","almost days","every other days","most of day"],"a":0,"g":0,"x":"most days가 맞아요. almost는 혼자 명사를 꾸미지 못해 almost days는 틀리고, every other day(이틀에 한 번)는 day가 단수여야 해요. most of day도 틀린 말이에요."},{"q":"빈칸에 알맞은 것은? This app is great for ___ tasks like writing short replies.","o":["every day","everyday","every days","almost every"],"a":1,"g":1,"x":"명사 tasks 앞에서 ‘일상적인’이라는 뜻이니 형용사 everyday예요. 띄어 쓴 every day는 ‘매일’이라는 부사구라 명사를 꾸미지 못해요."},{"t":"ox","q":"{{I use it almost every day.}}에서 every day를 everyday로 붙여 써도 맞는 문장이다.","a":false,"g":1,"x":"X. 동사 use를 꾸미는 ‘매일’은 띄어 쓴 every day예요. 붙여 쓴 everyday는 명사 앞에만 오는 형용사예요."},{"q":"‘거의 모든 사람이 그 앱을 써요.’를 가장 바르게 옮긴 것은?","o":["Almost people use that app.","Most of people use that app.","Almost everyone uses that app.","Almost all people uses that app."],"a":2,"g":1,"x":"almost everyone이 맞고, everyone은 단수라 uses예요. almost people은 almost가 혼자 명사를 꾸며 틀리고, most of 뒤에는 the·my 같은 한정어가 필요해요. 마지막 보기는 people이 복수인데 uses를 써서 틀려요."},{"q":"빈칸에 알맞은 것은? I mostly use it ___ my weekly reports.","o":["to","for write","to writing","for writing"],"a":3,"g":2,"x":"for 뒤에는 명사나 ~ing가 오니 for writing이에요. for write는 동사원형을 바로 붙여 틀리고, to를 쓰려면 to write처럼 동사원형이 필요해요."},{"q":"상대가 무슨 용도로 그 앱을 쓰는지 알고 싶어요. 가장 알맞은 질문은?","o":["Where do you use it?","What do you use it?","What do you use it for?","For what you use it?"],"a":2,"g":2,"x":"용도는 What do you use it for?로 물어요. Where는 장소를 묻고, What do you use it?은 for가 빠져 말이 안 돼요. For what you use it?은 조동사 do가 빠졌어요."},{"t":"ox","q":"{{I use it to check my grammar.}}와 {{I use it for checking my grammar.}}는 둘 다 맞는 문장이다.","a":true,"g":2,"x":"O. use it to + 동사원형, use it for + ~ing 모두 용도를 말하는 맞는 꼴이에요."},{"q":"동료가 Do you use it a lot?이라고 물어요. 대화를 가장 잘 이어 가는 답은?","o":["Yes, I do.","Yes, I use.","I am using it every day always.","Pretty much every day. It's great for long emails."],"a":3,"g":3,"x":"빈도를 말하고 한 가지를 덧붙이면 대화가 이어져요. **pretty much**는 ‘거의’라는 편한 말이에요. Yes, I do.는 맞지만 대화가 끊기고, Yes, I use.는 목적어 it이 빠졌어요. 세 번째 보기는 every day와 always가 겹쳐 어색해요."},{"q":"대화에서 Sam이 I've only tried it once or twice.라고 했어요. Minji처럼 이어 말하기 가장 자연스러운 것은?","o":["You should give it another try.","You should give it a try again yesterday.","Why you didn't use it?","I use it to almost every day."],"a":0,"g":[2,3],"x":"한두 번 써 본 사람에게는 another try로 다시 권해요. yesterday는 should와 시제가 맞지 않고, Why you didn't는 어순이 틀렸어요(Why didn't you). use it to almost every day는 to가 쓸데없이 들어갔어요."},{"t":"ox","q":"I use usually it at work.라는 문장은 자연스럽다.","a":false,"g":0,"x":"X. usually 같은 한 단어 빈도 부사는 일반동사 앞에 와요: I usually use it at work."}]},"2":{"n":2,"label":"2강","title":"What kind of prompt did you give it?","ko":"어떤 프롬프트를 줬어요?","day":"1st week · 화","review":false,"page":14,"end":19,"keyLine":2,"marks":[[0,"a little off",1],[2,"What kind of",2],[4,"tell it",3],[6,"try giving",4],[7,"give it another shot",5]],"scene":"점심시간, 옆자리 동료 **Alex**와 **Jiwoo**. Jiwoo가 AI로 만든 회의 요약을 보여 주는데 뭔가 이상해요.","aims":["what kind of·which·what을 구별해 상황에 맞는 질문을 만든다","tell it to·ask it to·give it ~로 AI에게 시킨 일을 말한다","결과가 기대와 다를 때 원인을 묻고, Try ~ing·Maybe you could ~로 부드럽게 조언한다"],"cast":{"Alex":"m","Jiwoo":"f"},"dialog":[{"who":"Alex","en":"Hmm, that summary looks a little off.","ko":"음, 그 요약 좀 이상해 보이는데."},{"who":"Jiwoo","en":"I know. It skipped the most important part.","ko":"그러게. 제일 중요한 부분을 빼먹었어."},{"who":"Alex","en":"What kind of prompt did you give it?","ko":"어떤 프롬프트를 썼는데?"},{"who":"Jiwoo","en":"Just \"Summarize this.\" That's it.","ko":"그냥 ‘이거 요약해 줘.’ 그게 다야."},{"who":"Alex","en":"Did you tell it who the summary is for?","ko":"요약을 누가 볼 건지는 알려 줬어?"},{"who":"Jiwoo","en":"No, I didn't. Should I have?","ko":"아니, 안 했어. 했어야 했나?"},{"who":"Alex","en":"Yeah. And try giving it an example, too.","ko":"응. 그리고 예시도 하나 줘 봐."},{"who":"Jiwoo","en":"Good idea. Let me give it another shot.","ko":"좋은 생각이야. 다시 해 볼게."}],"expressions":[{"en":"a little off","mark":"a little off","def":"not quite right; slightly wrong","ko":"좀 이상한, 어딘가 어긋난","b":"a bit off라고도 해요. wrong보다 부드럽게 ‘뭔가 맞지 않는다’고 할 때 써요. 결과에 이렇게 먼저 반응하고 질문하면 따지는 느낌이 줄어요.","dlg":[["How's the new logo?","새 로고 어때?"],["The color looks a little off to me.","색이 좀 어색해 보여."]],"ex":[["The tone of this email feels a little off.","이 메일 말투가 좀 어색해요."]]},{"en":"What kind of ~?","mark":"What kind of","def":"a question about the type or nature of something","ko":"어떤 (종류의) ~?","b":"종류·성격을 물어요. 정해진 것 중에서 고를 때는 **Which ~?**, 실제로 쓴 내용을 물을 때는 **What ~?**예요. kind of 뒤 명사는 보통 관사 없이 써요.","dlg":[["I finally got a new laptop.","드디어 노트북 새로 샀어."],["Oh, what kind of laptop did you get?","오, 어떤 노트북 샀어?"]],"ex":[["What kind of music do you listen to at work?","일할 때 어떤 음악 들어요?"]]},{"en":"tell it ~","mark":"tell it","def":"give an AI tool (or a person) an instruction or information","ko":"(AI에게) ~라고 알려 주다, 시키다","b":"AI도 it으로 받아요. tell it to + 동사원형은 지시, ask it to + 동사원형은 부탁에 가까워요. 프롬프트를 줬다는 말은 {{I gave it a prompt.}}예요.","dlg":[["The answer is way too long.","답이 너무 길어."],["Tell it to keep it under 100 words.","100단어 안으로 하라고 해 봐."]],"ex":[["I asked it to translate the email into Korean.","그 메일을 한국어로 번역해 달라고 했어요."]]},{"en":"try ~ing","mark":"try giving","def":"do something as a test to see if it works","ko":"(시험 삼아) ~해 보다","b":"try + ~ing는 ‘해 보다’, try to + 동사원형은 ‘애써 ~하려고 하다’예요. 동료에게 조언할 때 You must ~보다 훨씬 부드러워요.","dlg":[["My code still won't run.","코드가 아직 안 돌아가."],["Try restarting the server.","서버를 재시작해 봐."]],"ex":[["Try adding a few examples to the prompt.","프롬프트에 예시를 몇 개 넣어 봐요."]]},{"en":"give it another shot","mark":"give it another shot","def":"try something again","ko":"다시 한번 해 보다","b":"shot은 ‘한 번의 시도’예요. 1강의 give it another try와 같은 뜻이고 조금 더 가볍게 들려요. 내가 하겠다는 말은 Let me ~로 시작해요.","dlg":[["I failed the driving test again.","운전면허 시험 또 떨어졌어."],["Don't give up. Give it another shot next month.","포기하지 마. 다음 달에 다시 해 봐."]],"ex":[["Let me give it another shot with a clearer prompt.","더 분명한 프롬프트로 다시 해 볼게요."]]}],"pattern":[{"en":"Maybe you could ~.","ko":"~해 보면 어때?","b":"부드러운 제안이에요. 더 조심스럽게는 {{It might help to add some context.}}처럼 It might help to ~를 써요.","ex":[["좀 더 구체적으로 써 보면 어때?","Maybe you could be more specific."],["예시를 하나 넣어 보면 어때?","Maybe you could add an example."],["팀장님께 먼저 물어보면 어때?","Maybe you could ask your manager first."]]}],"mistakes":[{"wrong":"I asked it summarize the report.","right":"I asked it to summarize the report.","why":"ask·tell + it 뒤에는 **to + 동사원형**이 와요."},{"wrong":"Try to giving it an example.","right":"Try giving it an example.","why":"시험 삼아 해 보라는 뜻이면 try + ~ing예요. try to 뒤에는 동사원형이 오고 뜻도 ‘애써 ~하려고 하다’로 바뀌어요."},{"wrong":"You must be more specific.","right":"Maybe you could be more specific.","why":"문법은 맞지만 동료에게는 명령처럼 들려요. 조언은 Maybe you could ~나 Try ~ing로 부드럽게 해요."},{"wrong":"I gave the same prompt both apps.","right":"I gave the same prompt to both apps.","why":"주는 것(the same prompt)을 먼저 말하면 받는 쪽 앞에 **to**가 필요해요. 받는 쪽을 먼저 말하면 to 없이: I gave both apps the same prompt."}],"practice":[{"ko":"어떤 질문을 했는데?","hint":"What kind of","en":"What kind of question did you ask it?"},{"ko":"세 줄로 요약하라고 해 봐.","hint":"tell it to","en":"Tell it to summarize it in three lines."},{"ko":"아니, 안 줬어. 줬어야 했나?","hint":"Should I have?","en":"No, I didn't. Should I have?"}],"quiz":[{"q":"동료가 쓴 프롬프트가 짧았는지, 예시가 있었는지 같은 ‘성격’을 알고 싶어요. 가장 알맞은 질문은?","o":["Which prompt did you give it?","What kind of prompt did you give it?","How prompt did you give it?","What kind of prompts you gave it?"],"a":1,"g":0,"x":"성격·종류를 물을 때는 What kind of예요. Which는 정해진 후보 중에서 고를 때 쓰고, How prompt는 말이 안 돼요. 마지막 보기는 의문문인데 did가 빠졌어요."},{"q":"동료가 프롬프트 두 개를 나란히 보여 줬어요. 둘 중 어느 쪽 결과가 나았는지 묻는 말로 가장 알맞은 것은?","o":["Which one worked better, the first or the second?","What kind of prompt was better?","What was better prompt?","How did the prompt better?"],"a":0,"g":0,"x":"후보가 정해져 있으면 which예요. What kind of는 종류를 묻는 열린 질문이라 두 개 중 고르는 상황에 맞지 않아요. 세 번째는 관사가 빠졌고, 네 번째는 동사가 없어요."},{"t":"ox","q":"{{What prompt did you give it?}}는 실제로 쓴 프롬프트 내용을 알려 달라는 질문에 가깝다.","a":true,"g":0,"x":"O. what은 내용 자체를 물어서, 대답이 I said, “…”처럼 쓴 문장을 그대로 옮기는 식이 돼요."},{"q":"빈칸에 알맞은 것은? I asked it ___ the report in three bullet points.","o":["summarize","summarizing","to summarize","for summarize"],"a":2,"g":1,"x":"ask + 대상 + to + 동사원형이라 to summarize예요. to를 빼거나(summarize) ~ing를 쓰면 틀리고, for summarize는 전치사 뒤에 동사원형이 와서 틀려요."},{"q":"‘두 앱에 똑같은 프롬프트를 줬어.’를 가장 바르게 옮긴 것은?","o":["I gave the same prompt both apps.","I gave both apps to the same prompt.","I gave the same prompt for both apps.","I gave the same prompt to both apps."],"a":3,"g":1,"x":"주는 것(the same prompt)을 먼저 말하면 받는 쪽 앞에 to가 필요해요. to가 없으면 틀리고, 두 번째는 주는 것과 받는 쪽이 뒤바뀌었어요. give는 for가 아니라 to를 써요."},{"t":"ox","q":"대화에서 Alex가 한 Did you tell it who the summary is for?는 ‘요약을 누가 볼지 AI에게 알려 줬느냐’는 뜻이다.","a":true,"g":1,"x":"O. tell it + 정보는 AI에게 그 정보를 알려 준다는 뜻이에요. 읽을 사람을 알려 주면 요약의 수준과 말투가 맞춰져요."},{"q":"동료의 AI 결과가 너무 뻔해요. 기분 상하지 않게 조언하는 말로 가장 알맞은 것은?","o":["You must be more specific.","Try giving it a few examples.","Why are you so bad at prompts?","Try to giving it a few examples."],"a":1,"g":2,"x":"Try + ~ing가 ‘시험 삼아 해 봐’라는 부드러운 조언이에요. You must는 명령처럼 들리고, 세 번째는 상대를 탓하는 말이에요. try to 뒤에는 동사원형이 와야 해서 마지막 보기는 틀려요."},{"q":"다음 중 try가 ‘시험 삼아 해 보다’라는 뜻으로 쓰인 문장은?","o":["I tried to fix it, but I couldn't.","She's trying to finish by five.","I'll try to call you later.","Try adding more context."],"a":3,"g":2,"x":"try + ~ing(Try adding)가 시험 삼아 해 보는 뜻이에요. 나머지 세 문장은 try to + 동사원형이라 ‘애써 ~하려고 하다’예요."},{"t":"ox","q":"{{Maybe you could be more specific.}}는 Be more specific.보다 부드럽게 들리는 조언이다.","a":true,"g":2,"x":"O. Maybe you could ~는 제안하는 말이라, 명령문 Be more specific.보다 부드러워요."},{"t":"ox","q":"‘요약해 달라고 했어’를 I asked it summarize it.이라고 해도 맞다.","a":false,"g":1,"x":"X. ask it 뒤에는 to + 동사원형이 와야 해요: I asked it to summarize it."},{"q":"Did you give it any examples?라는 질문에 ‘아니, 안 줬어. 줬어야 했나?’라고 답하려면?","o":["No, I didn't. Should I have?","No, I don't. Should I?","No, I didn't give. Do I should?","No, I haven't. Should I had?"],"a":0,"g":[1,2],"x":"과거 질문에는 No, I didn't.로 답하고, 지난 일을 되물을 때는 Should I have?예요. I don't는 현재라 시제가 맞지 않고, Do I should와 Should I had는 틀린 꼴이에요."},{"q":"친구가 노트북을 새로 샀다고 해요. 사양이나 종류가 궁금할 때 가장 자연스러운 질문은?","o":["Which of laptop did you get?","How laptop did you buy?","What kind of laptop did you get?","What kind laptop you bought?"],"a":2,"g":0,"x":"종류·사양을 물으니 What kind of예요. Which of 뒤에는 the·these 같은 한정어가 필요하고, How laptop은 말이 안 돼요. 마지막 보기는 of와 did가 빠졌어요."}]},"3":{"n":3,"label":"3강","title":"I get things done much faster now.","ko":"요즘은 일을 훨씬 빨리 끝내요.","day":"1st week · 수","review":false,"page":20,"end":25},"4":{"n":4,"label":"4강","title":"Just make sure the information is correct.","ko":"정보가 맞는지만 꼭 확인하세요.","day":"1st week · 목","review":false,"page":26,"end":31},"5":{"n":5,"label":"5강","title":"Weekly Review","ko":"","day":"1st week · 금","review":true,"page":32,"end":37}},"book":{"title":"영어 회화 노트 · 1주차 (테스트)","en":"EASY ENGLISH TALK NOTES","slug":"english-talk-test","source":"EBS 「Easy English」 2026년 12월호","unit":"강","unit_en":"DAY","pages":true,"speak":"en-US","use":["exam","ox","wrong"]}}</script>
+<script type="application/json" id="data">{"chapters":{"1":{"n":1,"label":"1강","title":"I use it almost every day.","ko":"거의 매일 써요.","day":"","review":false,"page":null,"end":null,"keyLine":1,"marks":[[1,"almost every day",1],[2,"What do you use it for?",2],[3,"use it to check",3],[5,"everyday",4],[7,"give it another try",5]],"scene":"회의 시작 전, 팀 동료 **Sam**과 **Minji**. Minji의 노트북에 요즘 많이 쓰는 AI 앱이 열려 있어요.","aims":["almost every day·most days·once in a while 같은 빈도 표현을 실제 횟수에 맞게 골라 말한다","every day와 everyday, almost every day와 almost days처럼 헷갈리는 형태를 구별한다","use it for·use it to로 용도를 말하고, What do you use it for?로 묻는다","짧게 답한 뒤 한마디 덧붙이거나 권해서 대화를 이어 간다"],"dialog":[{"who":"Sam","en":"Is that the AI app everyone's talking about?","ko":"그게 다들 얘기하는 그 AI 앱이야?"},{"who":"Minji","en":"Yeah. I use it almost every day now.","ko":"응. 요즘 거의 매일 써."},{"who":"Sam","en":"Really? What do you use it for?","ko":"그래? 뭐에 쓰는데?"},{"who":"Minji","en":"Meeting notes, mainly. And I use it to check my emails before I send them.","ko":"주로 회의록. 그리고 메일 보내기 전에 확인하는 데도 써."},{"who":"Sam","en":"Huh. I've only tried it once or twice.","ko":"흠. 난 한두 번밖에 안 써 봤는데."},{"who":"Minji","en":"Honestly, it's great for everyday stuff like that.","ko":"솔직히 그런 일상적인 일에는 정말 좋아."},{"who":"Sam","en":"Do you think it'd work for my weekly reports?","ko":"내 주간 보고서에도 쓸 만할까?"},{"who":"Minji","en":"Definitely. You should give it another try.","ko":"당연하지. 다시 한번 써 봐."}],"expressions":[{"en":"almost every day","mark":"almost every day","def":"on most days of the week, but not quite all of them","ko":"거의 매일","b":"일주일에 대여섯 번쯤이에요. almost는 혼자 명사를 꾸미지 못하고 every·all·always 앞에 붙어요. 더 드물면 most days → a few times a week → once in a while → hardly ever로 내려가요.","dlg":[["How often do you work from home?","재택은 얼마나 자주 해?"],["Almost every day. I only go in on Fridays.","거의 매일. 금요일에만 출근해."]],"ex":[["I check my messages almost every day, even on vacation.","휴가 중에도 거의 매일 메시지를 확인해요."]]},{"en":"What do you use it for?","mark":"What do you use it for?","def":"a question about the purpose of something","ko":"그거 뭐에 써?","b":"용도를 물을 때는 for가 문장 끝에 남아요. ‘어디에 써?’를 그대로 옮긴 Where do you use it?은 장소를 묻는 말이 돼요.","dlg":[["I just bought a label maker.","라벨 프린터 하나 샀어."],["Nice. What do you use it for?","좋네. 뭐에 쓰는데?"]],"ex":[["What do you use this shared folder for?","이 공유 폴더는 뭐에 써요?"]]},{"en":"use it to ~","mark":"use it to check","def":"use something in order to do a particular thing","ko":"그걸로 ~하다, ~하는 데 쓰다","b":"to 뒤에는 동사원형, for 뒤에는 명사나 ~ing가 와요: {{I use it for meeting notes.}} / {{I use it to check my emails.}} 둘 다 맞아요.","dlg":[["Do you still use that translation app?","그 번역 앱 아직 써?"],["Yeah, I use it to read client emails.","응, 고객 메일 읽는 데 써."]],"ex":[["We use this sheet to track our team budget.","이 시트로 팀 예산을 관리해요."]]},{"en":"everyday","mark":"everyday","def":"ordinary; part of normal daily life","ko":"일상적인, 평소의","b":"붙여 쓴 **everyday**는 명사 앞에만 오는 형용사예요(everyday stuff, everyday English). 띄어 쓴 **every day**는 ‘매일’이라는 부사구라 동사를 꾸며요. 말로는 똑같이 들려서 메신저에서 자주 틀려요.","dlg":[["Is this phone good for gaming?","이 폰 게임용으로 괜찮아?"],["Not really. It's fine for everyday use, though.","별로. 그래도 평소 쓰기엔 괜찮아."]],"ex":[["These are just everyday problems. Don't worry.","그냥 흔히 있는 문제예요. 걱정 마세요."]]},{"en":"give it another try","mark":"give it another try","def":"try something again after an earlier attempt","ko":"다시 한번 해 보다","b":"처음 해 보라고 권할 때는 give it a try, 이미 해 본 사람에게는 another try예요. 2강의 give it another shot도 같은 뜻이에요.","dlg":[["That noodle place was closed last time.","그 국숫집 지난번엔 문 닫았더라."],["Let's give it another try this weekend.","이번 주말에 다시 가 보자."]],"ex":[["The first version didn't work, so I gave it another try.","첫 버전이 안 돼서 다시 해 봤어요."]]}],"pattern":[{"en":"How often do you ~?","ko":"얼마나 자주 ~해?","b":"빈도를 묻는 기본 틀이에요. 대답은 빈도 표현 하나로 짧게 해도 돼요: {{Almost every day.}} / {{Once in a while.}}","ex":[["재택근무는 얼마나 자주 해?","How often do you work from home?"],["그 앱은 얼마나 자주 써?","How often do you use that app?"],["운동은 얼마나 자주 해?","How often do you work out?"]]}],"mistakes":[{"wrong":"I use it almost days.","right":"I use it almost every day.","why":"almost는 혼자 명사를 꾸미지 못해요. **almost every day**나 **most days**라고 해요. 사람도 almost people이 아니라 most people, almost everyone이에요."},{"wrong":"It's great for every day stuff.","right":"It's great for everyday stuff.","why":"명사(stuff) 앞에서 ‘일상적인’이라는 뜻이면 붙여 쓴 형용사 **everyday**예요."},{"wrong":"I use usually it at work.","right":"I usually use it at work.","why":"usually·often 같은 한 단어 빈도 부사는 일반동사 앞에 와요. every day 같은 덩어리 표현은 문장 끝에 둬요."},{"wrong":"Where do you use it?","right":"What do you use it for?","why":"문법은 맞지만 장소를 묻는 말이에요. 용도가 궁금하면 What ~ for?로 물어요."}],"practice":[{"ko":"주로 이메일 쓰는 데 써요.","hint":"use it to","en":"I mostly use it to write emails."},{"ko":"그 앱은 거의 매일 확인해요.","hint":"almost every day","en":"I check that app almost every day."},{"ko":"한번 써 봐. 평소 하는 일에 정말 좋아.","hint":"give it a try · everyday","en":"Give it a try. It's great for everyday tasks."}],"quiz":[{"q":"동료가 AI 번역 앱을 얼마나 자주 쓰는지 물어요. 실제로는 일주일에 대여섯 번 써요. 가장 정확한 답은?","o":["I use it once in a while.","I use it almost every day.","I hardly ever use it.","I use it a few times a month."],"a":1,"g":0,"x":"일주일에 대여섯 번이면 almost every day예요. once in a while은 ‘가끔’, hardly ever는 ‘거의 안 씀’, a few times a month는 한 달에 몇 번이라 실제보다 훨씬 적어요."},{"q":"‘웬만한 날은, 절반 넘는 날’을 뜻하는 가장 자연스러운 표현은?","o":["most days","almost days","every other days","most of day"],"a":0,"g":0,"x":"most days가 맞아요. almost는 혼자 명사를 꾸미지 못해 almost days는 틀리고, every other day(이틀에 한 번)는 day가 단수여야 해요. most of day도 틀린 말이에요."},{"q":"빈칸에 알맞은 것은? This app is great for ___ tasks like writing short replies.","o":["every day","everyday","every days","almost every"],"a":1,"g":1,"x":"명사 tasks 앞에서 ‘일상적인’이라는 뜻이니 형용사 everyday예요. 띄어 쓴 every day는 ‘매일’이라는 부사구라 명사를 꾸미지 못해요."},{"t":"ox","q":"{{I use it almost every day.}}에서 every day를 everyday로 붙여 써도 맞는 문장이다.","a":false,"g":1,"x":"X. 동사 use를 꾸미는 ‘매일’은 띄어 쓴 every day예요. 붙여 쓴 everyday는 명사 앞에만 오는 형용사예요."},{"q":"‘거의 모든 사람이 그 앱을 써요.’를 가장 바르게 옮긴 것은?","o":["Almost people use that app.","Most of people use that app.","Almost everyone uses that app.","Almost all people uses that app."],"a":2,"g":1,"x":"almost everyone이 맞고, everyone은 단수라 uses예요. almost people은 almost가 혼자 명사를 꾸며 틀리고, most of 뒤에는 the·my 같은 한정어가 필요해요. 마지막 보기는 people이 복수인데 uses를 써서 틀려요."},{"q":"빈칸에 알맞은 것은? I mostly use it ___ my weekly reports.","o":["to","for write","to writing","for writing"],"a":3,"g":2,"x":"for 뒤에는 명사나 ~ing가 오니 for writing이에요. for write는 동사원형을 바로 붙여 틀리고, to를 쓰려면 to write처럼 동사원형이 필요해요."},{"q":"상대가 무슨 용도로 그 앱을 쓰는지 알고 싶어요. 가장 알맞은 질문은?","o":["Where do you use it?","What do you use it?","What do you use it for?","For what you use it?"],"a":2,"g":2,"x":"용도는 What do you use it for?로 물어요. Where는 장소를 묻고, What do you use it?은 for가 빠져 말이 안 돼요. For what you use it?은 조동사 do가 빠졌어요."},{"t":"ox","q":"{{I use it to check my grammar.}}와 {{I use it for checking my grammar.}}는 둘 다 맞는 문장이다.","a":true,"g":2,"x":"O. use it to + 동사원형, use it for + ~ing 모두 용도를 말하는 맞는 꼴이에요."},{"q":"동료가 Do you use it a lot?이라고 물어요. 대화를 가장 잘 이어 가는 답은?","o":["Yes, I do.","Yes, I use.","I am using it every day always.","Pretty much every day. It's great for long emails."],"a":3,"g":3,"x":"빈도를 말하고 한 가지를 덧붙이면 대화가 이어져요. **pretty much**는 ‘거의’라는 편한 말이에요. Yes, I do.는 맞지만 대화가 끊기고, Yes, I use.는 목적어 it이 빠졌어요. 세 번째 보기는 every day와 always가 겹쳐 어색해요."},{"q":"대화에서 Sam이 I've only tried it once or twice.라고 했어요. Minji처럼 이어 말하기 가장 자연스러운 것은?","o":["You should give it another try.","You should give it a try again yesterday.","Why you didn't use it?","I use it to almost every day."],"a":0,"g":[2,3],"x":"한두 번 써 본 사람에게는 another try로 다시 권해요. yesterday는 should와 시제가 맞지 않고, Why you didn't는 어순이 틀렸어요(Why didn't you). use it to almost every day는 to가 쓸데없이 들어갔어요."},{"t":"ox","q":"I use usually it at work.라는 문장은 자연스럽다.","a":false,"g":0,"x":"X. usually 같은 한 단어 빈도 부사는 일반동사 앞에 와요: I usually use it at work."}]},"2":{"n":2,"label":"2강","title":"What kind of prompt did you give it?","ko":"어떤 프롬프트를 줬어요?","day":"","review":false,"page":null,"end":null,"keyLine":2,"marks":[[0,"a little off",1],[2,"What kind of",2],[4,"tell it",3],[6,"try giving",4],[7,"give it another shot",5]],"scene":"점심시간, 옆자리 동료 **Alex**와 **Jiwoo**. Jiwoo가 AI로 만든 회의 요약을 보여 주는데 뭔가 이상해요.","aims":["what kind of·which·what을 구별해 상황에 맞는 질문을 만든다","tell it to·ask it to·give it ~로 AI에게 시킨 일을 말한다","결과가 기대와 다를 때 원인을 묻고, Try ~ing·Maybe you could ~로 부드럽게 조언한다"],"dialog":[{"who":"Alex","en":"Hmm, that summary looks a little off.","ko":"음, 그 요약 좀 이상해 보이는데."},{"who":"Jiwoo","en":"I know. It skipped the most important part.","ko":"그러게. 제일 중요한 부분을 빼먹었어."},{"who":"Alex","en":"What kind of prompt did you give it?","ko":"어떤 프롬프트를 썼는데?"},{"who":"Jiwoo","en":"Just \"Summarize this.\" That's it.","ko":"그냥 ‘이거 요약해 줘.’ 그게 다야."},{"who":"Alex","en":"Did you tell it who the summary is for?","ko":"요약을 누가 볼 건지는 알려 줬어?"},{"who":"Jiwoo","en":"No, I didn't. Should I have?","ko":"아니, 안 했어. 했어야 했나?"},{"who":"Alex","en":"Yeah. And try giving it an example, too.","ko":"응. 그리고 예시도 하나 줘 봐."},{"who":"Jiwoo","en":"Good idea. Let me give it another shot.","ko":"좋은 생각이야. 다시 해 볼게."}],"expressions":[{"en":"a little off","mark":"a little off","def":"not quite right; slightly wrong","ko":"좀 이상한, 어딘가 어긋난","b":"a bit off라고도 해요. wrong보다 부드럽게 ‘뭔가 맞지 않는다’고 할 때 써요. 결과에 이렇게 먼저 반응하고 질문하면 따지는 느낌이 줄어요.","dlg":[["How's the new logo?","새 로고 어때?"],["The color looks a little off to me.","색이 좀 어색해 보여."]],"ex":[["The tone of this email feels a little off.","이 메일 말투가 좀 어색해요."]]},{"en":"What kind of ~?","mark":"What kind of","def":"a question about the type or nature of something","ko":"어떤 (종류의) ~?","b":"종류·성격을 물어요. 정해진 것 중에서 고를 때는 **Which ~?**, 실제로 쓴 내용을 물을 때는 **What ~?**예요. kind of 뒤 명사는 보통 관사 없이 써요.","dlg":[["I finally got a new laptop.","드디어 노트북 새로 샀어."],["Oh, what kind of laptop did you get?","오, 어떤 노트북 샀어?"]],"ex":[["What kind of music do you listen to at work?","일할 때 어떤 음악 들어요?"]]},{"en":"tell it ~","mark":"tell it","def":"give an AI tool (or a person) an instruction or information","ko":"(AI에게) ~라고 알려 주다, 시키다","b":"AI도 it으로 받아요. tell it to + 동사원형은 지시, ask it to + 동사원형은 부탁에 가까워요. 프롬프트를 줬다는 말은 {{I gave it a prompt.}}예요.","dlg":[["The answer is way too long.","답이 너무 길어."],["Tell it to keep it under 100 words.","100단어 안으로 하라고 해 봐."]],"ex":[["I asked it to translate the email into Korean.","그 메일을 한국어로 번역해 달라고 했어요."]]},{"en":"try ~ing","mark":"try giving","def":"do something as a test to see if it works","ko":"(시험 삼아) ~해 보다","b":"try + ~ing는 ‘해 보다’, try to + 동사원형은 ‘애써 ~하려고 하다’예요. 동료에게 조언할 때 You must ~보다 훨씬 부드러워요.","dlg":[["My code still won't run.","코드가 아직 안 돌아가."],["Try restarting the server.","서버를 재시작해 봐."]],"ex":[["Try adding a few examples to the prompt.","프롬프트에 예시를 몇 개 넣어 봐요."]]},{"en":"give it another shot","mark":"give it another shot","def":"try something again","ko":"다시 한번 해 보다","b":"shot은 ‘한 번의 시도’예요. 1강의 give it another try와 같은 뜻이고 조금 더 가볍게 들려요. 내가 하겠다는 말은 Let me ~로 시작해요.","dlg":[["I failed the driving test again.","운전면허 시험 또 떨어졌어."],["Don't give up. Give it another shot next month.","포기하지 마. 다음 달에 다시 해 봐."]],"ex":[["Let me give it another shot with a clearer prompt.","더 분명한 프롬프트로 다시 해 볼게요."]]}],"pattern":[{"en":"Maybe you could ~.","ko":"~해 보면 어때?","b":"부드러운 제안이에요. 더 조심스럽게는 {{It might help to add some context.}}처럼 It might help to ~를 써요.","ex":[["좀 더 구체적으로 써 보면 어때?","Maybe you could be more specific."],["예시를 하나 넣어 보면 어때?","Maybe you could add an example."],["팀장님께 먼저 물어보면 어때?","Maybe you could ask your manager first."]]}],"mistakes":[{"wrong":"I asked it summarize the report.","right":"I asked it to summarize the report.","why":"ask·tell + it 뒤에는 **to + 동사원형**이 와요."},{"wrong":"Try to giving it an example.","right":"Try giving it an example.","why":"시험 삼아 해 보라는 뜻이면 try + ~ing예요. try to 뒤에는 동사원형이 오고 뜻도 ‘애써 ~하려고 하다’로 바뀌어요."},{"wrong":"You must be more specific.","right":"Maybe you could be more specific.","why":"문법은 맞지만 동료에게는 명령처럼 들려요. 조언은 Maybe you could ~나 Try ~ing로 부드럽게 해요."},{"wrong":"I gave the same prompt both apps.","right":"I gave the same prompt to both apps.","why":"주는 것(the same prompt)을 먼저 말하면 받는 쪽 앞에 **to**가 필요해요. 받는 쪽을 먼저 말하면 to 없이: I gave both apps the same prompt."}],"practice":[{"ko":"어떤 질문을 했는데?","hint":"What kind of","en":"What kind of question did you ask it?"},{"ko":"세 줄로 요약하라고 해 봐.","hint":"tell it to","en":"Tell it to summarize it in three lines."},{"ko":"아니, 안 줬어. 줬어야 했나?","hint":"Should I have?","en":"No, I didn't. Should I have?"}],"quiz":[{"q":"동료가 쓴 프롬프트가 짧았는지, 예시가 있었는지 같은 ‘성격’을 알고 싶어요. 가장 알맞은 질문은?","o":["Which prompt did you give it?","What kind of prompt did you give it?","How prompt did you give it?","What kind of prompts you gave it?"],"a":1,"g":0,"x":"성격·종류를 물을 때는 What kind of예요. Which는 정해진 후보 중에서 고를 때 쓰고, How prompt는 말이 안 돼요. 마지막 보기는 의문문인데 did가 빠졌어요."},{"q":"동료가 프롬프트 두 개를 나란히 보여 줬어요. 둘 중 어느 쪽 결과가 나았는지 묻는 말로 가장 알맞은 것은?","o":["Which one worked better, the first or the second?","What kind of prompt was better?","What was better prompt?","How did the prompt better?"],"a":0,"g":0,"x":"후보가 정해져 있으면 which예요. What kind of는 종류를 묻는 열린 질문이라 두 개 중 고르는 상황에 맞지 않아요. 세 번째는 관사가 빠졌고, 네 번째는 동사가 없어요."},{"t":"ox","q":"{{What prompt did you give it?}}는 실제로 쓴 프롬프트 내용을 알려 달라는 질문에 가깝다.","a":true,"g":0,"x":"O. what은 내용 자체를 물어서, 대답이 I said, “…”처럼 쓴 문장을 그대로 옮기는 식이 돼요."},{"q":"빈칸에 알맞은 것은? I asked it ___ the report in three bullet points.","o":["summarize","summarizing","to summarize","for summarize"],"a":2,"g":1,"x":"ask + 대상 + to + 동사원형이라 to summarize예요. to를 빼거나(summarize) ~ing를 쓰면 틀리고, for summarize는 전치사 뒤에 동사원형이 와서 틀려요."},{"q":"‘두 앱에 똑같은 프롬프트를 줬어.’를 가장 바르게 옮긴 것은?","o":["I gave the same prompt both apps.","I gave both apps to the same prompt.","I gave the same prompt for both apps.","I gave the same prompt to both apps."],"a":3,"g":1,"x":"주는 것(the same prompt)을 먼저 말하면 받는 쪽 앞에 to가 필요해요. to가 없으면 틀리고, 두 번째는 주는 것과 받는 쪽이 뒤바뀌었어요. give는 for가 아니라 to를 써요."},{"t":"ox","q":"대화에서 Alex가 한 Did you tell it who the summary is for?는 ‘요약을 누가 볼지 AI에게 알려 줬느냐’는 뜻이다.","a":true,"g":1,"x":"O. tell it + 정보는 AI에게 그 정보를 알려 준다는 뜻이에요. 읽을 사람을 알려 주면 요약의 수준과 말투가 맞춰져요."},{"q":"동료의 AI 결과가 너무 뻔해요. 기분 상하지 않게 조언하는 말로 가장 알맞은 것은?","o":["You must be more specific.","Try giving it a few examples.","Why are you so bad at prompts?","Try to giving it a few examples."],"a":1,"g":2,"x":"Try + ~ing가 ‘시험 삼아 해 봐’라는 부드러운 조언이에요. You must는 명령처럼 들리고, 세 번째는 상대를 탓하는 말이에요. try to 뒤에는 동사원형이 와야 해서 마지막 보기는 틀려요."},{"q":"다음 중 try가 ‘시험 삼아 해 보다’라는 뜻으로 쓰인 문장은?","o":["I tried to fix it, but I couldn't.","She's trying to finish by five.","I'll try to call you later.","Try adding more context."],"a":3,"g":2,"x":"try + ~ing(Try adding)가 시험 삼아 해 보는 뜻이에요. 나머지 세 문장은 try to + 동사원형이라 ‘애써 ~하려고 하다’예요."},{"t":"ox","q":"{{Maybe you could be more specific.}}는 Be more specific.보다 부드럽게 들리는 조언이다.","a":true,"g":2,"x":"O. Maybe you could ~는 제안하는 말이라, 명령문 Be more specific.보다 부드러워요."},{"t":"ox","q":"‘요약해 달라고 했어’를 I asked it summarize it.이라고 해도 맞다.","a":false,"g":1,"x":"X. ask it 뒤에는 to + 동사원형이 와야 해요: I asked it to summarize it."},{"q":"Did you give it any examples?라는 질문에 ‘아니, 안 줬어. 줬어야 했나?’라고 답하려면?","o":["No, I didn't. Should I have?","No, I don't. Should I?","No, I didn't give. Do I should?","No, I haven't. Should I had?"],"a":0,"g":[1,2],"x":"과거 질문에는 No, I didn't.로 답하고, 지난 일을 되물을 때는 Should I have?예요. I don't는 현재라 시제가 맞지 않고, Do I should와 Should I had는 틀린 꼴이에요."},{"q":"친구가 노트북을 새로 샀다고 해요. 사양이나 종류가 궁금할 때 가장 자연스러운 질문은?","o":["Which of laptop did you get?","How laptop did you buy?","What kind of laptop did you get?","What kind laptop you bought?"],"a":2,"g":0,"x":"종류·사양을 물으니 What kind of예요. Which of 뒤에는 the·these 같은 한정어가 필요하고, How laptop은 말이 안 돼요. 마지막 보기는 of와 did가 빠졌어요."}]},"3":{"n":3,"label":"3강","title":"I get things done much faster now.","ko":"요즘은 일을 훨씬 빨리 끝내요.","day":"","review":false,"page":null,"end":null},"4":{"n":4,"label":"4강","title":"Just make sure the information is correct.","ko":"정보가 맞는지만 꼭 확인하세요.","day":"","review":false,"page":null,"end":null},"5":{"n":5,"label":"5강","title":"Review","ko":"","day":"","review":true,"page":null,"end":null}},"book":{"title":"영어 회화 노트 · 챕터 1 (테스트)","en":"ENGLISH TALK NOTES","slug":"english-talk-test","source":"","unit":"강","unit_en":"LESSON","pages":false,"speak":"en-US","use":["ox"]}}</script>
 <script>'use strict';
 // 글 꾸밈: **굵게**, {{영어}}(눌러서 듣기). 웹과 책이 함께 쓴다.
 const TalkText = (() => {
@@ -443,7 +452,7 @@ const TalkText = (() => {
 })();
 
 'use strict';
-// 영어 회화 노트 공부 페이지: 목차(#), 강(#ch/N 공부, #ch/N/quiz 퀴즈), 표현집(#phrases), 오답 노트(#wrong), 모의고사(#exam).
+// 영어 회화 노트 공부 페이지: 목차(#), 강(#ch/N 공부, #ch/N/quiz 퀴즈), 단어(#phrases), 오답 노트(#wrong), 모의고사(#exam).
 // 강 화면 순서: 대화(먼저 듣고 읽기, 핵심 표현에 번호) → 핵심 표현 → 패턴 → 자주 하는 실수 → 말해 보기 → 이 강을 마치면 → 퀴즈.
 (() => {
   const D = JSON.parse(document.getElementById('data').textContent);
@@ -453,7 +462,7 @@ const TalkText = (() => {
   const B = D.book, P = B.slug, U = B.unit || '강';
   const PARTS = [], PART = {};
   const K = { done: P + '-done', best: P + '-best', last: P + '-last', hide: P + '-hide', wrong: P + '-wrong', exam: P + '-exam',
-              hideKo: P + '-hide-ko', hideEn: P + '-hide-en', slow: P + '-slow', voice: P + '-voice', accent: P + '-accent' };
+              hideKo: P + '-hide-ko', hideEn: P + '-hide-en', slow: P + '-slow', accents: P + '-accents', vshift: P + '-vshift' };
   const TITLE = B.title;
   const lab = n => CH[n].label;
   const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
@@ -478,74 +487,63 @@ const TalkText = (() => {
   const BAD = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Zarvox|Junior|Ralph|Fred|Kathy|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b/i;
   const GOOD = /\b(Samantha|Ava|Allison|Susan|Zoe|Evan|Nathan|Tom|Joelle|Noelle|Nicky|Aaron|Alex|Daniel|Karen|Moira|Tessa|Serena|Kate|Oliver|Arthur|Martha|Catherine|Gordon|Rishi|Fiona|Matilda|Jamie)\b/i;
   const vlang = v => (v.lang || '').replace('_', '-').toLowerCase();
-  // 억양: 사이트 안에서 고른다(기기 설정을 열지 않아도). 기기·브라우저에 그 나라 음성이 있어야 하고, 없는 억양은 흐리게 막는다
+  // 억양: 소리 화면에서 여러 개를 체크한다. 체크한 억양의 음성들을 돌려 가며, 강마다 두 목소리가 대화를 나눈다(2026-12-21 사용자 결정)
   const ACCENTS = [['en-US', '미국'], ['en-GB', '영국'], ['en-AU', '호주'], ['en-IN', '인도']];
-  const accent = () => { const a = load(K.accent, null); return ACCENTS.some(x => x[0] === a) ? a : (B.speak || 'en-US'); };
+  const accName = l => (ACCENTS.find(x => x[0].toLowerCase() === l) || [l, l])[1];
   const hasAccent = a => VOICES.some(v => vlang(v) === a.toLowerCase());
+  const checked = () => {
+    const a = load(K.accents, null), ok = Array.isArray(a) ? a.filter(x => ACCENTS.some(y => y[0] === x)) : [];
+    return ok.length ? ok : ['en-US', 'en-GB', 'en-AU'];   // 처음에는 미국·영국·호주(2026-12-21 사용자 결정)
+  };
   const vscore = v => {
     const n = v.name + ' ' + (v.voiceURI || '');
     return (/premium|고품질|프리미엄/i.test(n) ? 40 : /enhanced|향상|고급/i.test(n) ? 30 : 0)
       + (/natural|neural|online/i.test(n) ? 35 : 0) + (/^Google/.test(v.name) ? 20 : 0) + (GOOD.test(v.name) ? 8 : 0);
   };
+  const curLesson = () => { const m = location.hash.match(/^#ch\/(\d+)/); return m ? CH[+m[1]] : null; };
   function loadVoices() {
     const lang = (B.speak || 'en-US').toLowerCase().slice(0, 2), seen = new Set();
     VOICES = speechSynthesis.getVoices()
       .filter(v => vlang(v).startsWith(lang) && !BAD.test(v.name) && !/eloquence|speech\.synthesis\.voice/i.test(v.voiceURI || '')
         && !seen.has(v.name) && seen.add(v.name))
       .sort((a, b) => vscore(b) - vscore(a));
-    // 음성이 늦게 들어오는 기기(안드로이드 등): 열린 창이나 소리 화면을 다시 그린다
+    // 음성이 늦게 들어오는 기기(안드로이드 등): 소리 화면이나 강 화면의 목소리 표시를 다시 그린다
     if (location.hash === '#voice' && app.querySelector('.vpage')) { renderVoice(); return; }
-    const pane = app.querySelector('.vpick:not([hidden])');
-    if (pane) pane.innerHTML = voicePanel(curLesson());
+    const el = app.querySelector('.vnow span');
+    if (el) el.innerHTML = nowHTML(curLesson());
+  }
+  // 돌려 쓸 음성 순서: 체크한 억양마다 좋은 순으로 세운 뒤 억양을 번갈아 한 줄로(미국1, 영국1, 호주1, 미국2…).
+  // 체크한 억양의 음성이 이 기기에 하나도 없으면 영어 음성 전부
+  function rotation() {
+    const lists = checked().map(a => VOICES.filter(v => vlang(v) === a.toLowerCase())).filter(l => l.length);
+    if (!lists.length) return VOICES.slice();
+    const out = [], total = lists.reduce((n, l) => n + l.length, 0);
+    for (let i = 0; out.length < total; i++) for (const l of lists) if (l[i]) out.push(l[i]);
+    return out;
+  }
+  // 강의 두 목소리 [첫째 화자, 둘째 화자]: 강 번호와 '목소리 바꾸기' 횟수만큼 줄을 밀어 연달아 두 개. 음성이 하나뿐이면 둘째는 높낮이만 낮춘다
+  function pairFor(c) {
+    const R = rotation();
+    if (!R.length) return [null, null];
+    const i = (((c && c.n ? c.n : 1) - 1) * 2 + (load(K.vshift, 0) || 0)) % R.length;
+    const a = R[i], b = R.length > 1 ? R[(i + 1) % R.length] : null;
+    return [{ voice: a, pitch: 1 }, b ? { voice: b, pitch: 1 } : { voice: a, pitch: 0.8 }];
   }
   if (canSpeak) { loadVoices(); speechSynthesis.addEventListener?.('voiceschanged', loadVoices); }
-  // 쓸 음성들: 사용자가 억양을 골랐으면 그 억양만(없으면 영어 전부). 고르기 전에는 기본 억양을 앞에 두고 다른 영어 음성도 뒤에 둔다
-  // (기본 억양에 남자 음성이 없는 기기에서 남자 화자에게 여자 음성을 낮춰 쓰기보다 다른 나라 남자 음성을 쓰게)
-  const pool = () => {
-    const a = accent().toLowerCase(), p = VOICES.filter(v => vlang(v) === a);
-    if (load(K.accent, null)) return p.length ? p : VOICES;
-    return [...p, ...VOICES.filter(v => vlang(v) !== a)];
-  };
-  // 음성 이름으로 아는 성별(목록에 없으면 모름). 강 파일의 cast({"Sam": "m", "Minji": "f"})와 맞춘다
-  const FEM = /\b(Samantha|Ava|Allison|Susan|Zoe|Joelle|Noelle|Nicky|Karen|Moira|Tessa|Serena|Kate|Martha|Catherine|Fiona|Matilda|Victoria|Veena|Isha|Aria|Jenny|Michelle|Sonia|Libby|Natasha|Neerja|Female)\b|Google US English/i;
-  const MALE = /\b(Evan|Nathan|Tom|Aaron|Alex|Daniel|Oliver|Arthur|Gordon|Rishi|Lee|Guy|Davis|Ryan|Thomas|William|Prabhat|Male)\b/i;
-  const sex = v => FEM.test(v.name) ? 'f' : MALE.test(v.name) ? 'm' : '';
-  const curLesson = () => { const m = location.hash.match(/^#ch\/(\d+)/); return m ? CH[+m[1]] : null; };
-  // 이 강의 두 화자 목소리 [첫째, 둘째]. 사용자가 고른 것 → cast 성별에 맞는 좋은 음성 → 좋은 순서. 둘은 서로 다르게
-  function castVoices(c) {
-    const P = pool();
-    if (!P.length) return [null, null];
-    const who = c && c.dialog ? speakers(c).slice(0, 2) : [];
-    const g = [0, 1].map(i => (c && c.cast && c.cast[who[i]]) || '');
-    const pick = load(K.voice, {}) || {}, by = n => P.find(v => v.name === n);
-    const best = (gg, not) => (gg && P.find(v => v !== not && sex(v) === gg)) || P.find(v => v !== not && !sex(v)) || P.find(v => v !== not);
-    const a = by(pick[voiceKey(c, 0)]) || best(g[0]);
-    let b = by(pick[voiceKey(c, 1)]) || best(g[1], a);
-    if (b === a) b = null;
-    return [{ voice: a, pitch: 1 }, b ? { voice: b, pitch: 1 } : { voice: a, pitch: 0.8 }];   // 음성이 하나뿐이면 높낮이로 구별
-  }
-  // 고른 목소리를 저장하는 이름: 억양마다 따로, 성별을 아는 화자는 성별로(다른 강에서도 그대로), 모르면 순서로
-  function voiceKey(c, i) {
-    const who = c && c.dialog ? speakers(c).slice(0, 2) : [], g = who.map(w => (c.cast || {})[w] || '');
-    return accent() + ':' + (g[i] ? (g[0] === g[1] ? g[i] + i : g[i]) : String(i));
-  }
   function utter(text, slot, c) {
-    const u = new SpeechSynthesisUtterance(text), vf = castVoices(c === undefined ? curLesson() : c)[slot ? 1 : 0];
+    const u = new SpeechSynthesisUtterance(text), vf = pairFor(c === undefined ? curLesson() : c)[slot ? 1 : 0];
     u.rate = load(K.slow, false) ? 0.7 : 0.95;
     // lang도 고른 음성에 맞춘다(아이폰 Safari는 lang이 다르면 음성을 무시하고 그 언어 기본 음성으로 읽기도 한다)
-    u.lang = vf ? (vf.voice.lang || accent()).replace('_', '-') : accent();
+    u.lang = vf ? (vf.voice.lang || 'en-US').replace('_', '-') : (B.speak || 'en-US');
     if (vf) { u.voice = vf.voice; u.pitch = vf.pitch; }
     return u;
   }
-  function voicePanel(c) {
+  const vlabel = vf => vf && vf.voice ? `${vf.voice.name} (${accName(vlang(vf.voice))})` : '';
+  function nowHTML(c) {
     if (!c || !c.dialog) return '';
-    const who = speakers(c), cur = castVoices(c), P = pool(), acc = accent();
-    const opt = (v, sel) => `<option value="${esc(v.name)}"${v === sel ? ' selected' : ''}>${esc(v.name)} · ${esc(v.lang)}</option>`;
-    const name = (ACCENTS.find(x => x[0] === acc) || [acc, acc])[1];
-    return `<div class="acc"><b>억양</b>${ACCENTS.map(([k, n]) => `<button class="switch" type="button" data-accent="${k}" aria-pressed="${k === acc}"${hasAccent(k) ? '' : ' disabled'}>${n}</button>`).join('')}</div>
-      ${VOICES.length && !hasAccent(acc) ? `<p class="hint">이 기기에는 ${esc(name)} 영어 음성이 없어서 다른 영어 음성으로 읽어요.</p>` : ''}
-      ${who.slice(0, 2).map((w, i) => `<label><b>${esc(w)}</b><select data-voice="${esc(voiceKey(c, i))}" data-slot="${i}" data-sample="${esc((c.dialog.find(l => l.who === w) || {}).en || 'Hello.')}">${P.map(v => opt(v, cur[i]?.voice)).join('')}</select></label>`).join('')}
-      <p class="hint">${VOICES.length ? '' : '이 기기에서 아직 영어 음성을 찾지 못했어요. 잠시 뒤 다시 열어 보세요. '}고를 수 있는 억양과 음성은 기기(아이폰·안드로이드·PC)와 브라우저마다 달라요. 흐린 억양은 이 기기에 음성이 없는 것이에요. 고른 것은 저장돼서 다른 ${U}에서도 그대로 써요. <a href="#voice">소리 설정 전체 보기 ›</a></p>`;
+    if (!VOICES.length) return '이 기기의 영어 음성을 아직 불러오지 못했어요.';
+    const [a, b] = pairFor(c), who = speakers(c);
+    return `<b>${esc(who[0])}</b> ${esc(vlabel(a))} · <b>${esc(who[1] || '')}</b> ${esc(vlabel(b))}${b.voice === a.voice ? ' · 높낮이만 다르게' : ''}`;
   }
   function speak(text, who) { if (!canSpeak || !text) return; speechSynthesis.cancel(); speechSynthesis.speak(utter(text, who)); }
   const markLine = i => app.querySelectorAll('.line').forEach((el, j) => el.classList.toggle('now', j === i));
@@ -576,17 +574,10 @@ const TalkText = (() => {
   function renderHome() {
     setNav('#');
     document.title = TITLE;
-    const done = doneSet(), total = NUMS.length, last = load(K.last, null);
-    const next = (last != null && CH[last] && !done.has(last)) ? last : (NUMS.find(n => !done.has(n) && ready(CH[n])) || NUMS[0]);
-    const nc = CH[next];
-    app.innerHTML = `<section class="card hero"><h1>${esc(TITLE)}</h1>
-      <p class="muted">${B.source ? `${esc(B.source)}의 차례대로 ` : ''}${total}개 ${U}이에요. ${U}마다 <b>대화</b>를 먼저 듣고 읽은 뒤, <b>핵심 표현</b>과 <b>자주 하는 실수</b>를 익히고 <b>퀴즈</b>로 확인해요.</p>
-      <div class="track" role="progressbar" aria-label="완료한 ${U}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done.size}"><div style="width:${(done.size / total * 100).toFixed(1)}%"></div></div>
-      <small>완료 <b>${done.size}</b> / ${total}개 ${U}</small>
-      <a class="continue" href="#ch/${next}"><div><span>${done.size ? '이어서 공부하기' : '여기서 시작하세요'}</span><b>${lab(next)} ${esc(nc.title)}</b></div><i>›</i></a>
-      ${USE.has('wrong') || USE.has('exam') ? `<div class="drill">${USE.has('wrong') ? `<a href="#wrong">오답 노트<b>${Object.keys(wrongs()).length}</b></a>` : ''}${USE.has('exam') ? '<a href="#exam">모의고사<b>20문제</b></a>' : ''}</div>` : ''}
-      ${D.pdf ? `<a class="pdf" href="./${esc(P)}.pdf" download="${esc(TITLE)}.pdf">📕 책으로 보기 · PDF 받기 <small>A5 · ${esc(D.pdf)}</small></a>` : ''}</section>
-      <section class="card part"><h2>차례</h2><ol class="chs">${NUMS.map(n => chRow(n, done)).join('')}</ol></section>`;
+    // 첫 화면은 차례만(2026-12-21 사용자 결정). 진도는 차례의 ✓로 보인다
+    const done = doneSet();
+    app.innerHTML = `<section class="card part"><h2>차례</h2><ol class="chs">${NUMS.map(n => chRow(n, done)).join('')}</ol>
+      ${D.pdf ? `<a class="pdf" href="./${esc(P)}.pdf" download="${esc(TITLE)}.pdf">📕 책으로 보기 · PDF 받기 <small>A5 · ${esc(D.pdf)}</small></a>` : ''}</section>`;
   }
 
   // ---------- 강 ----------
@@ -596,7 +587,7 @@ const TalkText = (() => {
       <a class="tab${tab === 'quiz' ? ' on' : ''}" href="#ch/${c.n}/quiz" role="tab" aria-selected="${tab === 'quiz'}">퀴즈<small>${c.quiz.length}</small></a></div>` : '';
     const meta = [c.day, pages(c)].filter(Boolean).join(' · ');
     return `<p class="crumb"><a href="#">목차</a> › ${lab(c.n)}</p>
-      <header class="chead"><div class="chno"><small>${esc(B.unit_en || 'DAY')}</small><b>${c.n}</b></div><div><h1 class="keys"${c.review ? '' : ` data-say="${esc(c.title)}"`}>${esc(c.title)}</h1>
+      <header class="chead"><div class="chno"><small>${esc(B.unit_en || 'LESSON')}</small><b>${c.n}</b></div><div><h1 class="keys"${c.review ? '' : ` data-say="${esc(c.title)}"`}>${esc(c.title)}</h1>
       ${c.ko ? `<p class="kko">${esc(c.ko)}</p>` : ''}${meta ? `<p class="pages">${esc(meta)}</p>` : ''}</div></header>${tabs}`;
   }
   function lineHTML(c, l, i, who) {
@@ -613,9 +604,9 @@ const TalkText = (() => {
   function dialogHTML(c) {
     const who = speakers(c), hk = !!load(K.hideKo, false), he = !!load(K.hideEn, false), slow = !!load(K.slow, false);
     return `<section class="card talk${hk ? ' no-ko' : ''}${he ? ' no-en' : ''}"><h2>대화</h2>${c.scene ? `<p class="scene">${rich(c.scene)}</p>` : ''}
-      <div class="tctl">${canSpeak ? `<button class="btn main" data-play="${c.n}">▶ 전체 듣기</button><button class="switch" aria-pressed="${slow}" data-slow>천천히</button><button class="switch" aria-pressed="false" data-voices="${c.n}">목소리</button>` : ''}
+      <div class="tctl">${canSpeak ? `<button class="btn main" data-play="${c.n}">▶ 전체 듣기</button><button class="switch" aria-pressed="${slow}" data-slow>천천히</button><button class="switch" type="button" data-rotate="${c.n}">🔀 목소리 바꾸기</button>` : ''}
       <button class="switch" aria-pressed="${he}" data-hide-en>영어 가리기</button><button class="switch" aria-pressed="${hk}" data-hide-ko>우리말 가리기</button></div>
-      ${canSpeak ? '<div class="vpick" hidden></div>' : ''}
+      ${canSpeak ? `<p class="vnow"><span>${nowHTML(c)}</span> <a href="#voice">억양 고르기 ›</a></p>` : ''}
       <ol class="lines">${c.dialog.map((l, i) => lineHTML(c, l, i, who)).join('')}</ol>
       <p class="hint">${canSpeak ? '줄을 누르면 그 줄을 들려줘요. ' : ''}영어를 가리고 우리말만 보며 먼저 말해 본 뒤, 줄을 눌러 확인해 보세요.</p></section>`;
   }
@@ -848,51 +839,35 @@ const TalkText = (() => {
     return `<nav class="chnav">${pv != null ? `<a href="#ch/${pv}"><span>‹ 이전 ${U}</span>${lab(pv)} ${esc(CH[pv].title)}</a>` : ''}${nx != null ? `<a class="nx" href="#ch/${nx}"><span>다음 ${U} ›</span>${lab(nx)} ${esc(CH[nx].title)}</a>` : ''}</nav>`;
   }
 
-  // ---------- 표현집: 모든 강의 핵심 표현을 카드로(앞면 영어, 누르면 뜻) ----------
+  // ---------- 단어: 모든 강의 핵심 표현을 카드로(앞면 영어, 누르면 뜻) ----------
   function card(n, e) {
     return `<button class="term" type="button"><span class="tk">${esc(e.en)}</span><span class="td">${esc(e.ko)}<br><small>${esc(e.def)}</small></span>
       <span class="tx">${esc(e.ex[0][0])}</span><span class="th">눌러서 뜻 보기</span>
       ${canSpeak ? `<span class="spk" data-say="${esc(sayText(e.en))}" role="button" aria-label="${esc(e.en)} 듣기">🔊</span>` : ''}</button>`;
   }
-  // ---------- 소리(#voice): 억양·목소리·빠르기를 한곳에서. 강 화면의 '목소리' 창과 같은 저장값을 쓴다 ----------
-  const SAMPLE = { m: "Hi, I'm Sam. Let's practice English together.", f: "Hi, I'm Minji. Let's practice English together." };
-  function sayWith(voice, text, pitch) {
-    if (!canSpeak || !text) return;
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.rate = load(K.slow, false) ? 0.7 : 0.95; u.pitch = pitch || 1;
-    if (voice) { u.voice = voice; u.lang = (voice.lang || accent()).replace('_', '-'); } else u.lang = accent();
-    speechSynthesis.speak(u);
-  }
-  // 성별 화자(남·여)에 지금 쓰이는 목소리: 강 화면과 똑같이 고르도록 가짜 강(cast만 있는)으로 묻는다
-  const genderLesson = { dialog: [{ who: 'M' }, { who: 'F' }], cast: { M: 'm', F: 'f' } };
+  // ---------- 소리(#voice): 억양 체크·빠르기 ----------
   function renderVoice() {
     setNav('#voice');
     document.title = `소리 · ${TITLE}`;
     if (!canSpeak) { app.innerHTML = `<section class="card"><h1>소리</h1><p class="muted">이 브라우저는 소리 내어 읽기를 지원하지 않아요.</p></section>`; return; }
-    const acc = accent(), P = pool(), cur = castVoices(genderLesson), slow = !!load(K.slow, false);
-    const mark = v => ({ m: ' · 남', f: ' · 여' })[sex(v)] || '';
-    const opt = (v, sel) => `<option value="${esc(v.name)}"${v === sel ? ' selected' : ''}>${esc(v.name)} · ${esc(v.lang)}${mark(v)}</option>`;
-    const name = (ACCENTS.find(x => x[0] === acc) || [acc, acc])[1];
-    const row = (g, i, label) => `<div class="vrow"><b>${label}</b><select data-voice="${esc(voiceKey(genderLesson, i))}" data-direct="${g}">${P.map(v => opt(v, cur[i]?.voice)).join('')}</select>
-      <button class="btn" type="button" data-try="${g}">▶ 들어 보기</button></div>`;
-    app.innerHTML = `<section class="card vpage"><h1>소리</h1><p class="muted">대화와 예문을 읽어 줄 억양과 목소리를 골라요. 고른 것은 이 기기에 저장되고 모든 ${U}에 그대로 써요.</p>
-      <h2>억양</h2><div class="acc">${ACCENTS.map(([k, n]) => `<button class="switch" type="button" data-accent="${k}" aria-pressed="${k === acc}"${hasAccent(k) ? '' : ' disabled'}>${n}</button>`).join('')}</div>
+    const sel = checked(), slow = !!load(K.slow, false), none = VOICES.length && !sel.some(hasAccent);
+    app.innerHTML = `<section class="card vpage"><h1>소리</h1><p class="muted">대화를 읽어 줄 억양을 체크하세요. 체크한 억양의 목소리들을 돌려 가며 ${U}마다 두 목소리가 대화를 나눠요. 강 화면의 <b>🔀 목소리 바꾸기</b>를 누르면 다음 두 목소리로 넘어가요.</p>
+      <h2>억양 <small>여러 개 체크할 수 있어요</small></h2>
+      <div class="acc">${ACCENTS.map(([k, n]) => { const on = sel.includes(k);
+        return `<button class="switch chk" type="button" data-acc="${k}" aria-pressed="${on}"${hasAccent(k) ? '' : ' disabled'}>${on ? '✓ ' : ''}${n}</button>`; }).join('')}</div>
       ${!VOICES.length ? '<p class="hint">아직 이 기기의 영어 음성을 불러오지 못했어요. 잠시 뒤 다시 열어 보세요.</p>'
-        : hasAccent(acc) ? '' : `<p class="hint">이 기기에는 ${esc(name)} 영어 음성이 없어서 다른 영어 음성으로 읽어요.</p>`}
-      <h2>목소리</h2>${row('m', 0, '남자 화자')}${row('f', 1, '여자 화자')}
-      <p class="hint">${P.length < 2 ? '이 억양의 음성이 하나뿐이라 두 화자가 같은 목소리를 쓰고, 한쪽은 높낮이만 낮춰 구별해요. ' : ''}음성 이름 뒤 남·여는 이름으로 짐작한 것이고, 표시가 없으면 모르는 거예요.</p>
+        : none ? '<p class="hint">체크한 억양의 음성이 이 기기에 없어서 다른 영어 음성으로 읽어요.</p>' : ''}
       <h2>빠르기</h2><div class="acc"><button class="switch" type="button" aria-pressed="${slow}" data-slow>천천히</button></div>
-      <p class="hint">고를 수 있는 억양과 목소리는 기기(아이폰·안드로이드·PC)와 브라우저마다 달라요. 흐린 억양은 이 기기에 그 나라 음성이 없는 것이에요.</p></section>`;
+      <p class="hint">고를 수 있는 억양과 목소리는 기기(아이폰·안드로이드·PC)와 브라우저마다 달라요. 흐린 억양은 이 기기에 그 나라 음성이 없는 것이에요. 고른 것은 이 기기에 저장돼요.</p></section>`;
   }
 
   function renderPhrases() {
     setNav('#phrases');
-    document.title = `표현집 · ${TITLE}`;
+    document.title = `단어 · ${TITLE}`;
     const all = [];
     for (const n of NUMS) if (ready(CH[n])) for (const e of CH[n].expressions) all.push({ n, e });
     const hide = !!load(K.hide, false);
-    app.innerHTML = `<section class="card"><h1>표현집</h1><p class="muted">모든 ${U}의 핵심 표현 ${all.length}개예요. 뜻을 가리고 먼저 떠올려 본 다음 눌러서 확인해 보세요.</p>
+    app.innerHTML = `<section class="card"><h1>단어</h1><p class="muted">모든 ${U}의 핵심 표현 ${all.length}개예요. 뜻을 가리고 먼저 떠올려 본 다음 눌러서 확인해 보세요.</p>
       <div class="tbar"><input class="search" type="search" placeholder="영어·뜻으로 찾기" aria-label="표현 찾기"><button class="switch" type="button" aria-pressed="${hide}" data-hide>뜻 가리기</button></div></section><div class="glist${hide ? ' hide' : ''}"></div>`;
     const list = app.querySelector('.glist'), input = app.querySelector('.search');
     function paint() {
@@ -932,15 +907,6 @@ const TalkText = (() => {
     if (cls) app.querySelector('.talk')?.classList.toggle(cls, on);
     app.querySelectorAll('.line.show').forEach(x => x.classList.remove('show'));
   }
-  app.addEventListener('change', e => {
-    const sel = e.target.closest('select[data-voice]');
-    if (!sel) return;
-    const pick = load(K.voice, {}) || {};
-    pick[sel.dataset.voice] = sel.value;
-    save(K.voice, pick);
-    if (sel.dataset.direct) sayWith(pool().find(v => v.name === sel.value), SAMPLE[sel.dataset.direct]);
-    else speak(sel.dataset.sample, +sel.dataset.slot);
-  });
   app.addEventListener('click', e => {
     const line = e.target.closest('.line');
     if (line && line.closest('.talk.no-en, .talk.no-ko')) line.classList.add('show');
@@ -957,18 +923,19 @@ const TalkText = (() => {
     if (!t) return;
     if (t.dataset.play) playAll(+t.dataset.play);
     else if (t.hasAttribute('data-slow')) toggle(K.slow, t);
-    else if (t.dataset.accent) {
-      save(K.accent, t.dataset.accent);
-      if (location.hash === '#voice') { renderVoice(); sayWith(castVoices(genderLesson)[1]?.voice, SAMPLE.f); return; }
-      const c = curLesson(), pane = app.querySelector('.vpick');
-      if (pane && c) { pane.innerHTML = voicePanel(c); speak(c.dialog[0].en, 0); }
-    } else if (t.dataset.try) {
-      const vf = castVoices(genderLesson)[t.dataset.try === 'm' ? 0 : 1];
-      sayWith(vf?.voice, SAMPLE[t.dataset.try], vf?.pitch);
-    } else if (t.dataset.voices) {
-      const pane = app.querySelector('.vpick'), open = pane.hidden;
-      if (open) pane.innerHTML = voicePanel(CH[+t.dataset.voices]);
-      pane.hidden = !open; t.setAttribute('aria-pressed', String(open));
+    else if (t.dataset.acc) {
+      const k = t.dataset.acc, cur = checked(), next = cur.includes(k) ? cur.filter(x => x !== k) : [...cur, k];
+      if (!next.length) return;   // 하나는 남긴다
+      save(K.accents, ACCENTS.map(x => x[0]).filter(x => next.includes(x)));
+      renderVoice();
+    } else if (t.dataset.rotate) {
+      const c = CH[+t.dataset.rotate];
+      save(K.vshift, (load(K.vshift, 0) || 0) + 1);
+      const el = app.querySelector('.vnow span');
+      if (el) el.innerHTML = nowHTML(c);
+      speechSynthesis.cancel();   // 바뀐 두 목소리로 첫 두 줄을 들려준다
+      const who = speakers(c);
+      c.dialog.slice(0, 2).forEach(l => speechSynthesis.speak(utter(l.en, who.indexOf(l.who), c)));
     }
     else if (t.hasAttribute('data-hide-en')) toggle(K.hideEn, t, 'no-en');
     else if (t.hasAttribute('data-hide-ko')) toggle(K.hideKo, t, 'no-ko');
