@@ -114,7 +114,13 @@ h3.sh{margin:5mm 0 1.6mm;padding-bottom:1mm;font-size:11.2pt;line-height:1.4;col
 /* 정답·찾아보기 */
 .ansh{margin:3.6mm 0 1.2mm;font-size:9.4pt;font-weight:800;color:var(--c)}
 .ans{display:flex;gap:2mm;font-size:8.2pt;line-height:1.6;margin:0 0 1mm}
-.ans b{flex:none;width:9mm;color:var(--c)}
+.ans b{flex:none;min-width:9mm;color:var(--c)}
+.qz .qq em{font-style:normal;font-size:7pt;font-weight:800;color:var(--c);border:.3mm solid var(--c);border-radius:1mm;padding:0 1mm;margin-right:1.4mm;vertical-align:.3mm}
+.qz .oxline,.qz .numline{margin:.6mm 0 0 4mm;font-size:8.8pt;color:var(--muted)}
+.qz .numline span{display:inline-block;width:24mm;border-bottom:.3mm solid var(--muted);margin:0 1mm}
+.qz .fig{margin:1.2mm 0 1.6mm 4mm;width:78mm;padding:2.2mm 3mm}
+.qz .fig svg{max-height:48mm}
+.qz .fig .cap{font-size:7pt}
 .cols2{columns:2;column-gap:7mm;column-fill:auto}
 .ix{display:flex;gap:1.4mm;font-size:8pt;line-height:1.55;break-inside:avoid}
 .ix .t{font-weight:700}
@@ -137,3 +143,10 @@ h3.sh small{margin-left:2mm;font-size:7.4pt;font-weight:500;color:var(--muted)}
 .goall{margin:0 0 2mm;padding-left:4.4mm;font-size:8.6pt}
 .goall li{margin:0 0 1.2mm}
 .toce .no{width:8mm}
+
+/* 부 이름(차례)·읽는 법·수식·그림 파일 */
+.tocpart{margin:4mm 0 1mm;font-size:8pt;font-weight:800;color:var(--c2);letter-spacing:.02em}
+ruby rt{font-size:.5em;color:var(--muted)}
+.math{display:grid;gap:1.4mm;padding:1mm 0;font-family:"Times New Roman","Noto Serif KR",serif;font-size:11pt;text-align:center}
+.math sup,.math sub{font-size:.68em}
+.fimg{display:block;max-width:100%;max-height:70mm;height:auto;margin:0 auto}

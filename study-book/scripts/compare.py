@@ -6,8 +6,8 @@
 --base를 주면 이전 판 용어 중 이번 판 본문에 한 번도 안 나오는 말(빠졌을 수 있는 개념)을 알려 준다.
 
 장마다 보여 주는 것
-  절·요점 수, 요점 설명 평균 길이, 예 수, 그림 수, 용어 수, 문제 수
-  긴 문제 수(45자 이상: 상황을 준 문제일 가능성이 높다는 짐작일 뿐), 정답 번호 분포(1번~4번이 몇 개씩)
+  절·요점 수, 요점 설명 평균 길이, 예 수, 그림 수, 용어 수, 문제 수와 종류(4지선다·O/X·계산), 그림이 붙은 문제 수
+  긴 문제 수(45자 이상: 상황을 준 문제일 가능성이 높다는 짐작일 뿐), 4지선다 정답 번호 분포(1번~4번이 몇 개씩), O/X의 O·X 수
   금지 보기('모두 맞다', '둘 다 아니다' 같은 것), 같은 보기가 여러 문제에 되풀이되는지
 장끼리 보여 주는 것
   여러 장의 용어 목록에 같은 용어가 있는 것(뜻을 다르게 적었는지 확인)
@@ -68,7 +68,11 @@ for n in nums:
     figs = sum(len(s.get("figs", [])) for s in secs)
     quiz = ch.get("quiz", [])
     long_q = sum(1 for q in quiz if len(q.get("q", "")) >= 45)
-    ans = [q.get("a") for q in quiz if isinstance(q.get("a"), int)]
+    mc = [q for q in quiz if q.get("t", "mc") == "mc"]
+    ox = [q.get("a") for q in quiz if q.get("t") == "ox" and isinstance(q.get("a"), bool)]
+    nnum = sum(1 for q in quiz if q.get("t") == "num")
+    qfig = sum(1 for q in quiz if "fig" in q)
+    ans = [q.get("a") for q in mc if isinstance(q.get("a"), int) and not isinstance(q.get("a"), bool)]
     all_ans.update(ans)
     spread = "/".join(str(ans.count(i)) for i in range(4))
     banned = [f"문제{i}" for i, q in enumerate(quiz, 1) if any(BANNED.search(o) for o in q.get("o", []))]
@@ -78,9 +82,12 @@ for n in nums:
     for t in ch.get("terms", []):
         term_at[t.get("k", "")].append((n, t.get("d", "")))
     line = (f"{n:2d}장 절{len(secs)} 요점{len(pts)} 설명평균{blen:.0f}자 예{exs} 그림{figs} 용어{len(ch.get('terms', []))}"
-            f" 문제{len(quiz)}(긴 문제 {long_q}) 정답분포(1/2/3/4번) {spread}")
+            f" 문제{len(quiz)}(4지선다 {len(mc)}·O/X {len(ox)}·계산 {nnum}·그림 {qfig}, 긴 문제 {long_q}) 정답분포(1/2/3/4번) {spread}"
+            + (f" O/X {ox.count(True)}:{ox.count(False)}" if ox else ""))
     if ans and max(ans.count(i) for i in range(4)) > len(ans) / 2:
         line += "  ← 정답이 한 번호에 몰림"
+    if len(ox) >= 4 and len(set(ox)) == 1:
+        line += "  ← O/X 정답이 한쪽뿐"
     if banned:
         line += f"  ← 금지 보기: {', '.join(banned)}"
     print(line)

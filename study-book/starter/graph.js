@@ -1,8 +1,15 @@
 'use strict';
-// 그래프·표 그리기: 웹 페이지(web.js)와 책(book.js)이 함께 쓴다.
+// 그래프·표·수식·그림 그리기와 글 꾸밈: 웹 페이지(web.js)와 책(book.js)이 함께 쓴다.
 const EconFig = (() => {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  // 글 꾸밈: **굵게**, {漢字|かんじ} 읽는 법(루비), {{말}} 들을 수 있는 말(웹은 눌러서 듣고, 책은 그냥 글자)
+  const ruby = s => s.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>');
+  const rich = s => ruby(esc(s).replace(/\{\{((?:[^{}]|\{[^{}|]+\|[^{}|]+\})+)\}\}/g, (m, t) =>
+      `<span class="say" data-say="${t.replace(/\{([^{}|]+)\|[^{}|]+\}/g, '$1')}">${t}</span>`))
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  // 수식 한 줄: x^2·x^{n+1} 위첨자, y_t·y_{t-1} 아래첨자
+  const mathLine = s => esc(s).replace(/([\^_])(\{([^{}]+)\}|([A-Za-z0-9*′+\-]))/g,
+    (m, op, _, grp, one) => `<${op === '^' ? 'sup' : 'sub'}>${grp || one}</${op === '^' ? 'sup' : 'sub'}>`);
   // ---------- 그림 ----------
   // 글자 폭 어림(12.5px 글꼴): 한글 12.5, 그 밖 7
   const tw = t => [...String(t)].reduce((w, ch) => w + (/[ㄱ-힣]/.test(ch) ? 12.5 : 7), 0);
@@ -96,8 +103,12 @@ const EconFig = (() => {
   let figSeq = 0;
   function figHTML(f) {
     let body;
-    if (f.type === 'table') {
-      body = `<div class="tscroll"><table class="ftab"><thead><tr>${f.head.map(c => `<th>${rich(c)}</th>`).join('')}</tr></thead><tbody>${f.rows.map(r => `<tr>${r.map(c => `<td>${rich(String(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    if (f.type === 'math') {
+      body = `<div class="math">${f.lines.map(l => `<div>${mathLine(l)}</div>`).join('')}</div>`;
+    } else if (f.type === 'img') {
+      body = `<img class="fimg" src="${esc(f.src)}" alt="${esc(f.alt)}">`;
+    } else if (f.type === 'table') {
+      body = `<div class="tscroll"><table class="ftab">${f.head.some(c => c) ? `<thead><tr>${f.head.map(c => `<th>${rich(c)}</th>`).join('')}</tr></thead>` : ''}<tbody>${f.rows.map(r => `<tr>${r.map(c => `<td>${rich(String(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     } else {
       body = graphSVG(f, ++figSeq);
     }

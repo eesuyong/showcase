@@ -7,5 +7,12 @@
  "zero_en": "PROLOGUE",
  "think": "생각해 보기",
  "last_page": 60,
- "goals": []
+ "goals": [],
+ "use": [
+  "ox",
+  "num",
+  "math",
+  "wrong",
+  "exam"
+ ]
 }

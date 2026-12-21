@@ -70,7 +70,7 @@ p{margin:6px 0}
 .chead h1{margin:0}
 .pages{margin:2px 0 0;font-size:13px;color:var(--muted)}
 .question{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:var(--acc-bg);color:var(--ink);font-weight:600}
-.question::before{content:"이 장의 질문";display:block;font-size:12px;font-weight:800;color:var(--acc)}
+.question::before{content:attr(data-k);display:block;font-size:12px;font-weight:800;color:var(--acc)}
 .tabs{position:sticky;top:50px;z-index:10;display:flex;gap:6px;margin:16px 0 0;padding:8px 0;background:var(--bg)}
 .tab{flex:1;padding:10px 6px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-weight:700;text-decoration:none;color:var(--ink);text-align:center;font-size:15px}
 .tab small{font-weight:500;color:var(--muted);margin-left:3px}
@@ -203,3 +203,42 @@ p{margin:6px 0}
 .goals .gh ol{margin:2px 0 0;padding-left:26px;font-weight:400}
 .goals>p{font-size:14px}
 .chno.pro small{font-size:8px;letter-spacing:.02em}
+
+/* 문제 종류·오답 노트·모의고사 */
+.drill{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.drill a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-weight:700;font-size:14px;color:var(--ink)}
+.drill a:hover{border-color:var(--c)}
+.drill b{color:var(--c);font-size:13px}
+.qtags{display:flex;gap:6px;margin:0 0 8px}
+.qtag{font-size:12px;font-weight:800;color:var(--c);background:var(--tint);border-radius:6px;padding:2px 8px}
+.opts.ox{grid-template-columns:1fr 1fr}
+.opts.ox .opt{justify-content:center;font-size:24px;font-weight:800;padding:16px}
+.numf{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.numi{flex:1;min-width:140px;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;font-size:18px;font-weight:700}
+.numi:focus{outline:2px solid var(--c);outline-offset:1px}
+.numf .unit{font-weight:700;color:var(--muted)}
+.numf.ok .numi{border:2px solid var(--ok)}
+.numf.no .numi{border:2px solid var(--ng)}
+.numhint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.numhint.warn{color:var(--ng);font-weight:700}
+.fba{margin:2px 0 4px}
+.fba small{color:var(--muted)}
+.quiz .fig,.quiz figure{margin:4px 0 14px}
+.mlink{display:inline-block;margin-top:6px;font-size:14px;font-weight:700}
+.bigline{font-size:15px;color:var(--muted)}
+.bigline b{font-size:36px;color:var(--c);margin-right:4px}
+.btn.wide{width:100%;margin-top:8px}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:grid;grid-template-columns:96px 1fr auto;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.hist li:first-child{border-top:0}
+.hist span:first-child{color:var(--muted)}
+@media (max-width:420px){.top nav a{padding:5px 7px;font-size:13px}}
+
+/* 읽는 법(루비)·듣기·수식·그림 파일 */
+ruby rt{font-size:.55em;font-weight:500;color:var(--muted)}
+.can-say .say{cursor:pointer;border-bottom:1px dashed var(--acc)}
+.can-say .say::after{content:"🔊";font-size:.75em;margin-left:3px}
+.term .spk{align-self:flex-end;margin-top:2px;font-size:18px;cursor:pointer}
+.math{display:grid;gap:6px;padding:4px 2px;font-family:"Times New Roman","Noto Serif KR",serif;font-size:19px;text-align:center;overflow-x:auto}
+.math sup,.math sub{font-size:.68em}
+.fimg{display:block;max-width:100%;max-height:360px;height:auto;margin:0 auto;border-radius:8px;object-fit:contain}
