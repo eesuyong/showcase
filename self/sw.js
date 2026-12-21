@@ -1,6 +1,6 @@
 'use strict';
 // 공부 페이지를 휴대폰에 저장해 두고 인터넷이 없을 때 꺼내 준다(release.py가 만든다).
-const CACHE = 'self-52011b4f54';
+const CACHE = 'self-b9ed0ae8d4';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -15,7 +15,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.endsWith('.pdf')) return;
   const BASE = new URL('./', self.location).pathname;
   if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
-    // 자기 폴더의 페이지(BASE, BASE/index.html)만 맡는다. 하위 폴더의 다른 앱(예: /self/writer/)은 그 앱의 워커와 네트워크에 맡긴다.
+    // 자기 폴더의 페이지(BASE, BASE/index.html)만 맡는다. 하위 폴더에 다른 앱이 생겨도 그 앱의 워커와 네트워크에 맡긴다.
     if (url.pathname !== BASE && url.pathname !== BASE + 'index.html') return;
     // 페이지: 인터넷이 되면 새 것을 받아 저장, 안 되면 저장해 둔 것
     e.respondWith(fetch(req).then(res => {
