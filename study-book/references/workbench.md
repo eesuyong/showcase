@@ -23,12 +23,12 @@
    ```
 3. **.gitignore**(workbench): `<src>/study.html`, `<src>/book.html`, `<src>/*.pdf` — 다시 만들 수 있는 결과물이다.
 4. **release.py**:
-   - `SUBJECTS`에 `"<name>": dict(src="<src>", out="<out>", title="<제목>", short="<짧은 이름>", glyph="<한 글자>", color="#<색>", pdf="<공개 PDF 이름>.pdf", count=<장 수>)`
+   - `SUBJECTS`에 `"<name>": dict(src="<src>", out="<out>", title="<제목>", short="<짧은 이름>", glyph="<한 글자>", color="#<색>", pdf="<공개 PDF 이름>.pdf", count=<장 수>, fit=<본문 최대 폭 px, 보통 820>)` — `fit`이 없으면 오프라인 파일을 만들 때 멈춘다
    - `def build_<name>(): build_chapters("<name>", "<slug>.pdf")` 와, `main()`의 과목 → 함수 표에 한 줄
    - `check()`에 다른 과목처럼 목차 개수 점검 한 블록(`class="chrow"` 개수 == 장 수)
-   - `push()`의 showcase 경로 목록에 `"<out>"`
 5. **내 서재 줄**(showcase `index.html`): 심리학 줄(`<li class="course psy" id="tilePsy">`)을 본떠 `<li class="course <cls>" id="tile<Name>" data-key="<진도 localStorage 키>" data-total="<장 수>">`를 넣고 위의 `교재 N개`를 고친다. 0장(서막)이 있으면 `data-min="0"`. 표지 색 CSS(`.course.<cls>{--tint;--cover-ink}`, 다크 모드도)를 하나 더한다.
-   `home.js`의 `TILES`에 `['tile<Name>', '<slug>-done']` — 공부 페이지가 진도를 `<slug>-done` 키에 저장한다.
+   `data-key`는 공부 페이지가 진도를 실제로 저장하는 localStorage 키와 같게 한다. starter의 web.js는 `book.json`의 `slug` 뒤에 `-done`을 붙인 키(`<slug>-done`)를 쓴다.
+   `home.js`는 교재 줄의 `data-key`·`data-total`·`data-min`을 직접 읽으므로 고치지 않는다.
 6. **README.md**(workbench) 표에 한 줄.
 
 ## 반영

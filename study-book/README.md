@@ -14,5 +14,3 @@
 | `references/` | 원고 형식·쓰기 기준, 작성 지침 템플릿, 교차 검토 기준표, workbench·showcase 저장소에 올리기 |
 | `scripts/compare.py` | 장들을 같은 잣대로 비교(분량, 예 수, 정답 분포, 금지 보기, 장끼리 용어 차이) |
 | `starter/` | 빌드 도구(검사·웹·PDF)와 견본 교재 2장. `python3 -I build.py --check` → `build_book.py` → `build.py` |
-
-한 파일로 읽고 싶으면 저장소 맨 위의 [`book.md`](../book.md)를 본다. 내용은 같다.
