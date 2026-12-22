@@ -444,19 +444,23 @@ ol.reveal{counter-reset:r}
 .shone.s1 .who{color:var(--acc)}
 .shone .en{margin:0;font-size:20px;line-height:1.5;font-weight:600}
 .shone .ko{margin:4px 0 0;font-size:15px;color:var(--muted)}
-.shone.hear{background:var(--acc-bg)}
-.shone.say{background:var(--tint)}
+.shone.st-hear{background:var(--acc-bg)}
+.shone.st-say{background:var(--tint)}
 .shact{display:flex;gap:8px;margin-top:14px}
 .shact .btn{flex:1}
-.sbar{display:none;position:relative;height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden}
-.shone.say .sbar{display:block}
-.shone.say .sbar::after{content:"";position:absolute;inset:0;background:var(--c);transform-origin:left;transform:scaleX(0);animation:shbar linear forwards;animation-duration:inherit}
+.sbar{display:block;visibility:hidden;position:relative;height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden}
+.shone.st-say .sbar{visibility:visible}
+.shone.st-mine{background:var(--tint)}
+.pbar{display:block;flex-basis:100%;visibility:hidden;height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}
+.pbar b{display:block;height:100%;width:0;background:var(--c)}
+.shone.st-mine .pbar{visibility:visible}
+.shone.st-say .sbar::after{content:"";position:absolute;inset:0;background:var(--c);transform-origin:left;transform:scaleX(0);animation:shbar linear forwards;animation-duration:inherit}
 @keyframes shbar{to{transform:scaleX(1)}}
-.shstat{min-height:1.5em;margin:8px 2px 0;font-size:14px;font-weight:700;color:var(--c)}
+.shstat{min-height:24px;margin:8px 2px 0;font-size:14px;line-height:24px;font-weight:700;color:var(--c)}
 .sres{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .sres:empty{display:none}
 .sres .stm{flex-basis:100%;margin:0 2px 2px}
-.sbtn{padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:13px;font-weight:700}
+.sbtn{white-space:nowrap;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:13px;font-weight:700}
 .stm{font-size:14px;color:var(--muted)}
 .j-ok{color:var(--ok)}
 .j-slow,.j-fast{color:var(--ng)}
@@ -483,9 +487,10 @@ ol.reveal{counter-reset:r}
 
 /* 핵심 문장 줄(연초록 배경) 앞의 라벨 */
 .keytag{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:6px;background:var(--c);color:var(--paper);font-size:11px;font-weight:800;line-height:1.6;vertical-align:2px;letter-spacing:.02em}
-.no-en .line:not(.show) .en .keytag{color:var(--paper);background:var(--c)}
+.line .who .keytag{display:block;width:fit-content;margin:5px 0 0}
 .shone .who .keytag{margin:0 0 0 6px;vertical-align:1px}
 @media (prefers-color-scheme:dark){.keytag{color:#10161c}}
+.playbtn{width:96px;padding-left:0;padding-right:0}
 </style><!--pwa--><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="theme-color" content="#1f5f6b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="영어 회화"><!--/pwa--></head><body>
 <header class="top" id="top"><a class="brand" href="#">영어 회화 노트</a><nav><a href="#">목차</a><a href="#phrases">단어</a><a href="#voice">소리</a></nav></header>
 <main id="app"><p class="loading">불러오는 중…</p></main>
@@ -594,9 +599,10 @@ const TalkText = (() => {
   // 전체 듣기: 재생 중에는 버튼이 '정지'로 바뀐다. 다시 누르거나, 다른 줄을 누르거나, 화면을 옮기면 멈춘다
   let PLAY = 0;   // 재생 차례 번호(0이면 멈춤). 멈춘 뒤 늦게 오는 이전 재생의 끝 알림을 무시하려고 번호로 센다
   let PLAYTOK = 0;
+  let CURLINE = 0;   // 전체 듣기에서 지금 읽는 줄(속도를 바꾸면 이 줄부터 다시 읽는다)
   function setPlayBtn(on) {
     const b = app.querySelector('[data-play]');
-    if (b) { b.textContent = on ? '■ 정지' : '▶ 전체 듣기'; b.classList.toggle('stop', on); }
+    if (b) { b.textContent = on ? '■ 정지' : '▶ 재생'; b.classList.toggle('stop', on); }
   }
   function stopAll() {
     PLAYTOK++;
@@ -622,7 +628,7 @@ const TalkText = (() => {
     c.dialog.forEach((l, i) => {
       if (i < from) return;
       const u = utter(l.en, who.indexOf(l.who), c);
-      u.onstart = () => { if (tok === PLAYTOK) markLine(i); };
+      u.onstart = () => { if (tok === PLAYTOK) { CURLINE = i; markLine(i); } };
       if (i === c.dialog.length - 1) { u.onend = done; u.onerror = done; }
       speechSynthesis.speak(u);
     });
@@ -676,8 +682,8 @@ const TalkText = (() => {
     }) };
   }
   // 따라 말하는 동안 녹음: 원래 길이의 1.3배 + 0.8초까지 기다리고, 말이 끝나고 1초 조용하면 넘어간다. 아직 말하는 중이면 2.5초 더 기다린다
-  function speakGap(d, alive) {
-    const base = Math.max(1.5, d * 1.3 + 0.8), max = base + 2.5, TH = 0.02;
+  function speakGap(d, alive, wait) {
+    const base = wait || Math.max(1.5, d * 1.3 + 0.8), max = base + 2.5, TH = 0.02;
     return new Promise(resolve => {
       const r = recStart(), t0 = performance.now();
       let first = null, last = null, done = false;
@@ -709,8 +715,9 @@ const TalkText = (() => {
   }
   function shState(what, sec) {
     const el = app.querySelector('.shone'); if (!el) return;
-    el.classList.toggle('hear', what === 'hear'); el.classList.toggle('say', what === 'say');
+    for (const k of ['hear', 'say', 'mine']) el.classList.toggle('st-' + k, what === k);   // 'say'는 듣기 표시 클래스와 겹쳐서 st-를 붙인다
     const bar = el.querySelector('.sbar'); if (bar) bar.style.animationDuration = what === 'say' && sec ? `${sec}s` : '';
+    if (what !== 'mine') { const p = el.querySelector('.pbar b'); if (p) p.style.width = '0'; }
   }
   const shStat = s => { const p = app.querySelector('.shstat'); if (p) p.textContent = s; };
   const fmtS = s => `${s.toFixed(1)}초`;
@@ -724,22 +731,22 @@ const TalkText = (() => {
     if (!r) return '';
     const [k, msg] = o ? judge(o, r.spoken) : ['', ''];
     return `<p class="stm">${o ? `원래 ${fmtS(o)} · ` : ''}나 ${fmtS(r.spoken || 0)}${msg ? ` · <b class="j-${k}">${msg}</b>` : ''}</p>
-      <button type="button" class="sbtn" data-shcmp="${i}">▶ 원래 → 나</button><button type="button" class="sbtn" data-shme="${i}">▶ 나</button>`;
+      <button type="button" class="sbtn" data-shcmp="${i}">▶ 원래 → 나</button><button type="button" class="sbtn" data-shme="${i}">▶ 나</button><i class="pbar"><b></b></i>`;
   }
   function shadowHTML(c) {
     if (!shadowOn(c.n)) return '';
     const L = c.dialog.length, i = Math.min(SH.idx[c.n] || 0, L - 1), l = c.dialog[i], who = speakers(c), hide = !!load(K.shHide, false);
     const recs = SH.recs[c.n] || {}, any = Object.keys(recs).length;
     return `<section class="card shadow${hide ? ' no-en' : ''}" data-n="${c.n}"><div class="shhead"><h2>섀도잉</h2><span class="shpos">${i + 1} / ${L}줄</span></div>
-      <p class="muted">한 줄을 듣고 똑같이 따라 말해요.${canRec ? ' 🎙 따라 말하기를 누르면 그 줄을 한 번 들려준 뒤 내 말을 녹음하고, 말을 마치면 원래 문장과 길이를 비교해 줘요.' : ''}</p>
+      <p class="muted">한 줄을 듣고 똑같이 따라 말해요.${canRec ? ' 🎙 따라 말하기를 누르면 바로 녹음하고, 말을 마치면 원래 문장과 길이를 비교해 줘요.' : ''}</p>
+      <div class="tctl">${speedBtns()}<button type="button" class="switch hidebtn" aria-pressed="${hide}" data-shhide aria-label="영어 가리기" title="영어 가리기"><s>EN</s></button></div>
       <div class="shone s${who.indexOf(l.who) % 2}${i === c.keyLine ? ' key' : ''}"><p class="who">${esc(l.who)}${i === c.keyLine ? ' <span class="keytag">핵심</span>' : ''}</p><p class="en">${esc(lineText(l))}</p><p class="ko">${esc(l.ko)}</p><i class="sbar"></i>
         <div class="shact"><button type="button" class="btn" data-shplay>▶ 듣기</button>${canRec ? '<button type="button" class="btn main" data-shrec>🎙 따라 말하기</button>' : ''}</div>
         <p class="shstat" aria-live="polite"></p><div class="sres">${resHTML(c.n, i)}</div></div>
       <ol class="shdots">${c.dialog.map((_, j) => `<li><button type="button" class="${j === i ? 'on' : ''}${recs[j] ? ' rec' : ''}" data-shto="${j}" aria-label="${j + 1}번째 줄${recs[j] ? ' (녹음함)' : ''}">${j + 1}</button></li>`).join('')}</ol>
       <div class="shnav"><button type="button" class="btn" data-shmove="-1"${i === 0 ? ' disabled' : ''}>‹ 이전 줄</button><button type="button" class="btn" data-shmove="1"${i === L - 1 ? ' disabled' : ''}>다음 줄 ›</button></div>
-      <div class="tctl">${speedBtns()}<button type="button" class="switch hidebtn" aria-pressed="${hide}" data-shhide aria-label="영어 가리기" title="영어 가리기"><s>EN</s></button></div>
       ${any ? '<div class="shsum"><button type="button" class="btn" data-shalt>▶ 녹음한 줄 번갈아 듣기 (원래 → 나)</button></div>' : ''}
-      <p class="hint">${canRec ? '' : '이 브라우저에서는 녹음을 쓸 수 없어요. '}녹음은 이 기기 안에만 있고, 화면을 새로 고치면 사라져요. EN을 누르면 영어가 가려져요. 대화 전체를 이어서 따라 하려면 대화 탭에서 EN을 눌러 영어를 가리고 전체 듣기를 눌러 보세요.</p></section>`;
+      <p class="hint">${canRec ? '' : '이 브라우저에서는 녹음을 쓸 수 없어요. '}녹음은 이 기기 안에만 있고, 화면을 새로 고치면 사라져요.</p></section>`;
   }
   const repaint = n => { const card = shCard(); if (card) card.outerHTML = shadowHTML(CH[n]); };
   const curIdx = n => SH.idx[n] || 0;
@@ -761,30 +768,41 @@ const TalkText = (() => {
       shStat('마이크를 켜는 중…');
       try { await micOn(); } catch (e) { SHRUN = 0; setRecBtn(false); shStat('마이크를 쓸 수 없어요. 브라우저 설정에서 이 사이트의 마이크를 허용해 주세요.'); return; }
       if (!alive()) return;
-      shState('hear'); shStat('들어요');
-      const d = await sayP(lineText(l), speakers(c).indexOf(l.who), c);
-      if (!alive()) return;
-      if (d) (SH.orig[n] = SH.orig[n] || {})[i] = d;
-      shState('say', Math.max(1.5, (d || 2) * 1.3 + 0.8)); shStat('🎙 따라 말해요');
-      const res = await speakGap(d || 2, alive);
+      // 원래 길이를 아직 모르면(▶ 듣기를 안 했으면) 낱말 수로 어림한다. 녹음을 바로 시작하니 말을 꺼낼 1.2초를 더 준다
+      const o = (SH.orig[n] || {})[i], d = o || Math.max(1.5, lineText(l).split(/\s+/).length * 0.36 / rate());
+      const wait = Math.max(2.5, d * 1.3 + 2.0);
+      shState('say', wait); shStat('🎙 말해 보세요');
+      const res = await speakGap(d, alive, wait);
       if (res && alive()) { const r = SH.recs[n] = SH.recs[n] || {}; if (r[i]) URL.revokeObjectURL(r[i].url); r[i] = res; }
     } finally {
       if (SHRUN === tok) { SHRUN = 0; micOff(); repaint(n); }
     }
   }
   // 내 녹음 듣기: 한 줄(원래 → 나 또는 나만), 녹음한 줄 모두 번갈아
-  const playMe = url => new Promise(res => {
-    const a = new Audio(url); ME = a;
-    const f = () => { WAIT.delete(f); if (ME === a) ME = null; a.pause(); res(); };
+  const playMe = rec => new Promise(res => {
+    const a = new Audio(rec.url); ME = a;
+    const bar = () => app.querySelector('.shone .pbar b');
+    const tick = () => {   // 녹음 파일(webm)은 길이가 Infinity로 나오기도 해서 녹음할 때 잰 길이로 나눈다
+      if (ME !== a) return;
+      const dur = Number.isFinite(a.duration) && a.duration > 0 ? a.duration : rec.sec, b = bar();
+      if (b) b.style.width = `${Math.min(100, a.currentTime / dur * 100)}%`;
+      requestAnimationFrame(tick);
+    };
+    const f = () => { WAIT.delete(f); if (ME === a) ME = null; a.pause(); const b = bar(); if (b) b.style.width = '100%'; res(); };
     a.onended = f; a.onerror = f; WAIT.add(f);
-    a.play().catch(f);
+    a.play().then(() => requestAnimationFrame(tick)).catch(f);
   });
   async function shListen(n, kind, i) {
     audioCtx(); stopAll();
     const c = CH[n], tok = PLAYTOK, alive = () => tok === PLAYTOK, recs = SH.recs[n] || {};
     const say = j => sayP(lineText(c.dialog[j]), speakers(c).indexOf(c.dialog[j].who), c);
-    const pair = async j => { shState('hear'); await say(j); if (!alive()) return; shState('say'); await sleepUntil(300); if (alive()) await playMe(recs[j].url); };
-    if (kind === 'me') { shState('say'); await playMe(recs[i].url); }
+    const pair = async j => {
+      shState('hear'); const d = await say(j); if (!alive()) return;
+      if (d && !(SH.orig[n] || {})[j]) { (SH.orig[n] = SH.orig[n] || {})[j] = d; const r = app.querySelector('.shone .stm'); if (r) r.outerHTML = resHTML(n, j).split('\n')[0]; }   // 원래 길이를 처음 쟀으면 비교 줄만 바꾼다
+      await sleepUntil(300); if (!alive()) return;
+      shState('mine'); await playMe(recs[j]);
+    };
+    if (kind === 'me') { shState('mine'); await playMe(recs[i]); }
     else if (kind === 'cmp') await pair(i);
     else for (const j of Object.keys(recs).map(Number).sort((a, b) => a - b)) {
       if (!alive()) break;
@@ -848,16 +866,16 @@ const TalkText = (() => {
       if (at >= 0) t = t.slice(0, at) + `<b class="mk"><sup>${NUM[num - 1] || num}</sup>${m}</b>` + t.slice(at + m.length);
     }
     const s = who.indexOf(l.who);
-    return `<li class="line s${s % 2}${i === c.keyLine ? ' key' : ''}" id="l${c.n}-${i}"><span class="who">${esc(l.who)}</span>
-      <div class="ln"><p class="en" data-say="${esc(l.en)}" data-who="${s}">${i === c.keyLine ? '<span class="keytag">핵심</span>' : ''}${t}</p><p class="ko">${esc(l.ko)}</p></div></li>`;
+    return `<li class="line s${s % 2}${i === c.keyLine ? ' key' : ''}" id="l${c.n}-${i}"><span class="who">${esc(l.who)}${i === c.keyLine ? '<span class="keytag">핵심</span>' : ''}</span>
+      <div class="ln"><p class="en" data-say="${esc(l.en)}" data-who="${s}">${t}</p><p class="ko">${esc(l.ko)}</p></div></li>`;
   }
   function dialogHTML(c) {
     const who = speakers(c), hk = !!load(K.hideKo, false), he = !!load(K.hideEn, false);
     return `<section class="card talk${hk ? ' no-ko' : ''}${he ? ' no-en' : ''}"><h2>대화</h2>${c.scene ? `<p class="scene">${rich(c.scene)}</p>` : ''}
-      <div class="tctl">${canSpeak ? `<button class="btn main" data-play="${c.n}">▶ 전체 듣기</button>${speedBtns()}` : ''}
+      <div class="tctl">${canSpeak ? `<button class="btn main playbtn" data-play="${c.n}">▶ 재생</button>${speedBtns()}` : ''}
       <button class="switch hidebtn" aria-pressed="${he}" data-hide-en aria-label="영어 가리기" title="영어 가리기"><s>EN</s></button><button class="switch hidebtn" aria-pressed="${hk}" data-hide-ko aria-label="우리말 가리기" title="우리말 가리기"><s>KO</s></button></div>
       <ol class="lines">${c.dialog.map((l, i) => lineHTML(c, l, i, who)).join('')}</ol>
-      <p class="hint">${canSpeak ? '줄을 누르면 그 줄부터 끝까지 이어서 들려줘요(멈추려면 ■ 정지). ' : ''}EN·KO를 누르면 영어·우리말을 가려요. 영어를 가리고 우리말만 보며 먼저 말해 본 뒤, 줄을 눌러 확인해 보세요.</p></section>`;
+      </section>`;
   }
   function exprHTML(c) {
     if (!c.expressions.length) return '';
@@ -1193,6 +1211,7 @@ const TalkText = (() => {
     else if (t.hasAttribute('data-rate')) {
       save(K.rate, RATES[(RATES.indexOf(rate()) + 1) % RATES.length]);
       app.querySelectorAll('.rate').forEach(el => { el.outerHTML = speedBtns(); });
+      if (PLAY) playFrom(PLAY, CURLINE);   // 기기 음성은 읽는 중에 속도를 못 바꿔서, 지금 줄부터 새 속도로 다시 읽는다
     }
     else if (t.dataset.acc) {
       const k = t.dataset.acc, cur = checked(), next = cur.includes(k) ? cur.filter(x => x !== k) : [...cur, k];
