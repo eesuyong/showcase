@@ -1,6 +1,6 @@
 'use strict';
 // 공부 페이지를 휴대폰에 저장해 두고 인터넷이 없을 때 꺼내 준다(release.py가 만든다).
-const CACHE = 'english-06720f5110';
+const CACHE = 'english-db502a460d';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
