@@ -449,17 +449,28 @@ ol.reveal{counter-reset:r}
 .sbar{display:block;visibility:hidden;position:relative;height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden}
 .shone.st-say .sbar{visibility:visible}
 .shone.st-mine{background:var(--tint)}
-.pbar{display:block;flex-basis:100%;visibility:hidden;height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}
-.pbar b{display:block;height:100%;width:0;background:var(--c)}
-.shone.st-mine .pbar{visibility:visible}
 .shone.st-say .sbar::after{content:"";position:absolute;inset:0;background:var(--c);transform-origin:left;transform:scaleX(0);animation:shbar linear forwards;animation-duration:inherit}
 @keyframes shbar{to{transform:scaleX(1)}}
 .shstat{min-height:24px;margin:8px 2px 0;font-size:14px;line-height:24px;font-weight:700;color:var(--c)}
-.sres{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .sres:empty{display:none}
-.sres .stm{flex-basis:100%;margin:0 2px 2px}
-.sbtn{white-space:nowrap;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:13px;font-weight:700}
-.stm{font-size:14px;color:var(--muted)}
+/* 카세트테이프: 몸체(진한 청록) 안에 라벨(크림색 종이)과 창(릴 두 개 + 테이프), 아래에 데크 버튼 */
+.sres{max-width:340px;margin:2px auto 0;padding:10px 12px 12px;border-radius:14px;background:#24464d;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),0 2px 0 rgba(0,0,0,.12)}
+.stm{display:flex;align-items:center;gap:8px;margin:0;padding:7px 10px;border-radius:6px;font-size:13.5px;color:#3a3a33;
+  background:#fbf6e6 linear-gradient(transparent 0 calc(100% - 4px),#e9a23b calc(100% - 4px));box-shadow:inset 0 2px 0 #f1e6c8}
+.stm .tno{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#24464d;color:#fbf6e6;font-size:11px;font-weight:800}
+.stm b{margin-left:auto;white-space:nowrap}
+.twin{display:flex;align-items:center;gap:8px;width:64%;margin:9px auto 0;padding:5px 10px;border-radius:18px;background:#12262a;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
+.reel{flex:none;width:26px;height:26px;border-radius:50%;border:3px solid #e9e3d2;background:#12262a repeating-conic-gradient(#e9e3d2 0 18deg,transparent 18deg 60deg)}
+.sres.tape-on .reel{animation:reel 1.1s linear infinite}
+@keyframes reel{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sres.tape-on .reel{animation:none}}
+.pbar{display:block;flex:1;height:5px;border-radius:3px;background:#5b4636;overflow:hidden}
+.pbar b{display:block;height:100%;width:0;background:#e9a23b}
+.tkeys{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.tkey{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:7px 14px;border:1px solid #0e1f22;border-bottom-width:4px;border-radius:7px;
+  background:linear-gradient(#f4f1e8,#d9d3c3);color:#24464d;font-size:13.5px;font-weight:800;transition:transform .08s,border-width .08s}
+.tkey i{font-style:normal;font-size:10px;color:#c0392b}
+.tkey.on,.tkey:active{transform:translateY(3px);border-bottom-width:1px;background:linear-gradient(#e2ddcf,#cdc6b4)}
 .j-ok{color:var(--ok)}
 .j-slow,.j-fast{color:var(--ng)}
 .shdots{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 10px;padding:0}
@@ -578,8 +589,8 @@ const TalkText = (() => {
   }
   if (canSpeak) { loadVoices(); speechSynthesis.addEventListener?.('voiceschanged', loadVoices); }
   // 빠르기: 천천히·빠르게 중 하나만 켜진다. 둘 다 꺼지면 보통
-  // 빠르기: 숫자 버튼 하나. 누를 때마다 1.0 → 1.2 → 0.8 → 1.0배로 바뀐다. 처음은 1.0배(2026-12-22 사용자 결정. 천천히·빠르게 버튼을 바꿨다)
-  const RATES = [0.8, 1.0, 1.2];
+  // 빠르기: 숫자 버튼 하나. 누를 때마다 1.0 → 1.2 → 1.4 → 0.8 → 1.0배로 바뀐다. 처음은 1.0배(2026-12-22 사용자 결정. 천천히·빠르게 버튼을 바꿨고, 1.4배를 더했다)
+  const RATES = [0.8, 1.0, 1.2, 1.4];
   const rate = () => { const v = Number(load(K.rate, 1)); return RATES.includes(v) ? v : 1; };
   const speedBtns = () => { const v = rate(); return `<button type="button" class="switch rate" data-rate aria-label="빠르기 ${v.toFixed(1)}배. 누르면 바뀜"><small aria-hidden="true">▶</small>${v.toFixed(1)}×</button>`; };
   function utter(text, slot, c) {
@@ -753,6 +764,7 @@ const TalkText = (() => {
     if (ME) { ME.pause(); ME = null; }
     if (SHRUN) { SHRUN = 0; setRecBtn(false); shState(''); shStat(''); }
     if (SHPLAY) { SHPLAY = 0; setShPlayBtn(false); shState(''); }
+    tapeOff();
     SHFIN = null;
     micOff();
   }
@@ -782,8 +794,11 @@ const TalkText = (() => {
     const r = (SH.recs[n] || {})[i], o = (SH.orig[n] || {})[i];
     if (!r) return '';
     const [k, msg] = o ? judge(o, r.spoken) : ['', ''];
-    return `<p class="stm">${o ? `원래 ${fmtS(o)} · ` : ''}나 ${fmtS(r.spoken || 0)}${msg ? ` · <b class="j-${k}">${msg}</b>` : ''}</p>
-      <button type="button" class="sbtn" data-shcmp="${i}">▶ 원래 → 나</button><button type="button" class="sbtn" data-shme="${i}">▶ 나</button><i class="pbar"><b></b></i>`;
+    // 카세트테이프(2026-12-22 사용자 결정): 라벨에 길이 비교, 창에 릴 두 개와 테이프(내 녹음 진행), 아래에 데크 버튼. 듣는 동안 릴이 돈다
+    // 첫 줄(라벨 .stm)만 따로 바꿔 끼우므로 라벨은 반드시 한 줄로 둔다
+    return `<p class="stm"><span class="tno">${i + 1}</span><span>${o ? `원래 ${fmtS(o)} · ` : ''}나 ${fmtS(r.spoken || 0)}</span>${msg ? `<b class="j-${k}">${msg}</b>` : ''}</p>
+      <div class="twin" aria-hidden="true"><i class="reel"></i><i class="pbar"><b></b></i><i class="reel"></i></div>
+      <div class="tkeys"><button type="button" class="tkey" data-shcmp="${i}"><i>▶</i>원래 → 나</button><button type="button" class="tkey" data-shme="${i}"><i>▶</i>나</button></div>`;
   }
   function shadowHTML(c) {
     if (!shadowOn(c.n)) return '';
@@ -849,9 +864,12 @@ const TalkText = (() => {
     a.addEventListener('ended', () => clearTimeout(dog));
     a.play().then(() => requestAnimationFrame(tick)).catch(f);
   });
+  const tapeOff = () => { app.querySelectorAll('.sres.tape-on, .tkey.on').forEach(el => el.classList.remove('tape-on', 'on')); };
   async function shListen(n, kind, i) {
     audioCtx(); stopAll();
     const c = CH[n], tok = PLAYTOK, alive = () => tok === PLAYTOK, recs = SH.recs[n] || {};
+    app.querySelector('.shone .sres')?.classList.add('tape-on');   // 릴이 돈다
+    app.querySelector(kind === 'me' ? '[data-shme]' : '[data-shcmp]')?.classList.add('on');   // 누른 데크 버튼이 눌린 채로
     const pair = async j => {
       shState('hear'); const d = await sayLine(c, j, tok); if (!alive()) return;
       if (d && !(SH.orig[n] || {})[j]) { (SH.orig[n] = SH.orig[n] || {})[j] = d; const r = app.querySelector('.shone .stm'); if (r) r.outerHTML = resHTML(n, j).split('\n')[0]; }   // 원래 길이를 처음 쟀으면 비교 줄만 바꾼다
@@ -860,7 +878,7 @@ const TalkText = (() => {
     };
     if (kind === 'me') { shState('mine'); await playMe(recs[i]); }
     else if (kind === 'cmp') await pair(i);
-    if (alive()) shState('');
+    if (alive()) { shState(''); tapeOff(); }
   }
   function shClick(t) {
     const card = t.closest('.shadow'); if (!card) return false;
